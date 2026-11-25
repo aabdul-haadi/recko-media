@@ -14,6 +14,17 @@ export function useNavigation(): { items: NavItem[]; ctaLabel: string; ctaUrl: s
       detail: typeof item["detail"] === "string" ? item["detail"] : "",
       target: safeUrl(item["url"], "/"),
     }));
+  if (!items.some((item) => item.target === "/case-studies")) {
+    items.splice(items.length > 1 ? items.length - 1 : items.length, 0, {
+      index: "",
+      name: "Case Studies",
+      detail: "Published project stories",
+      target: "/case-studies",
+    });
+  }
+  items.forEach((item, index) => {
+    item.index = String(index + 1).padStart(2, "0");
+  });
   const ctaLabel = typeof data["cta_label"] === "string" ? data["cta_label"].trim() : "";
   return { items, ctaLabel, ctaUrl: safeUrl(data["cta_url"], "/contact") };
 }

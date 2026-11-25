@@ -19,6 +19,7 @@ const nav = [
   { to: "/admin/content", label: "Pages & content", short: "Pages", icon: FileEdit, tile: "#8b5cf6" },
   { to: "/admin/services", label: "Services", short: "Services", icon: Briefcase, tile: "#0ea5e9" },
   { to: "/admin/portfolio", label: "Portfolio", short: "Portfolio", icon: Briefcase, tile: "#f97316" },
+  { to: "/admin/case-studies", label: "Case studies", short: "Cases", icon: Briefcase, tile: "#84cc16" },
   { to: "/admin/contacts", label: "Contacts", short: "Contacts", icon: Users, tile: "#10b981" },
   { to: "/admin/tasks", label: "Tasks & Follow-ups", short: "Tasks", icon: CheckSquare, tile: "#f59e0b" },
 ] as const;
@@ -71,6 +72,7 @@ const liveTables: Record<string, string[]> = {
   tasks: ["tasks", "dashboard"],
   services: ["services"],
   portfolio_items: ["portfolio"],
+  case_studies: ["case-studies"],
   content_drafts: ["content"],
   content_published: ["content"],
   activity_logs: ["dashboard", "inquiries"],
