@@ -19,6 +19,13 @@ export const EDITOR_PAGES: EditorPage[] = [
   { id: "about", label: "About page", path: "/about", description: "Story, values, FAQ and the call to action on /about." },
   { id: "contact", label: "Contact page", path: "/contact", description: "Contact details and the inquiry form on /contact." },
   { id: "site", label: "Menu & footer", path: "/", description: "The menu, header button and footer shown on every page." },
+  {
+    id: "legal",
+    label: "Legal pages",
+    path: "/privacy-policy",
+    description:
+      "Privacy Policy (/privacy-policy) and Terms & Conditions (/terms-conditions). Drafted as generic placeholder copy — have a lawyer review the wording before relying on it.",
+  },
 ];
 
 /** Where the admin can point a link with one click (anything else can be typed in). */
@@ -81,6 +88,17 @@ export const EXTRA_SECTIONS: SectionDef[] = [
       },
       text("cta_label", "Header button text", 30),
       link("cta_url", "Header button link", LINK_HELP),
+    ],
+  },
+  {
+    key: "site_scripts",
+    page: "site",
+    label: "Header & body scripts",
+    description: "Analytics, tracking and tag-manager snippets pasted into every page's <head> and just inside <body>.",
+    toggleable: false,
+    fields: [
+      { name: "head_html", label: "Head scripts", type: "html", max: 20000, help: "Pasted into <head>, e.g. Google Analytics, Meta Pixel, GTM." },
+      { name: "body_html", label: "Body scripts", type: "html", max: 20000, help: "Pasted right after <body> opens, e.g. a GTM <noscript> tag." },
     ],
   },
 
@@ -245,6 +263,50 @@ export const EXTRA_SECTIONS: SectionDef[] = [
       text("success_button", "Thank-you button text", 40),
     ],
   },
+
+  // ------------------------------------------------------------------ legal pages
+  { key: "legal_privacy_seo", page: "legal", label: "Privacy Policy: search & sharing", description: "How the Privacy Policy page appears in Google and when shared.", toggleable: false, fields: seoFields() },
+  {
+    key: "legal_privacy",
+    page: "legal",
+    label: "Privacy Policy",
+    description: "Content of the /privacy-policy page.",
+    toggleable: false,
+    fields: [
+      text("eyebrow", "Small label", 80),
+      text("title", "Heading", 120),
+      area("description", "Subheading", 400),
+      {
+        name: "sections",
+        label: "Sections",
+        type: "list",
+        itemLabel: "Section",
+        max: 20,
+        fields: [text("heading", "Heading", 120), area("text", "Text", 4000)],
+      },
+    ],
+  },
+  { key: "legal_terms_seo", page: "legal", label: "Terms & Conditions: search & sharing", description: "How the Terms & Conditions page appears in Google and when shared.", toggleable: false, fields: seoFields() },
+  {
+    key: "legal_terms",
+    page: "legal",
+    label: "Terms & Conditions",
+    description: "Content of the /terms-conditions page.",
+    toggleable: false,
+    fields: [
+      text("eyebrow", "Small label", 80),
+      text("title", "Heading", 120),
+      area("description", "Subheading", 400),
+      {
+        name: "sections",
+        label: "Sections",
+        type: "list",
+        itemLabel: "Section",
+        max: 20,
+        fields: [text("heading", "Heading", 120), area("text", "Text", 4000)],
+      },
+    ],
+  },
 ];
 
 /** Built-in wording. These reproduce the pages exactly as they were before they became editable. */
@@ -253,6 +315,10 @@ export const EXTRA_DEFAULTS: Record<string, SectionData> = {
     items: menuLinks.map((m) => ({ name: m.name, detail: m.detail, url: m.target })),
     cta_label: "Let's talk",
     cta_url: "/contact",
+  },
+  site_scripts: {
+    head_html: "",
+    body_html: "",
   },
 
   about_seo: {
@@ -360,5 +426,87 @@ export const EXTRA_DEFAULTS: Record<string, SectionData> = {
     success_title: "Message received.",
     success_text: "Thank you. We have your inquiry and will reply personally, usually within one working day.",
     success_button: "Send another message",
+  },
+
+  legal_privacy_seo: {
+    title: "Privacy Policy — ReckoMEDIA",
+    description: "How ReckoMEDIA collects, uses and protects your information.",
+    og_image: "",
+  },
+  legal_privacy: {
+    eyebrow: "Legal",
+    title: "Privacy Policy",
+    description: "How we collect, use and protect the information you share with us.",
+    sections: [
+      {
+        heading: "Information we collect",
+        text: "We collect information you provide directly, such as your name, email address, phone number and project details, when you submit a contact or inquiry form, book a call, or correspond with us by email or WhatsApp. We also collect limited technical information automatically, such as your IP address, browser type and pages visited, through analytics and tracking tools described below.",
+      },
+      {
+        heading: "How we use your information",
+        text: "We use the information we collect to respond to inquiries, provide quotes, deliver the services you request, improve our website and marketing, and comply with legal obligations. We do not sell your personal information.",
+      },
+      {
+        heading: "Cookies and tracking",
+        text: "Our website may use cookies and similar technologies, including advertising and analytics tools such as Google Ads, Google Analytics and Meta (Facebook/Instagram) Pixel, to understand how visitors use the site and to measure the performance of our marketing campaigns. You can control cookies through your browser settings.",
+      },
+      {
+        heading: "Third-party services",
+        text: "We use third-party service providers, including Supabase for data storage, and advertising platforms such as Google and Meta, to operate our website and campaigns. These providers process information on our behalf and are bound by their own privacy and security practices.",
+      },
+      {
+        heading: "Data retention and security",
+        text: "We retain personal information only as long as needed for the purposes described here, or as required by law, and we take reasonable technical and organizational measures to protect it against unauthorized access, loss or misuse.",
+      },
+      {
+        heading: "Your rights",
+        text: "Depending on where you live, you may have the right to access, correct or delete your personal information, or to object to certain uses of it. To exercise these rights, contact us using the details on our Contact page.",
+      },
+      {
+        heading: "Changes to this policy",
+        text: "We may update this Privacy Policy from time to time. The latest version will always be available on this page.",
+      },
+    ],
+  },
+
+  legal_terms_seo: {
+    title: "Terms & Conditions — ReckoMEDIA",
+    description: "The terms that govern use of the ReckoMEDIA website and services.",
+    og_image: "",
+  },
+  legal_terms: {
+    eyebrow: "Legal",
+    title: "Terms & Conditions",
+    description: "The terms that apply when you use our website or engage us for services.",
+    sections: [
+      {
+        heading: "Using our website",
+        text: "By using this website, you agree to use it only for lawful purposes and in a way that does not infringe the rights of, or restrict or inhibit the use and enjoyment of, this site by any third party.",
+      },
+      {
+        heading: "Our services",
+        text: "Any services we provide, such as advertising management, social media management, web design or related digital marketing services, are agreed separately in writing (for example by email or a signed proposal) and are governed by the specific scope, fees and timelines set out there. These general terms apply in addition to, not instead of, that agreement.",
+      },
+      {
+        heading: "Payments",
+        text: "Fees, payment schedules and refund terms are set out in the proposal or agreement for each engagement. Late payment may result in a pause of services until payment is received.",
+      },
+      {
+        heading: "Intellectual property",
+        text: "Unless otherwise agreed in writing, final deliverables are transferred to the client on full payment. We retain the right to showcase completed work in our own portfolio and marketing materials unless the client requests otherwise in writing.",
+      },
+      {
+        heading: "Advertising spend and platform risk",
+        text: "Where we manage advertising campaigns on platforms such as Google Ads or Meta Ads, advertising spend is separate from our service fees and is billed directly by the platform or passed through as agreed. We do not control, and are not liable for, decisions made by third-party advertising platforms, including account restrictions or policy changes.",
+      },
+      {
+        heading: "Limitation of liability",
+        text: "To the fullest extent permitted by law, ReckoMEDIA is not liable for any indirect, incidental or consequential loss arising from the use of our website or services, including loss of revenue, data or business opportunity.",
+      },
+      {
+        heading: "Changes to these terms",
+        text: "We may update these Terms & Conditions from time to time. The latest version will always be available on this page.",
+      },
+    ],
   },
 };

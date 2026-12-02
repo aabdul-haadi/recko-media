@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Inter, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#121410"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C6FF1A" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#D8FF4A" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#C6FF1A" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="30" stdDeviation="35" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A5BFF"/>
+      <stop offset="1" stop-color="#2F3BFF"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C6FF1A" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#C6FF1A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="prod" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2a10"/>
+      <stop offset="1" stop-color="#0b0d08"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <rect width="1600" height="1200" fill="url(#grid)"/>
+  <g transform="rotate(-58 800 600)">
+    <rect x="-200" y="540" width="2000" height="170" fill="url(#beam)" opacity="0.32" filter="url(#blur40)"/>
+    <rect x="-200" y="600" width="2000" height="44" fill="url(#beam)" opacity="0.9" filter="url(#blur12)"/>
+  </g>
+
+  <!-- BROWSER window -->
+  <g filter="url(#shadow)"><rect x="330" y="230" width="900" height="640" rx="22" fill="#121315"/></g>
+  <rect x="330" y="230" width="900" height="640" rx="22" fill="#0e0f11" stroke="#2c2f33" stroke-width="2"/>
+  <path d="M352 230 h856 a22 22 0 0 1 22 22 v34 h-900 v-34 a22 22 0 0 1 22 -22z" fill="#17191c"/>
+  <circle cx="360" cy="258" r="7" fill="#ff5f57"/><circle cx="384" cy="258" r="7" fill="#febc2e"/><circle cx="408" cy="258" r="7" fill="#28c840"/>
+  <rect x="560" y="244" width="440" height="28" rx="14" fill="#0e0f11"/>
+  <text x="780" y="263" text-anchor="middle" font-size="13" fill="#8a8f98">search results</text>
+
+  <!-- search bar -->
+  <rect x="370" y="316" width="640" height="58" rx="29" fill="#1b1d20" stroke="#3a3e44"/>
+  <circle cx="404" cy="343" r="10" fill="none" stroke="#C6FF1A" stroke-width="3"/>
+  <path d="M411 350 l9 9" stroke="#C6FF1A" stroke-width="3" stroke-linecap="round"/>
+  <text x="434" y="352" font-size="20" fill="#fff">buy men's watches online</text>
+  <rect x="694" y="334" width="2" height="22" fill="#C6FF1A"/>
+  <!-- tabs -->
+  <g font-size="14" fill="#8a8f98">
+    <text x="372" y="410" fill="#fff" font-weight="700">All</text>
+    <text x="414" y="410">Shopping</text><text x="500" y="410">Images</text><text x="572" y="410">Maps</text>
+  </g>
+  <rect x="368" y="420" width="32" height="3" rx="1.5" fill="#C6FF1A"/>
+  <line x1="350" y1="424" x2="1210" y2="424" stroke="#25282c"/>
+
+  <!-- SPONSORED AD highlighted -->
+  <rect x="360" y="444" width="660" height="196" rx="18" fill="#C6FF1A" fill-opacity="0.06" stroke="#C6FF1A" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="384" y="478" font-size="13" font-weight="800" fill="#fff">Sponsored</text>
+  <circle cx="398" cy="506" r="14" fill="url(#blue)"/>
+  <text x="398" y="511" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">R</text>
+  <text x="422" y="502" font-size="14" fill="#d7dade">Your Brand</text>
+  <text x="422" y="520" font-size="12" fill="#8a8f98">https://yourbrand.com › watches</text>
+  <text x="384" y="558" font-size="22" font-weight="700" fill="#9aa6ff">Men's Watches | Free Delivery Nationwide</text>
+  <text x="384" y="588" font-size="15" fill="#b9bdc4">Premium designs from Rs 4,999. Cash on delivery, 7-day returns.</text>
+  <g font-size="14" font-weight="600" fill="#9aa6ff">
+    <text x="384" y="620">New Arrivals</text><text x="494" y="620">·</text>
+    <text x="508" y="620">Best Sellers</text><text x="614" y="620">·</text>
+    <text x="628" y="620">Gift Sets</text>
+  </g>
+  <rect x="890" y="458" width="114" height="30" rx="15" fill="#C6FF1A"/>
+  <text x="947" y="478" text-anchor="middle" font-size="12" font-weight="800" fill="#0a0a0a">TOP POSITION</text>
+
+  <!-- organic results (muted) -->
+  <g fill="#2a2d31">
+    <rect x="384" y="668" width="200" height="10" rx="5"/>
+    <rect x="384" y="690" width="420" height="16" rx="8" fill="#33363b"/>
+    <rect x="384" y="716" width="560" height="10" rx="5"/>
+    <rect x="384" y="760" width="180" height="10" rx="5"/>
+    <rect x="384" y="782" width="380" height="16" rx="8" fill="#33363b"/>
+    <rect x="384" y="808" width="520" height="10" rx="5"/>
+  </g>
+
+  <!-- shopping panel right inside browser -->
+  <text x="1050" y="470" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="1.5">SHOPPING</text>
+  <g>
+    <rect x="1050" y="486" width="156" height="150" rx="14" fill="#141618" stroke="#2a2d31"/>
+    <rect x="1062" y="498" width="132" height="84" rx="10" fill="url(#prod)"/>
+    <circle cx="1128" cy="540" r="26" fill="none" stroke="#C6FF1A" stroke-width="3"/>
+    <path d="M1128 540 v-14 M1128 540 l10 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="1118" y="508" width="20" height="8" rx="2" fill="#3a3e44"/>
+    <rect x="1118" y="564" width="20" height="8" rx="2" fill="#3a3e44"/>
+    <text x="1062" y="604" font-size="13" font-weight="600" fill="#fff">Classic Steel</text>
+    <text x="1062" y="624" font-size="14" font-weight="800" fill="#C6FF1A">Rs 6,499</text>
+    <rect x="1050" y="652" width="156" height="150" rx="14" fill="#141618" stroke="#2a2d31"/>
+    <rect x="1062" y="664" width="132" height="84" rx="10" fill="#1b1e40"/>
+    <circle cx="1128" cy="706" r="26" fill="none" stroke="#9aa6ff" stroke-width="3"/>
+    <path d="M1128 706 v-14 M1128 706 l-10 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="1062" y="770" font-size="13" font-weight="600" fill="#fff">Night Chrono</text>
+    <text x="1062" y="790" font-size="14" font-weight="800" fill="#C6FF1A">Rs 8,999</text>
+  </g>
+
+  <g transform="translate(-30 -60)"><!-- KEYWORD INTENT card (top-left) -->
+  <g filter="url(#shadow)"><rect x="110" y="110" width="360" height="230" rx="22" fill="#141618"/></g>
+  <rect x="110" y="110" width="360" height="230" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="140" y="152" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">KEYWORD INTENT</text>
+  <g font-size="15">
+    <text x="140" y="196" fill="#fff" font-weight="600">buy watches online</text>
+    <rect x="364" y="178" width="78" height="26" rx="13" fill="#C6FF1A"/>
+    <text x="403" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#0a0a0a">HIGH</text>
+    <text x="140" y="246" fill="#fff" font-weight="600">watch price karachi</text>
+    <rect x="364" y="228" width="78" height="26" rx="13" fill="#C6FF1A" fill-opacity="0.6"/>
+    <text x="403" y="246" text-anchor="middle" font-size="12" font-weight="800" fill="#0a0a0a">HIGH</text>
+    <text x="140" y="296" fill="#8a8f98" font-weight="600">watch wallpaper</text>
+    <rect x="364" y="278" width="78" height="26" rx="13" fill="#2a2d31"/>
+    <text x="403" y="296" text-anchor="middle" font-size="12" font-weight="800" fill="#8a8f98">EXCLUDE</text>
+  </g>
+
+  </g>
+  <!-- NEW ORDER card (top-right) -->
+  <g filter="url(#shadow)"><rect x="1140" y="120" width="360" height="140" rx="22" fill="#141618"/></g>
+  <rect x="1140" y="120" width="360" height="140" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <rect x="1168" y="154" width="64" height="64" rx="16" fill="#C6FF1A"/>
+  <path d="M1184 172 h6 l6 24 h20 l5 -16 h-28" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1199" cy="204" r="3.5" fill="#0a0a0a"/><circle cx="1214" cy="204" r="3.5" fill="#0a0a0a"/>
+  <text x="1250" y="170" font-size="13" font-weight="700" fill="#C6FF1A" letter-spacing="2">NEW ORDER</text>
+  <text x="1250" y="198" font-size="20" font-weight="700" fill="#fff">Classic Steel × 1</text>
+  <text x="1250" y="224" font-size="14" fill="#8a8f98">From Search · just now</text>
+
+  <!-- REPORTING card (bottom-right) -->
+  <g filter="url(#shadow)"><rect x="1080" y="830" width="420" height="270" rx="22" fill="#141618"/></g>
+  <rect x="1080" y="830" width="420" height="270" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="1110" y="874" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">REVENUE · ROAS</text>
+  <rect x="1380" y="854" width="90" height="28" rx="14" fill="#1b1d20" stroke="#2a2d31"/>
+  <text x="1425" y="873" text-anchor="middle" font-size="12" font-weight="600" fill="#d7dade">Weekly</text>
+  <path d="M1110 1060 L1150 1040 L1190 1046 L1230 1012 L1270 1020 L1310 984 L1350 990 L1390 950 L1430 958 L1470 916 L1470 1070 L1110 1070 Z" fill="url(#area)"/>
+  <path d="M1110 1060 L1150 1040 L1190 1046 L1230 1012 L1270 1020 L1310 984 L1350 990 L1390 950 L1430 958 L1470 916" fill="none" stroke="#C6FF1A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1110 1066 L1170 1060 L1230 1056 L1290 1050 L1350 1046 L1410 1040 L1470 1036" fill="none" stroke="#4A5BFF" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="1470" cy="916" r="7" fill="#C6FF1A" stroke="#141618" stroke-width="3"/>
+  <g font-size="12" font-weight="600">
+    <circle cx="1116" cy="906" r="5" fill="#C6FF1A"/><text x="1128" y="910" fill="#d7dade">Revenue</text>
+    <circle cx="1206" cy="906" r="5" fill="#4A5BFF"/><text x="1218" y="910" fill="#d7dade">Ad spend</text>
+  </g>
+
+  <!-- CONVERSION TRACKING chip (bottom-left) -->
+  <g filter="url(#shadow)"><rect x="110" y="900" width="420" height="180" rx="22" fill="#141618"/></g>
+  <rect x="110" y="900" width="420" height="180" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="140" y="942" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">THE JOURNEY</text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <circle cx="170" cy="1000" r="26" fill="#1b1d20" stroke="#3a3e44" stroke-width="2"/>
+    <circle cx="167" cy="997" r="8" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M173 1003 l6 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="170" y="1050" fill="#d7dade">Search</text>
+    <circle cx="270" cy="1000" r="26" fill="#1b1d20" stroke="#3a3e44" stroke-width="2"/>
+    <path d="M262 990 l18 10 -18 10z" fill="#fff"/>
+    <text x="270" y="1050" fill="#d7dade">Click</text>
+    <circle cx="370" cy="1000" r="26" fill="url(#blue)"/>
+    <path d="M358 994 h5 l4 14 h12 l3 -10 h-17" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="370" y="1050" fill="#d7dade">Cart</text>
+    <circle cx="470" cy="1000" r="26" fill="#C6FF1A"/>
+    <path d="M459 1000 l7 7 14 -14" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="470" y="1050" fill="#C6FF1A">Sale</text>
+  </g>
+  <g stroke="#C6FF1A" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="3 6">
+    <line x1="198" y1="1000" x2="242" y2="1000"/><line x1="298" y1="1000" x2="342" y2="1000"/><line x1="398" y1="1000" x2="442" y2="1000"/>
+  </g>
+
+  </svg>

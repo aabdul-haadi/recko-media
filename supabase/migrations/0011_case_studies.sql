@@ -72,7 +72,7 @@ create or replace function public.swap_case_study(p_id uuid,p_other uuid,p_order
 returns void language plpgsql security definer set search_path = public as $$
 declare a bigint; b bigint;
 begin
-  if not public.is_admin() then raise exception 'forbidden' using errcode='42501'; end;
+  if not public.is_admin() then raise exception 'forbidden' using errcode='42501'; end if;
   lock table public.case_studies in share row exclusive mode;
   select display_order into a from public.case_studies where id=p_id;
   select display_order into b from public.case_studies where id=p_other;

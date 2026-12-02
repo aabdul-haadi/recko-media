@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#121410"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C6FF1A" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#D8FF4A" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#C6FF1A" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="32" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A5BFF"/>
+      <stop offset="1" stop-color="#2F3BFF"/>
+    </linearGradient>
+    <linearGradient id="vid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2a10"/>
+      <stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <linearGradient id="prod" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1e40"/>
+      <stop offset="1" stop-color="#0b0c18"/>
+    </linearGradient>
+    <clipPath id="vidclip"><rect x="140" y="194" width="320" height="180" rx="12"/></clipPath>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <g transform="rotate(-60 820 500)">
+    <rect x="-300" y="440" width="2200" height="170" fill="url(#beam)" opacity="0.32" filter="url(#blur40)"/>
+    <rect x="-300" y="500" width="2200" height="44" fill="url(#beam)" opacity="0.9" filter="url(#blur12)"/>
+  </g>
+
+  <!-- CAMPAIGNS dashboard (center) -->
+  <g filter="url(#shadow)"><rect x="520" y="130" width="560" height="660" rx="24" fill="#121315"/></g>
+  <rect x="520" y="130" width="560" height="660" rx="24" fill="#0e0f11" stroke="#2c2f33" stroke-width="2"/>
+  <path d="M544 130 h512 a24 24 0 0 1 24 24 v40 h-560 v-40 a24 24 0 0 1 24 -24z" fill="#17191c"/>
+  <circle cx="550" cy="162" r="6" fill="#ff5f57"/><circle cx="570" cy="162" r="6" fill="#febc2e"/><circle cx="590" cy="162" r="6" fill="#28c840"/>
+  <text x="800" y="167" text-anchor="middle" font-size="13" fill="#8a8f98">Campaigns</text>
+
+  <text x="552" y="236" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">ALL CAMPAIGNS</text>
+  <rect x="948" y="216" width="100" height="30" rx="15" fill="#1b1d20" stroke="#2a2d31"/>
+  <text x="998" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="#d7dade">Last 30 days</text>
+
+  <!-- KPI row -->
+  <g>
+    <rect x="552" y="262" width="156" height="92" rx="14" fill="#1b1d20"/>
+    <text x="570" y="290" font-size="12" fill="#8a8f98">Conversions</text>
+    <rect x="570" y="306" width="88" height="22" rx="6" fill="#fff" fill-opacity="0.85"/>
+    <path d="M664 332 l10 -10 8 6 14 -16" fill="none" stroke="#C6FF1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="722" y="262" width="156" height="92" rx="14" fill="#1b1d20"/>
+    <text x="740" y="290" font-size="12" fill="#8a8f98">Cost / conv.</text>
+    <rect x="740" y="306" width="72" height="22" rx="6" fill="#fff" fill-opacity="0.85"/>
+    <path d="M830 312 l10 8 8 -4 14 12" fill="none" stroke="#C6FF1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="892" y="262" width="156" height="92" rx="14" fill="#C6FF1A" fill-opacity="0.12" stroke="#C6FF1A" stroke-opacity="0.5"/>
+    <text x="910" y="290" font-size="12" fill="#C6FF1A">Conv. value</text>
+    <rect x="910" y="306" width="96" height="22" rx="6" fill="#C6FF1A"/>
+  </g>
+
+  <!-- table header -->
+  <g font-size="11" font-weight="700" fill="#5a5f66" letter-spacing="1.2">
+    <text x="552" y="394">CAMPAIGN</text>
+    <text x="790" y="394">BID STRATEGY</text>
+    <text x="1048" y="394" text-anchor="end">STATUS</text>
+  </g>
+  <line x1="552" y1="406" x2="1048" y2="406" stroke="#25282c"/>
+
+  <!-- rows -->
+  <g font-size="15">
+    <!-- Search -->
+    <rect x="552" y="420" width="496" height="76" rx="14" fill="#1b1d20"/>
+    <rect x="570" y="438" width="40" height="40" rx="10" fill="#C6FF1A"/>
+    <circle cx="587" cy="455" r="8" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+    <path d="M593 461 l7 7" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>
+    <text x="624" y="454" font-weight="700" fill="#fff">Search</text>
+    <text x="624" y="474" font-size="12" fill="#8a8f98">Brand + Non-brand</text>
+    <text x="790" y="464" font-size="13" fill="#d7dade">Max. conversions</text>
+    <circle cx="974" cy="459" r="5" fill="#C6FF1A"/>
+    <text x="1032" y="464" text-anchor="end" font-size="13" font-weight="600" fill="#C6FF1A">Active</text>
+    <!-- Shopping -->
+    <rect x="552" y="508" width="496" height="76" rx="14" fill="#1b1d20"/>
+    <rect x="570" y="526" width="40" height="40" rx="10" fill="url(#blue)"/>
+    <path d="M578 538 h5 l4 16 h14 l4 -11 h-20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="624" y="542" font-weight="700" fill="#fff">Shopping</text>
+    <text x="624" y="562" font-size="12" fill="#8a8f98">Product feed</text>
+    <text x="790" y="552" font-size="13" fill="#d7dade">Target ROAS</text>
+    <circle cx="974" cy="547" r="5" fill="#C6FF1A"/>
+    <text x="1032" y="552" text-anchor="end" font-size="13" font-weight="600" fill="#C6FF1A">Active</text>
+    <!-- PMax -->
+    <rect x="552" y="596" width="496" height="76" rx="14" fill="#C6FF1A" fill-opacity="0.08" stroke="#C6FF1A" stroke-opacity="0.6"/>
+    <rect x="570" y="614" width="40" height="40" rx="10" fill="#fff"/>
+    <path d="M590 620 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#0a0a0a"/>
+    <text x="624" y="630" font-weight="700" fill="#fff">Performance Max</text>
+    <text x="624" y="650" font-size="12" fill="#8a8f98">All channels</text>
+    <text x="790" y="640" font-size="13" fill="#d7dade">Max. conv. value</text>
+    <circle cx="974" cy="635" r="5" fill="#C6FF1A"/>
+    <text x="1032" y="640" text-anchor="end" font-size="13" font-weight="600" fill="#C6FF1A">Active</text>
+    <!-- Video -->
+    <rect x="552" y="684" width="496" height="76" rx="14" fill="#1b1d20"/>
+    <rect x="570" y="702" width="40" height="40" rx="10" fill="#2a2d31" stroke="#C6FF1A" stroke-opacity="0.6"/>
+    <path d="M584 712 l14 10 -14 10z" fill="#C6FF1A"/>
+    <text x="624" y="718" font-weight="700" fill="#fff">YouTube</text>
+    <text x="624" y="738" font-size="12" fill="#8a8f98">In-stream video</text>
+    <text x="790" y="728" font-size="13" fill="#d7dade">Target CPA</text>
+    <circle cx="974" cy="723" r="5" fill="#C6FF1A"/>
+    <text x="1032" y="728" text-anchor="end" font-size="13" font-weight="600" fill="#C6FF1A">Active</text>
+  </g>
+
+  <!-- VIDEO AD card (left top) -->
+  <g filter="url(#shadow)"><rect x="120" y="150" width="360" height="300" rx="22" fill="#141618"/></g>
+  <rect x="120" y="150" width="360" height="300" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="140" y="180" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">VIDEO AD</text>
+  <g clip-path="url(#vidclip)">
+    <rect x="140" y="194" width="320" height="180" fill="url(#vid)"/>
+    <g transform="rotate(-60 300 284)"><rect x="160" y="270" width="280" height="24" fill="#C6FF1A" opacity="0.5" filter="url(#blur12)"/></g>
+    <circle cx="300" cy="284" r="30" fill="#000" fill-opacity="0.5" stroke="#fff" stroke-opacity="0.6" stroke-width="2"/>
+    <path d="M292 270 l22 14 -22 14z" fill="#fff"/>
+    <rect x="152" y="206" width="38" height="22" rx="5" fill="#C6FF1A"/>
+    <text x="171" y="221" text-anchor="middle" font-size="11" font-weight="800" fill="#0a0a0a">Ad</text>
+    <rect x="352" y="330" width="96" height="32" rx="6" fill="#000" fill-opacity="0.7" stroke="#fff" stroke-opacity="0.3"/>
+    <text x="400" y="351" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Skip in 5 ▸</text>
+    <rect x="140" y="370" width="320" height="4" fill="#fff" fill-opacity="0.2"/>
+    <rect x="140" y="370" width="90" height="4" fill="#C6FF1A"/>
+  </g>
+  <circle cx="158" cy="410" r="16" fill="url(#blue)"/>
+  <text x="158" y="415" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">R</text>
+  <text x="184" y="406" font-size="14" font-weight="700" fill="#fff">Your Brand</text>
+  <text x="184" y="424" font-size="12" fill="#8a8f98">Sponsored · yourbrand.com</text>
+  <rect x="380" y="394" width="80" height="32" rx="16" fill="#2F3BFF"/>
+  <text x="420" y="415" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Visit</text>
+
+  <!-- KEYWORD RESEARCH (left bottom) -->
+  <rect x="120" y="490" width="360" height="300" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="150" y="532" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">KEYWORD RESEARCH</text>
+  <g font-size="14" font-weight="600">
+    <text x="150" y="576" fill="#fff">men's watches</text>
+    <rect x="150" y="588" width="300" height="8" rx="4" fill="#25282c"/><rect x="150" y="588" width="250" height="8" rx="4" fill="#C6FF1A"/>
+    <text x="150" y="632" fill="#fff">watches for men price</text>
+    <rect x="150" y="644" width="300" height="8" rx="4" fill="#25282c"/><rect x="150" y="644" width="190" height="8" rx="4" fill="#C6FF1A" fill-opacity="0.8"/>
+    <text x="150" y="688" fill="#fff">gift watch for him</text>
+    <rect x="150" y="700" width="300" height="8" rx="4" fill="#25282c"/><rect x="150" y="700" width="130" height="8" rx="4" fill="#4A5BFF"/>
+    <text x="150" y="744" fill="#d7dade">automatic watch online</text>
+    <rect x="150" y="756" width="300" height="8" rx="4" fill="#25282c"/><rect x="150" y="756" width="90" height="8" rx="4" fill="#4A5BFF" fill-opacity="0.7"/>
+  </g>
+  <text x="450" y="532" text-anchor="end" font-size="12" fill="#8a8f98">Search volume</text>
+
+  <!-- SHOPPING listing (right top) -->
+  <g filter="url(#shadow)"><rect x="1120" y="150" width="360" height="300" rx="22" fill="#141618"/></g>
+  <rect x="1120" y="150" width="360" height="300" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="1150" y="190" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">SHOPPING AD</text>
+  <rect x="1150" y="210" width="140" height="210" rx="14" fill="#1b1d20" stroke="#C6FF1A" stroke-opacity="0.6"/>
+  <rect x="1162" y="222" width="116" height="100" rx="10" fill="url(#vid)"/>
+  <circle cx="1220" cy="272" r="28" fill="none" stroke="#C6FF1A" stroke-width="3"/>
+  <path d="M1220 272 v-15 M1220 272 l11 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1162" y="346" font-size="13" font-weight="600" fill="#fff">Classic Steel</text>
+  <text x="1162" y="368" font-size="15" font-weight="800" fill="#C6FF1A">Rs 6,499</text>
+  <text x="1162" y="388" font-size="11" fill="#8a8f98">yourbrand.com</text>
+  <text x="1162" y="406" font-size="11" fill="#C6FF1A">★★★★★</text>
+  <rect x="1306" y="210" width="144" height="210" rx="14" fill="#1b1d20" stroke="#2a2d31"/>
+  <rect x="1318" y="222" width="120" height="100" rx="10" fill="url(#prod)"/>
+  <circle cx="1378" cy="272" r="28" fill="none" stroke="#9aa6ff" stroke-width="3"/>
+  <path d="M1378 272 v-15 M1378 272 l-11 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1318" y="346" font-size="13" font-weight="600" fill="#fff">Night Chrono</text>
+  <text x="1318" y="368" font-size="15" font-weight="800" fill="#C6FF1A">Rs 8,999</text>
+  <text x="1318" y="388" font-size="11" fill="#8a8f98">yourbrand.com</text>
+  <text x="1318" y="406" font-size="11" fill="#8a8f98">Free delivery</text>
+
+  <!-- CONVERSION TRACKING + BID (right bottom) -->
+  <rect x="1120" y="490" width="360" height="300" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="1150" y="532" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">BID STRATEGY</text>
+  <!-- gauge -->
+  <path d="M1170 680 A 90 90 0 0 1 1350 680" fill="none" stroke="#25282c" stroke-width="18" stroke-linecap="round"/>
+  <path d="M1170 680 A 90 90 0 0 1 1318 616" fill="none" stroke="#C6FF1A" stroke-width="18" stroke-linecap="round"/>
+  <line x1="1260" y1="680" x2="1316" y2="628" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="1260" cy="680" r="9" fill="#fff"/>
+  <text x="1260" y="720" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Target ROAS</text>
+  <text x="1380" y="584" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="1.5">TRACKING</text>
+  <g font-size="13" font-weight="600">
+    <circle cx="1386" cy="612" r="5" fill="#C6FF1A"/><text x="1398" y="617" fill="#d7dade">Purchase</text>
+    <circle cx="1386" cy="640" r="5" fill="#C6FF1A"/><text x="1398" y="645" fill="#d7dade">Lead</text>
+    <circle cx="1386" cy="668" r="5" fill="#C6FF1A"/><text x="1398" y="673" fill="#d7dade">Call</text>
+  </g>
+  <line x1="1150" y1="744" x2="1450" y2="744" stroke="#2a2d31"/>
+  <circle cx="1158" cy="768" r="6" fill="#C6FF1A"/>
+  <text x="1172" y="773" font-size="14" font-weight="600" fill="#C6FF1A">Conversion tracking verified</text>
+
+  <!-- campaign type chips bottom -->
+  <rect x="610" y="830" width="380" height="48" rx="24" fill="#141618" stroke="#2a2d31"/>
+  <text x="800" y="860" text-anchor="middle" font-size="15" font-weight="600" fill="#d7dade">Search · Shopping · PMax · YouTube</text>
+</svg>

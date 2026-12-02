@@ -23,15 +23,15 @@ export function Process() {
         <div className="border-t border-border">
           {steps.map((step, i) => (
             <Reveal key={`${step.title}-${i}`} delay={i * 80}>
-              <div className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-border py-7 transition-colors duration-300 hover:bg-foreground/[0.04] md:grid-cols-[auto_auto_1fr_auto] md:gap-10 md:px-4 md:py-9">
-                <span className="font-sans text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <span className="recko-subheading font-display transition-transform duration-300 group-hover:translate-x-2">
+              <div className="group grid grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 border-b border-border py-7 transition-colors duration-300 hover:bg-foreground/[0.04] md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.4fr)_auto] md:gap-x-8 md:py-9">
+                <span className="self-start pt-1 font-sans text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <span className="recko-subheading min-w-0 font-display [overflow-wrap:anywhere]">
                   {step.title}
                 </span>
-                <span className="recko-process-description hidden max-w-md justify-self-end text-sm leading-relaxed text-muted-foreground md:block">
+                <span className="recko-process-description col-start-2 row-start-2 min-w-0 max-w-md text-muted-foreground [overflow-wrap:anywhere] md:col-start-3 md:row-start-1">
                   {step.description}
                 </span>
-                <ArrowUpRight className="size-5 -translate-x-1 text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:size-6" />
+                <ArrowUpRight aria-hidden="true" className="col-start-3 row-start-1 mt-1 size-5 md:col-start-4 -translate-x-1 text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:size-6" />
               </div>
             </Reveal>
           ))}

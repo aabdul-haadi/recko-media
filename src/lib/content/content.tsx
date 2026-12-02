@@ -16,7 +16,9 @@ export type SiteContent = {
   preview: boolean;
 };
 
-const FETCH_TIMEOUT_MS = 4000;
+// Caps the worst case when Supabase is slow/unreachable — the root loader awaits this on
+// every uncached request, so a long timeout here directly delays first paint for every page.
+const FETCH_TIMEOUT_MS = 2500;
 
 export function buildContent(
   rows: { key: string; data: SectionData; enabled: boolean }[],
@@ -43,9 +45,18 @@ function withTimeout<T>(promise: PromiseLike<T>): Promise<T> {
   ]);
 }
 
+// The root route's loader awaits this on every request, so it gates time-to-first-byte for every
+// page. A short server-side cache turns almost every request into zero Supabase round-trips
+// instead of one; the client's postgres_changes subscription (ContentProvider, below) still
+// refreshes open tabs within ~400ms of a publish, so this doesn't slow down seeing new content —
+// it only removes the redundant re-fetch of content that hasn't changed.
+const CONTENT_CACHE_TTL_MS = 15_000;
+let contentCache: { value: SiteContent; expiresAt: number } | undefined;
+
 /** Reads ONLY published rows (anonymous access). Falls back to built-in copy if anything fails. */
 export async function fetchPublishedContent(): Promise<SiteContent> {
   if (!isSupabaseConfigured()) return fallbackContent;
+  if (contentCache && contentCache.expiresAt > Date.now()) return contentCache.value;
   try {
     const supabase = getSupabase();
     const [content, services] = await withTimeout(
@@ -55,7 +66,9 @@ export async function fetchPublishedContent(): Promise<SiteContent> {
       ]),
     );
     if (content.error || services.error) return fallbackContent;
-    return buildContent(content.data as never, services.data as PublicService[]);
+    const value = buildContent(content.data as never, services.data as PublicService[]);
+    contentCache = { value, expiresAt: Date.now() + CONTENT_CACHE_TTL_MS };
+    return value;
   } catch {
     return fallbackContent;
   }

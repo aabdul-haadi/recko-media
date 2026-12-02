@@ -20,6 +20,10 @@ import { getSupabase } from "@/lib/supabase";
 import { useQueryClient } from "@tanstack/react-query";
 import { useConfirm } from "./confirm";
 import { ErrorState, PageHeader } from "./shared";
+import { RichTextEditor } from "./RichTextEditor";
+import { sanitizeHtml } from "@/lib/sanitize-html";
+
+const RICH_TEXT_FIELDS = ["overview", "challenge", "objectives", "strategy", "execution", "results", "testimonial"] as const;
 
 export function CaseStudiesAdminPage() {
   const confirm = useConfirm();
@@ -56,7 +60,8 @@ export function CaseStudiesAdminPage() {
     if (!editing) return;
     setBusy(true);
     try {
-      await saveCaseStudy({ ...editing, status });
+      const sanitized = Object.fromEntries(RICH_TEXT_FIELDS.map((field) => [field, sanitizeHtml(editing[field] ?? "")]));
+      await saveCaseStudy({ ...editing, ...sanitized, status });
       toast.success(status === "published" ? "Case study published." : "Draft saved.");
       setDirty(false);
       setEditing(null);
@@ -237,21 +242,21 @@ export function CaseStudiesAdminPage() {
                 <Field label="Completion date"><Input type="date" value={editing.completion_date ?? ""} onChange={(event) => update("completion_date", event.target.value || null)} /></Field>
                 <Field label="Display order"><Input type="number" value={editing.display_order ?? 0} onChange={(event) => update("display_order", Number(event.target.value))} /></Field>
                 <Field label="Short description" className="md:col-span-2"><Textarea value={editing.short_description ?? ""} maxLength={500} onChange={(event) => update("short_description", event.target.value)} /></Field>
-                <Field label="Full overview" className="md:col-span-2"><Textarea rows={5} value={editing.overview ?? ""} onChange={(event) => update("overview", event.target.value)} /></Field>
+                <Field label="Full overview" className="md:col-span-2"><RichTextEditor value={editing.overview ?? ""} onChange={(html) => update("overview", html)} /></Field>
               </section>
               <section className="grid gap-4 md:grid-cols-2">
-                <Field label="Client challenge"><Textarea rows={5} value={editing.challenge ?? ""} onChange={(event) => update("challenge", event.target.value)} /></Field>
-                <Field label="Objectives"><Textarea rows={5} value={editing.objectives ?? ""} onChange={(event) => update("objectives", event.target.value)} /></Field>
-                <Field label="Strategy"><Textarea rows={5} value={editing.strategy ?? ""} onChange={(event) => update("strategy", event.target.value)} /></Field>
-                <Field label="Execution"><Textarea rows={5} value={editing.execution ?? ""} onChange={(event) => update("execution", event.target.value)} /></Field>
+                <Field label="Client challenge"><RichTextEditor value={editing.challenge ?? ""} onChange={(html) => update("challenge", html)} /></Field>
+                <Field label="Objectives"><RichTextEditor value={editing.objectives ?? ""} onChange={(html) => update("objectives", html)} /></Field>
+                <Field label="Strategy"><RichTextEditor value={editing.strategy ?? ""} onChange={(html) => update("strategy", html)} /></Field>
+                <Field label="Execution"><RichTextEditor value={editing.execution ?? ""} onChange={(html) => update("execution", html)} /></Field>
                 <Field label="Services delivered (one per line)" className="md:col-span-2"><Textarea value={(editing.services ?? []).join("\n")} onChange={(event) => update("services", event.target.value.split("\n").map((value) => value.trim()).filter(Boolean).slice(0, 20))} /></Field>
               </section>
               <section className="grid gap-4 md:grid-cols-2">
-                <Field label="Results"><Textarea rows={4} value={editing.results ?? ""} onChange={(event) => update("results", event.target.value)} /></Field>
+                <Field label="Results"><RichTextEditor value={editing.results ?? ""} onChange={(html) => update("results", html)} /></Field>
                 <Field label="Key metrics (Label | Value, one per line)">
                   <Textarea rows={4} value={(editing.metrics ?? []).map((metric) => `${metric.label} | ${metric.value}`).join("\n")} onChange={(event) => update("metrics", event.target.value.split("\n").map((line) => { const [label, ...rest] = line.split("|"); return { label: label?.trim() ?? "", value: rest.join("|").trim() }; }).filter((metric) => metric.label || metric.value))} />
                 </Field>
-                <Field label="Client testimonial"><Textarea rows={4} value={editing.testimonial ?? ""} onChange={(event) => update("testimonial", event.target.value)} /></Field>
+                <Field label="Client testimonial"><RichTextEditor value={editing.testimonial ?? ""} onChange={(html) => update("testimonial", html)} /></Field>
                 <Field label="Testimonial attribution"><Input value={editing.testimonial_attribution ?? ""} onChange={(event) => update("testimonial_attribution", event.target.value)} /></Field>
               </section>
               <section className="grid gap-4 md:grid-cols-2">
@@ -287,7 +292,7 @@ export function CaseStudiesAdminPage() {
       <Dialog open={Boolean(preview)} onOpenChange={(open) => { if (!open) setPreview(null); }}>
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
           <DialogHeader><DialogTitle>{preview?.title}</DialogTitle><DialogDescription>Case study preview</DialogDescription></DialogHeader>
-          {preview && <div className="space-y-5"><p className="text-sm text-muted-foreground">{preview.industry} · {preview.category}</p><p className="text-lg">{preview.short_description}</p>{preview.overview && <p>{preview.overview}</p>}{preview.results && <p><strong>Results:</strong> {preview.results}</p>}{preview.status !== "published" && <p className="rounded border p-3 text-sm">Draft preview — not public</p>}</div>}
+          {preview && <div className="space-y-5"><p className="text-sm text-muted-foreground">{preview.industry} · {preview.category}</p><p className="text-lg">{preview.short_description}</p>{preview.overview && <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.overview) }} />}{preview.results && <div><strong>Results:</strong> <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.results) }} /></div>}{preview.status !== "published" && <p className="rounded border p-3 text-sm">Draft preview — not public</p>}</div>}
         </DialogContent>
       </Dialog>
     </>

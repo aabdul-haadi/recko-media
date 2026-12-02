@@ -9,23 +9,19 @@ export function About() {
   return (
     <section id="about" className="recko-story-about" aria-labelledby="recko-about-title">
       <div className="recko-story-heading">
-        <div>
-          <p className="recko-story-label">
-            <span>04</span> {c["label"]}
-          </p>
-          <h2 id="recko-about-title" className="font-display">
-            <SplitReveal key={c["heading_1"]} text={c["heading_1"]} />{" "}
-            <SplitReveal key={c["heading_2"]} text={c["heading_2"]} />
-          </h2>
-        </div>
-        <p className="recko-story-intro text-base leading-relaxed">{c["intro"]}</p>
-      </div>
-
-      <div className="recko-story-connection">
-        <span className="recko-story-caption recko-story-idea">IDEA</span>
+        <p className="recko-story-label">{c["label"]}</p>
+        <h2 id="recko-about-title" className="font-display">
+          <SplitReveal key={c["heading_1"]} text={c["heading_1"]} />{" "}
+          <SplitReveal key={c["heading_2"]} text={c["heading_2"]} />
+        </h2>
         <div className="recko-story-brand">
           <BrandLogo large />
         </div>
+      </div>
+
+      <div className="recko-story-connection">
+        <p className="recko-story-intro text-base leading-relaxed">{c["intro"]}</p>
+        <span className="recko-story-caption recko-story-idea">IDEA</span>
         <span className="recko-story-marker" aria-hidden="true" />
         <p className="recko-story-description text-base leading-relaxed md:text-lg">
           {c["description_1"]}
@@ -35,7 +31,10 @@ export function About() {
             {c["link_label"]} <ArrowUpRight aria-hidden="true" />
           </a>
         </p>
-        <span className="recko-story-caption recko-story-system">WORKING SYSTEM</span>
+        <div className="recko-story-system">
+          <span className="recko-story-caption">WORKING SYSTEM</span>
+          {c["system_text"] && <p className="recko-story-system-copy">{c["system_text"]}</p>}
+        </div>
       </div>
 
       <ul className="recko-story-pillars">

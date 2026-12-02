@@ -36,15 +36,15 @@ export function AboutPage() {
           <div className="recko-inner-container recko-studio-grid">
             <div className="recko-studio-art">
               <img
-                src="/thumbs/work-fashion.jpg"
-                alt="Creative campaign direction concept"
+                src="/services/recko-our-story.webp"
+                alt="Our story illustration"
                 width="960"
                 height="720"
               />
               <img
                 className="recko-studio-inset"
-                src="/thumbs/work-dashboard.jpg"
-                alt="Digital experience and analytics concept"
+                src="/services/recko-web-experiences.webp"
+                alt="Web experiences illustration"
                 width="640"
                 height="480"
               />

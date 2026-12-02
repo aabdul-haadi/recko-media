@@ -52,7 +52,6 @@ export function Services() {
                 t.id === active ? "text-primary" : "text-muted-foreground hover:text-primary",
               )}
             >
-              <sup className="mt-2 font-sans text-xs text-primary md:text-sm">{t.index}</sup>
               <span className="relative">
                 {t.label}
                 <ArrowUpRight

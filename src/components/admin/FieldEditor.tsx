@@ -82,6 +82,27 @@ export function FieldEditor({ field, value, onChange, idPrefix }: Props) {
     );
   }
 
+  if (field.type === "html") {
+    const code = typeof value === "string" ? value : "";
+    return (
+      <div className="space-y-2">
+        <Label htmlFor={id}>{field.label}</Label>
+        <Textarea
+          id={id}
+          rows={8}
+          maxLength={field.max}
+          className="font-mono text-xs"
+          value={code}
+          onChange={(e) => onChange(e.target.value)}
+        />
+        <p className="text-xs font-medium text-destructive">
+          Raw code — only paste snippets you trust (e.g. Google Analytics, Meta Pixel, GTM). It runs exactly as pasted, unsanitized, on every page.
+        </p>
+        {field.help && <p className="text-xs text-muted-foreground">{field.help}</p>}
+      </div>
+    );
+  }
+
   const text = typeof value === "string" ? value : "";
   const invalidUrl = field.type === "url" && text !== "" && !URL_PATTERN.test(text.trim());
   return (

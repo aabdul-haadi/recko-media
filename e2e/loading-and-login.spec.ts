@@ -110,14 +110,14 @@ test.describe("admin loading states are skeletons, not blank space or misleading
   });
 });
 
-test.describe("sign-in pages are clean: no box, no field borders, no clutter", () => {
+test.describe("sign-in and password recovery", () => {
   const styles = (page: Page, selector: string) =>
     page.locator(selector).first().evaluate((el) => {
       const s = getComputedStyle(el);
       return { border: s.borderTopWidth, shadow: s.boxShadow, image: s.backgroundImage, bg: s.backgroundColor, radius: s.borderTopLeftRadius };
     });
 
-  for (const path of ["/admin/login", "/admin/forgot-password"]) {
+  for (const path of ["/admin/forgot-password"]) {
     test(`${path}: fields and form have no borders and there is no boxed card @mobile`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -141,16 +141,20 @@ test.describe("sign-in pages are clean: no box, no field borders, no clutter", (
     });
   }
 
-  test("the sign-in page explains itself with a title and a short line", async ({ page }) => {
+  test("the branded sign-in page only offers two credential fields @mobile", async ({ page }) => {
     await page.goto("/admin/login");
     await expect(page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
-    await expect(page.getByText("Welcome back. Sign in to manage your website.")).toBeVisible();
+    await expect(page.getByRole("img", { name: "ReckoMEDIA" })).toBeVisible();
+    await expect(page.locator(".recko-login input")).toHaveCount(2);
+    await expect(page.getByLabel("Username or email")).toBeVisible();
+    await expect(page.getByLabel("Password")).toBeVisible();
+    await expect(page.getByRole("link")).toHaveCount(0);
     await page.goto("/admin/forgot-password");
     await expect(page.getByRole("heading", { level: 1, name: "Reset password" })).toBeVisible();
     await expect(page.getByText(/send you a link to choose a new password/i)).toBeVisible();
   });
 
-  test("keyboard focus is still clearly visible even though the fields have no border", async ({ page }) => {
+  test("keyboard focus is visible on the credential fields and submit button", async ({ page }) => {
     await page.goto("/admin/login");
     await page.waitForLoadState("networkidle");
     for (let i = 0; i < 5; i++) {
@@ -170,6 +174,21 @@ test.describe("sign-in pages are clean: no box, no field borders, no clutter", (
     const button = await page.getByRole("button", { name: "Sign in" }).evaluate((el) => ({ style: getComputedStyle(el).outlineStyle, width: parseFloat(getComputedStyle(el).outlineWidth) }));
     expect(button.style).not.toBe("none");
     expect(button.width).toBeGreaterThanOrEqual(2);
+  });
+
+  test("the branded splash stays visible while signing in", async ({ page }) => {
+    await page.route("**/auth/v1/token?*", async (route) => {
+      await expect(loadingNote(page, "Signing in")).toBeVisible();
+      await expect(page.getByRole("img", { name: "ReckoMEDIA" })).toBeVisible();
+      await expect(page.getByLabel("Password")).toHaveCount(0);
+      await route.continue();
+    });
+    await page.goto("/admin/login");
+    await page.getByLabel("Username or email").fill("admin");
+    await page.getByLabel("Password").fill("incorrect");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByRole("alert")).toHaveText("Incorrect email or password.");
+    await expect(page.getByLabel("Username or email")).toHaveValue("admin");
   });
 
   test("a wrong password is still explained clearly, in the same clean style", async ({ page }) => {

@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { CircleNotch as Loader2 } from "@phosphor-icons/react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,6 +8,7 @@ import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/admin/auth";
 import { AuthFrame } from "./AuthFrame";
 import { AuthFormSkeleton } from "./skeletons";
+import "./login.css";
 
 /** "admin" is shorthand for the admin account's email address. */
 function toLoginEmail(value: string) {
@@ -17,7 +18,7 @@ function toLoginEmail(value: string) {
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const { session, isAdmin, loading } = useAuth();
+  const { session, isAdmin, loading, configured } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,45 +30,67 @@ export function LoginPage() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError("");
-    const supabase = getSupabase();
-    const { error: signInError } = await supabase.auth.signInWithPassword({ email: toLoginEmail(email), password });
-    if (signInError) {
-      setError("Incorrect email or password.");
+    try {
+      const supabase = getSupabase();
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email: toLoginEmail(email), password });
+      if (signInError) {
+        setError("Incorrect email or password.");
+        setBusy(false);
+        return;
+      }
+      const { data: admin } = await supabase.rpc("is_admin");
+      if (admin !== true) {
+        await supabase.auth.signOut();
+        setError("This account does not have admin access.");
+        setBusy(false);
+        return;
+      }
+      await navigate({ to: "/admin" });
+    } catch {
+      setError("Unable to sign in. Please try again.");
       setBusy(false);
-      return;
     }
-    const { data: admin } = await supabase.rpc("is_admin");
-    if (admin !== true) {
-      await supabase.auth.signOut();
-      setError("This account does not have admin access.");
-      setBusy(false);
-      return;
-    }
-    navigate({ to: "/admin" });
   }
 
+  const pending = loading || busy || Boolean(session && isAdmin);
+
   return (
-    <AuthFrame title="Sign in" subtitle="Welcome back. Sign in to manage your website.">
-      <form onSubmit={submit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="email">Username or email</Label>
-          <Input id="email" type="text" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+    <main className="recko-login">
+      <div className="recko-login-shell" data-loading={pending}>
+        <div className="recko-login-brand">
+          <div className="recko-login-lockup"><BrandLogo variant="ink" /></div>
+          <div className="recko-login-skyline" aria-hidden="true" />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
-          <Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-        </div>
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <Button type="submit" className="w-full" disabled={busy}>
-          {busy && <Loader2 className="mr-2 size-4 animate-spin" />}Sign in
-        </Button>
-        <p className="text-center text-sm">
-          <Link to="/admin/forgot-password" className="text-muted-foreground underline-offset-4 hover:underline">Forgot your password?</Link>
-        </p>
-      </form>
-    </AuthFrame>
+        {pending ? (
+          <div className="recko-login-progress" role="status">
+            <span className="sr-only">{busy ? "Signing in" : "Checking session"}</span>
+          </div>
+        ) : (
+          <section className="recko-login-panel" aria-labelledby="login-title">
+            <h1 id="login-title">Sign in</h1>
+            {configured ? (
+              <form onSubmit={submit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email">Username or email</Label>
+                  <Input id="email" name="username" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
+                  <Input id="password" name="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+                </div>
+                {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+                <Button type="submit" className="w-full">Sign in</Button>
+              </form>
+            ) : (
+              <p role="alert" className="text-sm text-destructive">Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to your environment.</p>
+            )}
+          </section>
+        )}
+      </div>
+    </main>
   );
 }
 

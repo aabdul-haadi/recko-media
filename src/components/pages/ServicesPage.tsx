@@ -10,27 +10,40 @@ import { PhoneCarousel } from "@/components/pages/PhoneCarousel";
 
 const serviceVisuals = [
   {
-    src: "/thumbs/work-fashion.jpg",
-    second: "/thumbs/work-snack.jpg",
+    src: "/services/recko-paid-social-creative.webp",
+    second: "/services/recko-meta-ads.webp",
     caption: "Meta / Lead Generation / Social",
-    alt: "Fashion campaign creative direction preview",
+    alt: "Paid social and creative campaign illustration",
     tags: ["Meta Ads", "Lead Generation", "Creative"],
   },
   {
-    src: "/thumbs/work-dashboard.jpg",
-    second: "/thumbs/work-fashion.jpg",
+    src: "/services/recko-search-growth.webp",
+    second: "/services/recko-google-ads.webp",
     caption: "Search / E-commerce / Analytics",
-    alt: "Analytics dashboard and digital campaign concept",
+    alt: "Search growth and analytics illustration",
     tags: ["Google Ads", "E-commerce", "Reporting"],
   },
   {
-    src: "/thumbs/work-robot.jpg",
-    second: "/thumbs/work-dashboard.jpg",
+    src: "/services/recko-web-experiences.webp",
+    second: "/services/recko-website-design.webp",
     caption: "Websites / Landing Pages / Shopify",
-    alt: "AI product concept and connected digital tools",
+    alt: "Web experiences and website design illustration",
     tags: ["Web design", "Landing pages", "Shopify"],
   },
 ];
+
+/** Per-service illustration, keyed by the service's slug. Falls back to the category visual above when a slug isn't listed. */
+const serviceImageBySlug: Record<string, string> = {
+  "meta-ads-facebook-instagram": "/services/recko-meta-ads.webp",
+  "lead-generation-campaigns": "/services/recko-lead-generation.webp",
+  "social-media-management": "/services/recko-social-media-management.webp",
+  "creative-content-production": "/services/recko-creative-content.webp",
+  "google-ads": "/services/recko-google-ads.webp",
+  "e-commerce-growth": "/services/recko-ecommerce-growth.webp",
+  "tracking-analytics-reporting": "/services/recko-tracking-analytics.webp",
+  "website-design-landing-pages": "/services/recko-website-design.webp",
+  "crm-automation": "/services/recko-crm-automation.webp",
+};
 
 const outcomes = [
   "Performance first: sales, leads and profit over vanity metrics",
@@ -197,9 +210,11 @@ export function ServicesPage() {
                   <div className="recko-service-card-image">
                     <img
                       src={
-                        itemIndex === 1 ? serviceVisuals[index]!.second : serviceVisuals[index]!.src
+                        item.image_url ||
+                        serviceImageBySlug[item.slug] ||
+                        (itemIndex === 1 ? serviceVisuals[index]!.second : serviceVisuals[index]!.src)
                       }
-                      alt={`${item.title} visual concept`}
+                      alt={item.image_alt || `${item.title} visual concept`}
                       width="640"
                       height="480"
                       loading="lazy"

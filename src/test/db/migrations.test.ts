@@ -75,7 +75,7 @@ describe("migration sequence", () => {
     const db = await freshDb();
     const tables = await db.query<{ tablename: string }>(`select tablename from pg_tables where schemaname='public' order by 1`);
     expect(tables.rows.map((r) => r.tablename)).toEqual([
-      "activity_logs", "contact_tags", "contacts", "content_drafts", "content_published",
+      "activity_logs", "blog_posts", "case_studies", "contact_tags", "contacts", "content_drafts", "content_published",
       "inquiries", "inquiry_notes", "portfolio_cleanup", "portfolio_items", "profiles", "services", "tags", "tasks",
     ]);
     const rls = await db.query<{ tablename: string; rowsecurity: boolean }>(`select tablename, rowsecurity from pg_tables where schemaname='public'`);

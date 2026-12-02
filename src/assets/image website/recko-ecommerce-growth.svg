@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#121410"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C6FF1A" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#D8FF4A" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#C6FF1A" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="32" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A5BFF"/>
+      <stop offset="1" stop-color="#2F3BFF"/>
+    </linearGradient>
+    <linearGradient id="dk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2a10"/>
+      <stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <linearGradient id="dkb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1e40"/>
+      <stop offset="1" stop-color="#0b0c18"/>
+    </linearGradient>
+    <clipPath id="phoneScreen"><rect x="642" y="96" width="336" height="740" rx="40"/></clipPath>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <g transform="rotate(-60 820 500)">
+    <rect x="-300" y="440" width="2200" height="170" fill="url(#beam)" opacity="0.32" filter="url(#blur40)"/>
+    <rect x="-300" y="500" width="2200" height="44" fill="url(#beam)" opacity="0.9" filter="url(#blur12)"/>
+  </g>
+
+  <!-- PROFIT BREAKDOWN (left top) -->
+  <g filter="url(#shadow)"><rect x="120" y="130" width="380" height="360" rx="22" fill="#141618"/></g>
+  <rect x="120" y="130" width="380" height="360" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="150" y="172" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">REAL PROFIT</text>
+  <!-- waterfall: baseline y=420, top area y=200 -->
+  <line x1="150" y1="420" x2="470" y2="420" stroke="#2a2d31" stroke-width="2"/>
+  <rect x="156" y="200" width="44" height="220" rx="6" fill="#4A5BFF"/>
+  <rect x="212" y="200" width="44" height="50" rx="6" fill="#ff5a5a" fill-opacity="0.8"/>
+  <rect x="268" y="250" width="44" height="60" rx="6" fill="#ff5a5a" fill-opacity="0.65"/>
+  <rect x="324" y="310" width="44" height="28" rx="6" fill="#ff5a5a" fill-opacity="0.5"/>
+  <rect x="380" y="338" width="44" height="18" rx="6" fill="#ff5a5a" fill-opacity="0.4"/>
+  <rect x="436" y="356" width="44" height="64" rx="6" fill="#C6FF1A"/>
+  <g stroke="#5a5f66" stroke-dasharray="3 4">
+    <line x1="200" y1="200" x2="212" y2="200"/><line x1="256" y1="250" x2="268" y2="250"/>
+    <line x1="312" y1="310" x2="324" y2="310"/><line x1="368" y1="338" x2="380" y2="338"/>
+    <line x1="424" y1="356" x2="436" y2="356"/>
+  </g>
+  <g font-size="11" font-weight="600" fill="#8a8f98" text-anchor="middle">
+    <text x="178" y="442">Sales</text><text x="234" y="442">Ads</text><text x="290" y="442">Cost</text>
+    <text x="346" y="442">Ship</text><text x="402" y="442">Return</text><text x="458" y="442" fill="#C6FF1A">Profit</text>
+  </g>
+  <text x="150" y="470" font-size="13" fill="#d7dade">After ads, product, courier &amp; returns</text>
+
+  <!-- SEASONAL SALE (left bottom) -->
+  <rect x="120" y="530" width="380" height="260" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="150" y="572" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">SEASONAL CAMPAIGN</text>
+  <rect x="150" y="592" width="320" height="96" rx="16" fill="#C6FF1A"/>
+  <text x="172" y="634" font-size="30" font-weight="800" fill="#0a0a0a" letter-spacing="-1">BIG SALE</text>
+  <text x="172" y="664" font-size="14" font-weight="700" fill="#0a0a0a">Up to 40% off · Launch week</text>
+  <rect x="380" y="608" width="74" height="28" rx="14" fill="#0a0a0a"/>
+  <text x="417" y="627" text-anchor="middle" font-size="12" font-weight="800" fill="#C6FF1A">LIVE</text>
+  <g text-anchor="middle">
+    <rect x="150" y="706" width="70" height="60" rx="12" fill="#1b1d20"/>
+    <text x="185" y="738" font-size="22" font-weight="800" fill="#fff">02</text>
+    <text x="185" y="756" font-size="10" fill="#8a8f98">DAYS</text>
+    <rect x="232" y="706" width="70" height="60" rx="12" fill="#1b1d20"/>
+    <text x="267" y="738" font-size="22" font-weight="800" fill="#fff">14</text>
+    <text x="267" y="756" font-size="10" fill="#8a8f98">HRS</text>
+    <rect x="314" y="706" width="70" height="60" rx="12" fill="#1b1d20"/>
+    <text x="349" y="738" font-size="22" font-weight="800" fill="#fff">36</text>
+    <text x="349" y="756" font-size="10" fill="#8a8f98">MIN</text>
+    <rect x="396" y="706" width="74" height="60" rx="12" fill="#2F3BFF" fill-opacity="0.3"/>
+    <text x="433" y="742" font-size="13" font-weight="700" fill="#9aa6ff">Ends</text>
+  </g>
+
+  <!-- PHONE: product page with audit -->
+  <g filter="url(#shadow)"><rect x="628" y="82" width="364" height="768" rx="52" fill="#16181a"/></g>
+  <rect x="628" y="82" width="364" height="768" rx="52" fill="#16181a" stroke="#2c2f33" stroke-width="2"/>
+  <g clip-path="url(#phoneScreen)">
+    <rect x="642" y="96" width="336" height="740" fill="#0d0e10"/>
+    <!-- nav -->
+    <text x="664" y="172" font-size="17" font-weight="800" fill="#fff">YOURBRAND</text>
+    <rect x="924" y="154" width="32" height="26" rx="6" fill="none" stroke="#fff" stroke-width="2"/>
+    <circle cx="952" cy="154" r="9" fill="#C6FF1A"/>
+    <text x="952" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#0a0a0a">2</text>
+    <!-- product image -->
+    <rect x="642" y="196" width="336" height="300" fill="url(#dk)"/>
+    <g transform="rotate(-60 810 346)"><rect x="620" y="332" width="380" height="26" fill="#C6FF1A" opacity="0.45" filter="url(#blur12)"/></g>
+    <rect x="796" y="226" width="28" height="34" rx="6" fill="#2a2d31"/>
+    <rect x="796" y="432" width="28" height="34" rx="6" fill="#2a2d31"/>
+    <circle cx="810" cy="346" r="80" fill="#0d0e10" stroke="#C6FF1A" stroke-width="5"/>
+    <circle cx="810" cy="346" r="64" fill="none" stroke="#2a2d31" stroke-width="2"/>
+    <path d="M810 346 v-44 M810 346 l30 18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="810" cy="346" r="6" fill="#C6FF1A"/>
+    <g fill="#fff"><circle cx="796" cy="480" r="4"/><circle cx="810" cy="480" r="4" fill-opacity="0.35"/><circle cx="824" cy="480" r="4" fill-opacity="0.35"/></g>
+    <!-- details -->
+    <text x="664" y="534" font-size="20" font-weight="800" fill="#fff">Classic Steel Watch</text>
+    <text x="664" y="560" font-size="13" fill="#C6FF1A">★★★★★</text>
+    <text x="746" y="560" font-size="13" fill="#8a8f98">128 reviews</text>
+    <text x="664" y="596" font-size="24" font-weight="800" fill="#fff">Rs 6,499</text>
+    <text x="786" y="596" font-size="15" fill="#5a5f66" text-decoration="line-through">Rs 8,999</text>
+    <g font-size="12" font-weight="600" fill="#d7dade">
+      <rect x="664" y="614" width="132" height="30" rx="15" fill="#1b1d20"/>
+      <text x="730" y="634" text-anchor="middle">Cash on delivery</text>
+      <rect x="804" y="614" width="112" height="30" rx="15" fill="#1b1d20"/>
+      <text x="860" y="634" text-anchor="middle">7-day returns</text>
+    </g>
+    <rect x="664" y="664" width="292" height="56" rx="28" fill="#C6FF1A"/>
+    <text x="810" y="699" text-anchor="middle" font-size="18" font-weight="800" fill="#0a0a0a">Add to cart</text>
+    <rect x="664" y="732" width="292" height="50" rx="25" fill="none" stroke="#3a3e44" stroke-width="2"/>
+    <text x="810" y="763" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Buy it now</text>
+  </g>
+  <rect x="757" y="108" width="106" height="28" rx="14" fill="#000"/>
+
+  <!-- audit callouts on phone -->
+  <g font-size="13" font-weight="700">
+    <rect x="560" y="240" width="150" height="38" rx="19" fill="#141618" stroke="#C6FF1A" stroke-opacity="0.6"/>
+    <circle cx="582" cy="259" r="9" fill="#C6FF1A"/><path d="M577 259 l4 4 7 -8" fill="none" stroke="#0a0a0a" stroke-width="2.4"/>
+    <text x="598" y="264" fill="#fff">Fast load</text>
+    <rect x="910" y="540" width="140" height="38" rx="19" fill="#141618" stroke="#C6FF1A" stroke-opacity="0.6"/>
+    <circle cx="932" cy="559" r="9" fill="#C6FF1A"/><path d="M927 559 l4 4 7 -8" fill="none" stroke="#0a0a0a" stroke-width="2.4"/>
+    <text x="948" y="564" fill="#fff">Reviews</text>
+    <rect x="910" y="690" width="160" height="38" rx="19" fill="#141618" stroke="#C6FF1A" stroke-opacity="0.6"/>
+    <circle cx="932" cy="709" r="9" fill="#C6FF1A"/><path d="M927 709 l4 4 7 -8" fill="none" stroke="#0a0a0a" stroke-width="2.4"/>
+    <text x="948" y="714" fill="#fff">Clear CTA</text>
+  </g>
+  <rect x="680" y="866" width="260" height="44" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="810" y="894" text-anchor="middle" font-size="15" font-weight="600" fill="#d7dade">Store audit · CRO</text>
+
+  <!-- PROFIT BY PRODUCT (right top) -->
+  <g filter="url(#shadow)"><rect x="1100" y="130" width="380" height="360" rx="22" fill="#141618"/></g>
+  <rect x="1100" y="130" width="380" height="360" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="1130" y="172" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">PROFIT BY PRODUCT</text>
+  <g font-size="11" font-weight="700" fill="#5a5f66" letter-spacing="1">
+    <text x="1130" y="208">PRODUCT</text><text x="1330" y="208" text-anchor="middle">ROAS</text><text x="1450" y="208" text-anchor="end">PROFIT</text>
+  </g>
+  <g font-size="14" font-weight="600">
+    <rect x="1130" y="222" width="320" height="56" rx="12" fill="#1b1d20"/>
+    <rect x="1142" y="232" width="36" height="36" rx="8" fill="url(#dk)"/>
+    <circle cx="1160" cy="250" r="10" fill="none" stroke="#C6FF1A" stroke-width="2"/>
+    <text x="1190" y="255" fill="#fff">Classic Steel</text>
+    <text x="1330" y="255" text-anchor="middle" fill="#d7dade">Good</text>
+    <rect x="1392" y="238" width="48" height="24" rx="12" fill="#C6FF1A"/>
+    <text x="1416" y="255" text-anchor="middle" font-size="13" font-weight="800" fill="#0a0a0a">▲</text>
+
+    <rect x="1130" y="288" width="320" height="56" rx="12" fill="#1b1d20"/>
+    <rect x="1142" y="298" width="36" height="36" rx="8" fill="url(#dkb)"/>
+    <circle cx="1160" cy="316" r="10" fill="none" stroke="#9aa6ff" stroke-width="2"/>
+    <text x="1190" y="321" fill="#fff">Night Chrono</text>
+    <text x="1330" y="321" text-anchor="middle" fill="#d7dade">Good</text>
+    <rect x="1392" y="304" width="48" height="24" rx="12" fill="#C6FF1A"/>
+    <text x="1416" y="321" text-anchor="middle" font-size="13" font-weight="800" fill="#0a0a0a">▲</text>
+
+    <rect x="1130" y="354" width="320" height="56" rx="12" fill="#ff5a5a" fill-opacity="0.08" stroke="#ff5a5a" stroke-opacity="0.6"/>
+    <rect x="1142" y="364" width="36" height="36" rx="8" fill="#2a2d31"/>
+    <circle cx="1160" cy="382" r="10" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2"/>
+    <text x="1190" y="387" fill="#fff">Gift Set</text>
+    <text x="1330" y="387" text-anchor="middle" fill="#C6FF1A" font-weight="800">High</text>
+    <rect x="1392" y="370" width="48" height="24" rx="12" fill="#ff5a5a"/>
+    <text x="1416" y="387" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">▼</text>
+  </g>
+  <circle cx="1138" cy="446" r="6" fill="#ff5a5a"/>
+  <text x="1152" y="451" font-size="13" font-weight="600" fill="#d7dade">High ROAS, but losing money</text>
+
+  <!-- DYNAMIC RETARGETING (right bottom) -->
+  <rect x="1100" y="530" width="380" height="260" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="1130" y="572" font-size="12" font-weight="700" fill="#8a8f98" letter-spacing="2">DYNAMIC RETARGETING</text>
+  <circle cx="1146" cy="608" r="14" fill="url(#blue)"/>
+  <text x="1146" y="613" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">R</text>
+  <text x="1170" y="604" font-size="14" font-weight="700" fill="#fff">Still thinking about it?</text>
+  <text x="1170" y="622" font-size="12" fill="#8a8f98">Sponsored · items you viewed</text>
+  <g>
+    <rect x="1130" y="642" width="100" height="126" rx="12" fill="#1b1d20" stroke="#C6FF1A" stroke-opacity="0.6"/>
+    <rect x="1140" y="652" width="80" height="66" rx="8" fill="url(#dk)"/>
+    <circle cx="1180" cy="685" r="20" fill="none" stroke="#C6FF1A" stroke-width="2.5"/>
+    <text x="1140" y="738" font-size="11" fill="#d7dade">Classic Steel</text>
+    <text x="1140" y="756" font-size="12" font-weight="800" fill="#C6FF1A">Rs 6,499</text>
+    <rect x="1240" y="642" width="100" height="126" rx="12" fill="#1b1d20" stroke="#2a2d31"/>
+    <rect x="1250" y="652" width="80" height="66" rx="8" fill="url(#dkb)"/>
+    <circle cx="1290" cy="685" r="20" fill="none" stroke="#9aa6ff" stroke-width="2.5"/>
+    <text x="1250" y="738" font-size="11" fill="#d7dade">Night Chrono</text>
+    <text x="1250" y="756" font-size="12" font-weight="800" fill="#C6FF1A">Rs 8,999</text>
+    <rect x="1350" y="642" width="100" height="126" rx="12" fill="#1b1d20" stroke="#2a2d31"/>
+    <rect x="1360" y="652" width="80" height="66" rx="8" fill="#2a2d31"/>
+    <rect x="1376" y="672" width="48" height="28" rx="5" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2.5"/>
+    <text x="1360" y="738" font-size="11" fill="#d7dade">Gift Set</text>
+    <text x="1360" y="756" font-size="12" font-weight="800" fill="#C6FF1A">Rs 11,499</text>
+  </g>
+</svg>

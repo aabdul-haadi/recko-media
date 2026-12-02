@@ -7,7 +7,10 @@ import { getLenis } from "@/lib/scroll";
 import { safeUrl, useSection } from "@/lib/content/content";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
-const legal = ["Privacy Policy", "Cookies", "Terms"];
+const legal = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-conditions" },
+];
 
 const heading =
   "mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground";
@@ -167,10 +170,10 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {legal.map((item) => (
-              <li key={item}>
-                <a href="#" className="transition-colors hover:text-acid">
-                  {item}
-                </a>
+              <li key={item.label}>
+                <Link to={item.href} className="transition-colors hover:text-acid">
+                  {item.label}
+                </Link>
               </li>
             ))}
             <li>

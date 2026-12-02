@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportRuntimeError } from "../lib/runtime-error-reporting";
 import { ContentProvider, fetchPublishedContent } from "../lib/content/content";
+import { HeadFragments } from "../lib/head-scripts";
 
 function NotFoundComponent() {
   return (
@@ -115,12 +116,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const content = Route.useLoaderData();
+  const scripts = content.sections["site_scripts"]?.data as { head_html?: string; body_html?: string } | undefined;
+  const headHtml = typeof scripts?.head_html === "string" ? scripts.head_html : "";
+  const bodyHtml = typeof scripts?.body_html === "string" ? scripts.body_html : "";
+
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Admin-authored, trusted raw snippets (analytics/tag-manager) — see "Header & body scripts" in Admin > Pages & content. */}
+        <HeadFragments html={headHtml} />
       </head>
       <body suppressHydrationWarning>
+        {bodyHtml && <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />}
         {children}
         <Scripts />
       </body>

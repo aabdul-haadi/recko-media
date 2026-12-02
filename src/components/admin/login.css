@@ -1,0 +1,147 @@
+.recko-login {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+  color-scheme: light;
+  color: var(--brand-ink);
+  background: radial-gradient(ellipse at 50% 15%, #e5e9ff, var(--brand-paper) 65%);
+}
+
+.recko-login-shell {
+  --login-height: 35rem;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 27rem);
+  min-height: var(--login-height);
+  display: grid;
+  align-content: end;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: var(--brand-ink);
+  box-shadow: 0 1.5rem 4rem rgb(14 19 48 / 22%);
+}
+
+.recko-login-brand {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 80% 0%, #303d92, var(--brand-ink) 72%);
+}
+
+.recko-login-lockup {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  translate: -50% -50%;
+  transition: top 420ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.recko-login-skyline {
+  position: absolute;
+  inset: auto 0 0;
+  height: 9rem;
+  translate: 0 -19rem;
+  transition: translate 420ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.recko-login-skyline::before,
+.recko-login-skyline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #37457b;
+  clip-path: polygon(0 62%, 5% 62%, 5% 40%, 12% 40%, 12% 57%, 17% 57%, 17% 28%, 24% 28%, 24% 47%, 29% 47%, 29% 63%, 34% 63%, 34% 34%, 40% 34%, 40% 12%, 43% 12%, 43% 50%, 49% 50%, 49% 60%, 54% 60%, 54% 30%, 60% 30%, 60% 45%, 65% 45%, 65% 24%, 73% 24%, 73% 54%, 78% 54%, 78% 39%, 85% 39%, 85% 55%, 91% 55%, 91% 33%, 97% 33%, 97% 52%, 100% 52%, 100% 100%, 0 100%);
+}
+
+.recko-login-skyline::after {
+  background: #202956;
+  scale: -1 .67;
+  transform-origin: bottom;
+}
+
+.recko-login-panel {
+  min-height: 21rem;
+  padding: 2rem clamp(1.25rem, 6vw, 2.5rem) 2.5rem;
+  background: var(--brand-paper);
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.recko-login-panel h1 {
+  margin: 0 0 1.5rem;
+  font: 700 1.75rem/1.2 var(--font-display);
+  letter-spacing: -.03em;
+}
+
+.recko-login-panel input,
+.recko-login-panel button {
+  min-height: 2.75rem;
+  border-radius: .75rem;
+}
+
+.recko-login-panel input {
+  background: white;
+}
+
+.recko-login-panel button {
+  margin-top: .25rem;
+  background: var(--brand-blue);
+  color: white;
+}
+
+.recko-login-panel button:hover {
+  background: color-mix(in srgb, var(--brand-blue) 85%, var(--brand-ink));
+}
+
+.recko-login-shell[data-loading="true"] .recko-login-lockup {
+  top: 46%;
+}
+
+.recko-login-shell[data-loading="true"] .recko-login-skyline {
+  translate: 0 0;
+}
+
+.recko-login-progress {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  width: 3.5rem;
+  height: .2rem;
+  translate: -50% 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #45518a;
+}
+
+.recko-login-progress::after {
+  content: "";
+  display: block;
+  width: 50%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand-lime);
+  animation: recko-login-progress 1s ease-in-out infinite alternate;
+}
+
+@keyframes recko-login-progress {
+  from { translate: 0 0; }
+  to { translate: 100% 0; }
+}
+
+@media (max-width: 480px) {
+  .recko-login { padding: 0; }
+  .recko-login-shell { width: 100%; min-height: max(var(--login-height), 100dvh); border-radius: 0; }
+  .recko-login-lockup { top: calc((100% - 21rem) / 2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recko-login-lockup,
+  .recko-login-skyline { transition: none; }
+  .recko-login-progress::after { animation: none; }
+}
+
+.recko-login-panel :is(input, button):focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}

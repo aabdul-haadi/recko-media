@@ -41,13 +41,14 @@
   transform-origin: top;
 }
 .recko-story-about {
-  padding: 2rem var(--story-gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  align-content: start;
+  row-gap: 1.75rem;
+  padding: clamp(2rem, 4vw, 4rem) var(--story-gutter);
 }
 .recko-story-heading {
-  display: grid;
-  grid-template-columns: 62% 38%;
-}
-.recko-story-heading > div {
+  min-width: 0;
   padding-right: var(--story-right-inset);
 }
 .recko-story-label {
@@ -68,25 +69,20 @@
   max-width: 45rem;
 }
 .recko-story-intro {
-  align-self: end;
-  padding-left: var(--story-right-inset);
-  padding-bottom: 0.25rem;
-  max-width: 27rem;
   color: var(--story-muted);
 }
 .recko-story-connection {
   position: relative;
   display: grid;
-  grid-template-columns: 62% 38%;
-  align-items: center;
-  min-height: 18rem;
-  margin-top: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  padding-left: var(--story-right-inset);
 }
 .recko-story-pillars {
   list-style: none;
   margin: 0;
-  padding: 0 var(--story-right-inset) 4rem 0;
-  width: 62%;
+  padding: 0 var(--story-right-inset) 0 0;
 }
 .recko-story-pillars li {
   display: grid;
@@ -118,11 +114,12 @@
   line-height: 1.5;
 }
 .recko-story-caption {
-  position: absolute;
-  left: calc(62% + 1.75rem);
+  display: block;
+  position: relative;
+  margin-top: 0.5rem;
   font-size: var(--brand-label-size);
   letter-spacing: 0.06em;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .recko-story-caption::before {
   position: absolute;
@@ -130,25 +127,15 @@
   width: 0.85rem;
   height: 1px;
   background: var(--story-ink);
-  left: calc(-1.75rem - 0.425rem);
+  left: calc(-1 * var(--story-right-inset) - 0.425rem);
   top: 50%;
 }
-.recko-story-idea {
-  top: 1.5rem;
-}
-.recko-story-system {
-  bottom: 3rem;
+.recko-story-system .recko-story-system-copy {
+  margin-top: 0.5rem;
+  color: var(--story-muted);
 }
 .recko-story-brand {
-  justify-self: end;
-  padding-right: var(--story-right-inset);
-  display: flex;
-  align-items: flex-end;
-  flex-direction: column;
-}
-.recko-story-description {
-  padding-left: var(--story-right-inset);
-  max-width: 29rem;
+  margin-top: 1.25rem;
 }
 .recko-story-description a {
   display: inline;
@@ -172,7 +159,7 @@
 .recko-story-marker {
   position: absolute;
   z-index: 2;
-  left: calc(62% - 0.625rem);
+  left: -0.625rem;
   top: calc(50% - 0.625rem);
   width: 1.25rem;
   height: 1.25rem;
@@ -264,10 +251,18 @@
 .recko-story-cta:hover svg {
   transform: translate(3px, -3px);
 }
-@media (min-width: 1700px) {
-  .recko-story-connection {
-    min-height: 27rem;
+@media (min-width: 768px) {
+  .recko-story-about {
+    grid-template-rows: auto 1fr;
   }
+  .recko-story-connection {
+    grid-area: 1 / 2 / span 2;
+  }
+  .recko-story-pillars {
+    align-self: start;
+  }
+}
+@media (min-width: 1700px) {
   .recko-story-partnership {
     padding-bottom: 5rem;
   }
@@ -291,58 +286,29 @@
     --story-axis: var(--story-gutter);
   }
   .recko-story-about {
-    padding-top: 2.5rem;
-    padding-left: 2.75rem;
+    --story-right-inset: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+    padding-left: calc(var(--story-gutter) + var(--story-right-inset));
   }
-  .recko-story-heading {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .recko-story-heading > div {
+  .recko-story-heading,
+  .recko-story-pillars {
     padding-right: 0;
   }
   .recko-story-heading h2 {
-    margin-top: 1.5rem;
-  }
-  .recko-story-intro {
-    padding-left: 0;
-    max-width: 26rem;
+    margin-top: 1rem;
   }
   .recko-story-connection {
-    grid-template-columns: 1fr;
-    align-content: center;
-    min-height: 24rem;
-    gap: 1.75rem;
-    margin-top: 1rem;
-    padding-block: 4rem 5rem;
-  }
-  .recko-story-brand {
-    justify-self: start;
-    align-items: flex-start;
-    padding-right: 0;
-  }
-  .recko-story-description {
     padding-left: 0;
   }
-  .recko-story-caption {
-    left: 0;
-    font-size: var(--brand-label-size);
-  }
-  .recko-story-caption::before {
-    left: -1.9rem;
-    width: 0.75rem;
-  }
-  .recko-story-idea {
-    top: 1rem;
-  }
-  .recko-story-system {
-    bottom: 1.75rem;
-  }
   .recko-story-marker {
-    left: -2rem;
-    top: 43%;
-    width: 1rem;
-    height: 1rem;
+    display: none;
+  }
+  .recko-story-pillars li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .recko-story-pillar-line {
+    grid-column: 2;
   }
   .recko-story-partnership {
     grid-template-columns: 1fr;
@@ -369,19 +335,6 @@
   }
   .recko-story-cta {
     padding-inline: 0.875rem;
-  }
-}
-@media (max-width: 767px) {
-  .recko-story-pillars {
-    width: 100%;
-    padding-right: 0;
-    padding-bottom: 3rem;
-  }
-  .recko-story-pillars li {
-    grid-template-columns: 2rem minmax(0, 1fr);
-  }
-  .recko-story-pillar-line {
-    grid-column: 2;
   }
 }
 @media (max-width: 359px) {

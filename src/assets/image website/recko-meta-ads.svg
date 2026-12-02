@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#121410"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C6FF1A" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#D8FF4A" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#C6FF1A" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="32" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+    <linearGradient id="story" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2a0c"/>
+      <stop offset="0.6" stop-color="#0c0f08"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="feedimg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F3BFF"/>
+      <stop offset="1" stop-color="#151a66"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A5BFF"/>
+      <stop offset="1" stop-color="#2F3BFF"/>
+    </linearGradient>
+    <clipPath id="phoneScreen"><rect x="642" y="96" width="336" height="740" rx="40"/></clipPath>
+    <clipPath id="feedClip"><rect x="250" y="250" width="360" height="470" rx="22"/></clipPath>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+
+  <g transform="rotate(-60 820 500)">
+    <rect x="-300" y="440" width="2200" height="170" fill="url(#beam)" opacity="0.32" filter="url(#blur40)"/>
+    <rect x="-300" y="500" width="2200" height="44" fill="url(#beam)" opacity="0.9" filter="url(#blur12)"/>
+  </g>
+
+  <!-- FEED POST (Facebook-style), tilted behind -->
+  <g transform="rotate(-6 430 485)">
+    <g filter="url(#shadow)"><rect x="250" y="250" width="360" height="470" rx="22" fill="#141618"/></g>
+    <rect x="250" y="250" width="360" height="470" rx="22" fill="#141618" stroke="#2a2d31"/>
+    <g clip-path="url(#feedClip)">
+      <circle cx="286" cy="290" r="18" fill="url(#blue)"/>
+      <text x="286" y="296" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">R</text>
+      <text x="314" y="286" font-size="16" font-weight="700" fill="#fff">Your Brand</text>
+      <text x="314" y="306" font-size="13" fill="#8a8f98">Sponsored</text>
+      <text x="272" y="342" font-size="14" fill="#d7dade">New season. Limited stock.</text>
+      <!-- carousel -->
+      <rect x="250" y="362" width="270" height="270" fill="url(#feedimg)"/>
+      <circle cx="385" cy="487" r="62" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2"/>
+      <text x="385" y="480" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">Up to</text>
+      <text x="385" y="514" text-anchor="middle" font-size="28" font-weight="800" fill="#C6FF1A">30% off</text>
+      <rect x="528" y="362" width="270" height="270" fill="#C6FF1A" opacity="0.85"/>
+      <rect x="250" y="632" width="270" height="88" fill="#1b1d20"/>
+      <text x="268" y="664" font-size="12" fill="#8a8f98">YOURBRAND.COM</text>
+      <text x="268" y="688" font-size="15" font-weight="700" fill="#fff">Shop the collection</text>
+      <rect x="528" y="632" width="90" height="88" fill="#1b1d20"/>
+    </g>
+    <rect x="272" y="372" width="84" height="26" rx="13" fill="#000" fill-opacity="0.55"/>
+    <text x="314" y="390" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CAROUSEL</text>
+  </g>
+
+  <!-- PHONE with STORY ad -->
+  <g filter="url(#shadow)"><rect x="628" y="82" width="364" height="768" rx="52" fill="#16181a"/></g>
+  <rect x="628" y="82" width="364" height="768" rx="52" fill="#16181a" stroke="#2c2f33" stroke-width="2"/>
+  <g clip-path="url(#phoneScreen)">
+    <rect x="642" y="96" width="336" height="740" fill="url(#story)"/>
+    <g transform="rotate(-60 810 440)">
+      <rect x="560" y="420" width="520" height="34" fill="#C6FF1A" opacity="0.6" filter="url(#blur12)"/>
+    </g>
+    <!-- progress bars -->
+    <rect x="664" y="148" width="92" height="4" rx="2" fill="#fff"/>
+    <rect x="764" y="148" width="92" height="4" rx="2" fill="#fff" fill-opacity="0.9"/>
+    <rect x="864" y="148" width="92" height="4" rx="2" fill="#fff" fill-opacity="0.3"/>
+    <circle cx="682" cy="186" r="18" fill="url(#blue)"/>
+    <text x="682" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">R</text>
+    <text x="710" y="183" font-size="15" font-weight="700" fill="#fff">yourbrand</text>
+    <text x="710" y="202" font-size="12" fill="#b9bdc4">Sponsored</text>
+    <!-- play icon: video -->
+    <rect x="890" y="172" width="66" height="28" rx="14" fill="#000" fill-opacity="0.5"/>
+    <path d="M904 179l12 7-12 7z" fill="#fff"/>
+    <text x="922" y="191" font-size="12" font-weight="700" fill="#fff">0:15</text>
+    <!-- headline -->
+    <text x="810" y="420" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" letter-spacing="-1">Made to</text>
+    <text x="810" y="470" text-anchor="middle" font-size="44" font-weight="800" fill="#C6FF1A" letter-spacing="-1">be noticed.</text>
+    <text x="810" y="512" text-anchor="middle" font-size="16" fill="#c8ccd2">Free delivery nationwide</text>
+    <!-- CTA -->
+    <path d="M798 724l12-12 12 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="722" y="740" width="176" height="52" rx="26" fill="#C6FF1A"/>
+    <text x="810" y="773" text-anchor="middle" font-size="18" font-weight="700" fill="#0a0a0a">Shop now</text>
+  </g>
+  <rect x="757" y="108" width="106" height="28" rx="14" fill="#000"/>
+
+  <!-- STORY format tag -->
+  <rect x="680" y="866" width="260" height="44" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="810" y="894" text-anchor="middle" font-size="15" font-weight="600" fill="#d7dade">Feed · Stories · Reels</text>
+
+  <!-- PIXEL / CAPI card -->
+  <g filter="url(#shadow)"><rect x="1050" y="180" width="400" height="380" rx="24" fill="#141618"/></g>
+  <rect x="1050" y="180" width="400" height="380" rx="24" fill="#141618" stroke="#2a2d31"/>
+  <text x="1082" y="226" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">PIXEL + CONVERSIONS API</text>
+  <circle cx="1418" cy="221" r="6" fill="#C6FF1A"/>
+  <g font-size="18">
+    <g>
+      <rect x="1082" y="254" width="336" height="58" rx="14" fill="#1b1d20"/>
+      <text x="1104" y="290" fill="#fff" font-weight="600">PageView</text>
+      <text x="1396" y="290" text-anchor="end" fill="#C6FF1A" font-size="15" font-weight="700">✓ Active</text>
+    </g>
+    <g>
+      <rect x="1082" y="324" width="336" height="58" rx="14" fill="#1b1d20"/>
+      <text x="1104" y="360" fill="#fff" font-weight="600">AddToCart</text>
+      <text x="1396" y="360" text-anchor="end" fill="#C6FF1A" font-size="15" font-weight="700">✓ Active</text>
+    </g>
+    <g>
+      <rect x="1082" y="394" width="336" height="58" rx="14" fill="#1b1d20"/>
+      <text x="1104" y="430" fill="#fff" font-weight="600">Lead</text>
+      <text x="1396" y="430" text-anchor="end" fill="#C6FF1A" font-size="15" font-weight="700">✓ Active</text>
+    </g>
+    <g>
+      <rect x="1082" y="464" width="336" height="58" rx="14" fill="#1b1d20" stroke="#C6FF1A" stroke-opacity="0.5"/>
+      <text x="1104" y="500" fill="#fff" font-weight="600">Purchase</text>
+      <text x="1396" y="500" text-anchor="end" fill="#C6FF1A" font-size="15" font-weight="700">✓ Active</text>
+    </g>
+  </g>
+
+  <!-- AUDIENCES card -->
+  <rect x="1090" y="610" width="360" height="200" rx="24" fill="#141618" stroke="#2a2d31"/>
+  <text x="1122" y="654" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">AUDIENCES</text>
+  <!-- concentric targeting -->
+  <circle cx="1170" cy="730" r="46" fill="none" stroke="#C6FF1A" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="1170" cy="730" r="30" fill="none" stroke="#C6FF1A" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="1170" cy="730" r="13" fill="#C6FF1A"/>
+  <rect x="1240" y="686" width="180" height="36" rx="18" fill="#1b1d20" stroke="#2a2d31"/>
+  <text x="1330" y="710" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Lookalike 1%</text>
+  <rect x="1240" y="736" width="180" height="36" rx="18" fill="#1b1d20" stroke="#2a2d31"/>
+  <text x="1330" y="760" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">Retargeting 30d</text>
+
+  <!-- PLATFORM chips (text, no logos) -->
+  <rect x="150" y="100" width="162" height="52" rx="26" fill="#141618" stroke="#2a2d31"/>
+  <circle cx="180" cy="126" r="11" fill="url(#blue)"/>
+  <text x="202" y="132" font-size="17" font-weight="700" fill="#fff">Facebook</text>
+  <rect x="326" y="100" width="170" height="52" rx="26" fill="#141618" stroke="#2a2d31"/>
+  <circle cx="356" cy="126" r="11" fill="#C6FF1A"/>
+  <text x="378" y="132" font-size="17" font-weight="700" fill="#fff">Instagram</text>
+
+  <!-- creative formats chips -->
+  <g font-size="15" font-weight="600" fill="#d7dade">
+    <rect x="150" y="820" width="100" height="44" rx="22" fill="#141618" stroke="#2a2d31"/>
+    <text x="200" y="848" text-anchor="middle">Static</text>
+    <rect x="262" y="820" width="100" height="44" rx="22" fill="#141618" stroke="#2a2d31"/>
+    <text x="312" y="848" text-anchor="middle">Video</text>
+    <rect x="374" y="820" width="84" height="44" rx="22" fill="#C6FF1A"/>
+    <text x="416" y="848" text-anchor="middle" fill="#0a0a0a" font-weight="700">UGC</text>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#C6FF1A" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 8" fill="none">
+    <path d="M992 370 L 1050 370"/>
+    <path d="M992 700 C 1040 700, 1040 710, 1090 710"/>
+  </g>
+</svg>

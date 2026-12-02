@@ -307,9 +307,6 @@
   .recko-home .recko-story-heading h2 {
     max-width: 100%;
   }
-  .recko-home .recko-story-connection {
-    min-height: 22rem;
-  }
   .recko-home .recko-service-tab {
     font-size: var(--brand-h2-size);
   }

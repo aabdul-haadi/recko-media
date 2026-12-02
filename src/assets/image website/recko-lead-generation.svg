@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#121410"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C6FF1A" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#D8FF4A" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#C6FF1A" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="32" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A5BFF"/>
+      <stop offset="1" stop-color="#2F3BFF"/>
+    </linearGradient>
+    <clipPath id="phoneScreen"><rect x="642" y="96" width="336" height="740" rx="40"/></clipPath>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <g transform="rotate(-60 820 500)">
+    <rect x="-300" y="440" width="2200" height="170" fill="url(#beam)" opacity="0.32" filter="url(#blur40)"/>
+    <rect x="-300" y="500" width="2200" height="44" fill="url(#beam)" opacity="0.9" filter="url(#blur12)"/>
+  </g>
+
+  <!-- FUNNEL card (left) -->
+  <g filter="url(#shadow)"><rect x="150" y="190" width="400" height="500" rx="24" fill="#141618"/></g>
+  <rect x="150" y="190" width="400" height="500" rx="24" fill="#141618" stroke="#2a2d31"/>
+  <text x="182" y="236" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">LEAD FUNNEL</text>
+  <g font-size="16" font-weight="600">
+    <rect x="182" y="264" width="336" height="70" rx="14" fill="#1b1d20"/>
+    <text x="204" y="306" fill="#fff">Ad clicks</text>
+    <rect x="212" y="350" width="276" height="70" rx="14" fill="#1b1d20"/>
+    <text x="234" y="392" fill="#fff">Form fills</text>
+    <rect x="242" y="436" width="216" height="70" rx="14" fill="#C6FF1A" fill-opacity="0.18" stroke="#C6FF1A" stroke-opacity="0.5"/>
+    <text x="264" y="478" fill="#C6FF1A">Qualified</text>
+    <rect x="272" y="522" width="156" height="70" rx="14" fill="#C6FF1A"/>
+    <text x="350" y="564" text-anchor="middle" fill="#0a0a0a" font-weight="700">Customers</text>
+  </g>
+  <!-- filtered out -->
+  <path d="M488 385 C 525 385, 530 420, 530 430" fill="none" stroke="#ff5a5a" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="182" y="620" width="336" height="44" rx="22" fill="#1b1d20" stroke="#2a2d31"/>
+  <circle cx="206" cy="642" r="8" fill="#ff5a5a"/>
+  <text x="224" y="648" font-size="14" font-weight="600" fill="#d7dade">Low-intent leads filtered out</text>
+
+  <!-- PHONE with INSTANT FORM -->
+  <g filter="url(#shadow)"><rect x="628" y="82" width="364" height="768" rx="52" fill="#16181a"/></g>
+  <rect x="628" y="82" width="364" height="768" rx="52" fill="#16181a" stroke="#2c2f33" stroke-width="2"/>
+  <g clip-path="url(#phoneScreen)">
+    <rect x="642" y="96" width="336" height="740" fill="#0d0e10"/>
+    <!-- header band -->
+    <rect x="642" y="96" width="336" height="190" fill="#121a08"/>
+    <g transform="rotate(-60 810 190)">
+      <rect x="640" y="176" width="340" height="28" fill="#C6FF1A" opacity="0.5" filter="url(#blur12)"/>
+    </g>
+    <circle cx="810" cy="196" r="28" fill="url(#blue)" stroke="#0d0e10" stroke-width="4"/>
+    <text x="810" y="205" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">R</text>
+    <text x="810" y="262" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Get your free quote</text>
+    <text x="810" y="312" text-anchor="middle" font-size="13" fill="#8a8f98">Step 2 of 3</text>
+    <rect x="690" y="324" width="240" height="4" rx="2" fill="#25282c"/>
+    <rect x="690" y="324" width="160" height="4" rx="2" fill="#C6FF1A"/>
+    <!-- fields -->
+    <text x="668" y="368" font-size="13" fill="#8a8f98">Full name</text>
+    <rect x="668" y="378" width="284" height="48" rx="12" fill="#1b1d20" stroke="#2a2d31"/>
+    <text x="686" y="408" font-size="16" fill="#fff">Ayesha Khan</text>
+    <text x="668" y="452" font-size="13" fill="#8a8f98">Phone number</text>
+    <rect x="668" y="462" width="284" height="48" rx="12" fill="#1b1d20" stroke="#2a2d31"/>
+    <text x="686" y="492" font-size="16" fill="#fff">+92 3•• ••• ••••</text>
+    <!-- qualifying question -->
+    <text x="668" y="548" font-size="15" font-weight="700" fill="#fff">When are you looking to start?</text>
+    <rect x="668" y="562" width="284" height="44" rx="12" fill="#C6FF1A" fill-opacity="0.14" stroke="#C6FF1A"/>
+    <circle cx="690" cy="584" r="8" fill="#C6FF1A"/>
+    <text x="708" y="590" font-size="15" font-weight="600" fill="#fff">This week</text>
+    <rect x="668" y="614" width="284" height="44" rx="12" fill="#1b1d20" stroke="#2a2d31"/>
+    <circle cx="690" cy="636" r="8" fill="none" stroke="#5a5f66" stroke-width="2"/>
+    <text x="708" y="642" font-size="15" fill="#b9bdc4">Within a month</text>
+    <rect x="668" y="666" width="284" height="44" rx="12" fill="#1b1d20" stroke="#2a2d31"/>
+    <circle cx="690" cy="688" r="8" fill="none" stroke="#5a5f66" stroke-width="2"/>
+    <text x="708" y="694" font-size="15" fill="#b9bdc4">Just browsing</text>
+    <!-- submit -->
+    <rect x="668" y="744" width="284" height="54" rx="27" fill="#C6FF1A"/>
+    <text x="810" y="778" text-anchor="middle" font-size="18" font-weight="700" fill="#0a0a0a">Submit</text>
+  </g>
+  <rect x="757" y="108" width="106" height="28" rx="14" fill="#000"/>
+  <rect x="680" y="866" width="260" height="44" rx="22" fill="#141618" stroke="#2a2d31"/>
+  <text x="810" y="894" text-anchor="middle" font-size="15" font-weight="600" fill="#d7dade">Instant Form · Landing Page</text>
+
+  <!-- CHAT follow-up card -->
+  <g filter="url(#shadow)"><rect x="1050" y="150" width="400" height="270" rx="24" fill="#141618"/></g>
+  <rect x="1050" y="150" width="400" height="270" rx="24" fill="#141618" stroke="#2a2d31"/>
+  <rect x="1082" y="178" width="40" height="40" rx="20" fill="#C6FF1A"/>
+  <path d="M1092 190h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-12l-6 5v-5h-2a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3z" fill="#0a0a0a"/>
+  <text x="1136" y="196" font-size="16" font-weight="700" fill="#fff">WhatsApp follow-up</text>
+  <text x="1136" y="216" font-size="13" fill="#8a8f98">Messenger · WhatsApp</text>
+  <rect x="1082" y="240" width="300" height="62" rx="16" fill="#2F3BFF" fill-opacity="0.35"/>
+  <text x="1100" y="266" font-size="14" fill="#fff">Hi Ayesha! Thanks for your</text>
+  <text x="1100" y="288" font-size="14" fill="#fff">enquiry, a good time to call?</text>
+  <rect x="1218" y="314" width="200" height="44" rx="16" fill="#1b1d20"/>
+  <text x="1236" y="342" font-size="14" fill="#fff">Yes, after 5pm works</text>
+  <circle cx="1094" cy="388" r="6" fill="#C6FF1A"/>
+  <text x="1108" y="393" font-size="14" font-weight="600" fill="#C6FF1A">Replied in under 2 min</text>
+
+  <!-- CRM + COST card -->
+  <rect x="1090" y="470" width="360" height="340" rx="24" fill="#141618" stroke="#2a2d31"/>
+  <text x="1122" y="514" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">SYNCED TO</text>
+  <rect x="1122" y="532" width="140" height="44" rx="22" fill="#1b1d20" stroke="#2a2d31"/>
+  <rect x="1140" y="544" width="18" height="20" rx="3" fill="#C6FF1A"/>
+  <text x="1170" y="560" font-size="15" font-weight="600" fill="#fff">CRM</text>
+  <rect x="1272" y="532" width="148" height="44" rx="22" fill="#1b1d20" stroke="#2a2d31"/>
+  <rect x="1290" y="544" width="18" height="20" rx="3" fill="#fff"/>
+  <path d="M1292 551h14M1292 557h14M1299 546v16" stroke="#141618" stroke-width="1.5"/>
+  <text x="1318" y="560" font-size="15" font-weight="600" fill="#fff">Sheets</text>
+  <line x1="1122" y1="604" x2="1418" y2="604" stroke="#2a2d31"/>
+  <text x="1122" y="642" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">COST PER LEAD</text>
+  <text x="1122" y="690" font-size="40" font-weight="800" fill="#fff" letter-spacing="-1">CPL</text>
+  <text x="1210" y="688" font-size="16" font-weight="600" fill="#C6FF1A">▼ lower</text>
+  <text x="1122" y="738" font-size="13" font-weight="700" fill="#8a8f98" letter-spacing="2">COST PER CUSTOMER</text>
+  <g fill="#C6FF1A">
+    <rect x="1122" y="752" width="296" height="10" rx="5" fill="#25282c"/>
+    <rect x="1122" y="752" width="170" height="10" rx="5"/>
+  </g>
+  <text x="1418" y="786" text-anchor="end" font-size="13" fill="#8a8f98">Tracked weekly</text>
+
+  <!-- connectors -->
+  <g stroke="#C6FF1A" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 8" fill="none">
+    <path d="M550 440 L 628 440"/>
+    <path d="M992 300 L 1050 300"/>
+    <path d="M992 640 C 1040 640, 1040 620, 1090 620"/>
+  </g>
+</svg>

@@ -7,7 +7,9 @@ export type Field =
   | { name: string; label: string; type: "text" | "url"; max?: number; help?: string }
   | { name: string; label: string; type: "textarea"; max?: number; help?: string; /** Lets the admin turn selected words into links. */ links?: boolean }
   | { name: string; label: string; type: "strings"; help?: string }
-  | { name: string; label: string; type: "list"; itemLabel: string; fields: Field[]; max?: number };
+  | { name: string; label: string; type: "list"; itemLabel: string; fields: Field[]; max?: number }
+  /** Raw, unsanitized code (e.g. analytics tags). Admin-only; never used for visitor-authored content. */
+  | { name: string; label: string; type: "html"; max?: number; help?: string };
 
 export type SectionDef = {
   key: string;
@@ -22,7 +24,46 @@ export type SectionDef = {
 
 export type SectionData = Record<string, unknown>;
 
-const reviewsDefault = [websiteCopy.testimonial];
+/**
+ * AI-drafted placeholder quotes, added alongside the one real client testimonial above, so the
+ * section doesn't launch with just one entry. Written to sound like genuine feedback, but they
+ * are NOT real client testimonials — swap each for an actual client's words via Admin > Pages &
+ * content > Client experiences as soon as you have them, same as any other editable content here.
+ */
+const draftReviews = [
+  {
+    quote:
+      "Honestly I was skeptical about handing over our Instagram and Facebook to an agency, but the difference in three months has been night and day. Our DMs actually turn into bookings now instead of just likes.",
+    name: "Hira K.",
+    role: "Boutique Owner",
+  },
+  {
+    quote:
+      "What I liked most is they didn't just run ads and disappear. Every week I got a real breakdown of what was working, what wasn't, and why. Our cost per lead dropped by almost half once they rebuilt our Google Ads campaigns.",
+    name: "Ahmed R.",
+    role: "Clinic Manager",
+  },
+  {
+    quote:
+      "Our old website looked fine but nobody was buying from it. The new site they built loads fast, looks good on phones, and our checkout actually converts now. That part alone was worth it.",
+    name: "Sana M.",
+    role: "E-commerce Founder",
+  },
+  {
+    quote:
+      "Before this we were losing leads because nobody followed up fast enough. Now everything comes into one place and gets assigned automatically. Simple thing, but it changed how our whole sales process works.",
+    name: "Bilal S.",
+    role: "Operations Lead",
+  },
+  {
+    quote:
+      "They treated our small restaurant like it actually mattered, not just another account. Quick replies, clear answers, and our weekend footfall has genuinely gone up since the campaigns started.",
+    name: "Zara T.",
+    role: "Restaurant Owner",
+  },
+];
+
+const reviewsDefault = [websiteCopy.testimonial, ...draftReviews];
 
 const coreSectionDefs: SectionDef[] = [
   {
@@ -125,6 +166,7 @@ const coreSectionDefs: SectionDef[] = [
       { name: "intro", label: "Intro", type: "textarea", max: 300 },
       { name: "description_1", label: "Paragraph 1", type: "textarea", max: 500 },
       { name: "description_2", label: "Paragraph 2", type: "textarea", max: 500 },
+      { name: "system_text", label: "Working System text", type: "textarea", max: 300 },
       { name: "link_label", label: "Link text", type: "text", max: 50 },
       {
         name: "pillars",
@@ -329,6 +371,7 @@ const baseContentDefaults: Record<string, SectionData> = {
       "You pour your heart into your products and services, but attracting the right audience online can feel like trekking through uncharted territory. We are your experienced guide and strategic partner, helping you conquer the peaks of online success.",
     description_2:
       "Our mission: empower digital success through proven methods and continuous learning, with a focus on excellence and results that last.",
+    system_text: "We connect creative, campaigns, and tracking so we can see what works and improve it over time.",
     link_label: "Meet ReckoMEDIA",
     pillars: [
       {

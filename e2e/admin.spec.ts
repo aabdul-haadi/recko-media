@@ -71,8 +71,7 @@ test.describe("admin authentication", () => {
   });
 
   test("password reset always gives the same neutral confirmation", async ({ page }) => {
-    await page.goto("/admin/login");
-    await page.getByRole("link", { name: /forgot your password/i }).click();
+    await page.goto("/admin/forgot-password");
     await page.getByLabel("Email").fill("anyone@example.com");
     await page.getByRole("button", { name: /send reset link/i }).click();
     await expect(page.getByRole("status")).toContainText("If an admin account exists");

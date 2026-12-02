@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageFrame } from "@/components/pages/PageFrame";
 import { useCaseStudies, useCaseStudy } from "@/lib/case-studies";
+import { sanitizeHtml } from "@/lib/sanitize-html";
 import "./case-studies.css";
 
 export function CaseStudyDetailPage({ slug }: { slug: string }) {
@@ -42,12 +43,12 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
           </div>
         )}
 
-        {item.overview && <section className="case-detail-section"><p className="recko-page-label">Overview</p><p className="case-detail-lede">{item.overview}</p></section>}
+        {item.overview && <section className="case-detail-section"><p className="recko-page-label">Overview</p><div className="case-detail-lede" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.overview) }} /></section>}
 
         {sections.length > 0 && (
           <section className="case-story-grid">
             {sections.map(([title, text]) => (
-              <div key={title}><p className="recko-page-label">{title}</p><p>{text}</p></div>
+              <div key={title}><p className="recko-page-label">{title}</p><div dangerouslySetInnerHTML={{ __html: sanitizeHtml(text ?? "") }} /></div>
             ))}
           </section>
         )}
@@ -58,9 +59,9 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
 
         {item.galleryUrls.length > 0 && <section className="case-gallery">{item.galleryUrls.map((url, index) => <img key={url} src={url} alt={`${item.title} gallery image ${index + 1}`} loading="lazy" decoding="async" />)}</section>}
 
-        {item.results && <section className="case-detail-results"><p className="recko-page-label">Results</p><h2>{item.results}</h2></section>}
+        {item.results && <section className="case-detail-results"><p className="recko-page-label">Results</p><h2 dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.results) }} /></section>}
         {item.metrics.length > 0 && <dl className="case-metrics">{item.metrics.map((metric, index) => <div key={`${metric.label}-${index}`}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>}
-        {item.testimonial && <blockquote className="case-testimonial">“{item.testimonial}”{item.testimonial_attribution && <cite>{item.testimonial_attribution}</cite>}</blockquote>}
+        {item.testimonial && <blockquote className="case-testimonial">“<span dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.testimonial) }} />”{item.testimonial_attribution && <cite>{item.testimonial_attribution}</cite>}</blockquote>}
 
         {related.length > 0 && (
           <section className="case-related">
