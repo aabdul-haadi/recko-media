@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageFrame, PageHero } from "@/components/pages/PageFrame";
 import { useCaseStudies, useCaseStudyCategories, type CaseStudyCard } from "@/lib/case-studies";
+import { sanitizeHtml } from "@/lib/sanitize-html";
 import "./case-studies.css";
 
 function Cover({ item, featured = false }: { item: CaseStudyCard; featured?: boolean }) {
@@ -25,16 +26,12 @@ function Cover({ item, featured = false }: { item: CaseStudyCard; featured?: boo
 }
 
 export function CaseStudiesPage() {
-  const list = useCaseStudies();
-  const categories = useCaseStudyCategories();
   const [category, setCategory] = useState("");
+  const list = useCaseStudies(false, "", category);
+  const categories = useCaseStudyCategories();
   const all = list.data?.pages.flat() ?? [];
-  const filtered = useMemo(
-    () => (category ? all.filter((item) => item.category === category) : all),
-    [all, category],
-  );
-  const featured = all.find((item) => item.is_featured) ?? null;
-  const grid = filtered.filter((item) => item.id !== featured?.id);
+  const featured = category ? null : all.find((item) => item.is_featured);
+  const grid = all.filter((item) => item.id !== featured?.id);
 
   return (
     <PageFrame>
@@ -52,7 +49,7 @@ export function CaseStudiesPage() {
               <p className="recko-page-label">Featured project / {featured.industry}</p>
               <h2 id="featured-title">{featured.title}</h2>
               <p>{featured.short_description}</p>
-              {featured.results && <p className="case-result">{featured.results}</p>}
+              {featured.results && <div className="case-result" dangerouslySetInnerHTML={{ __html: sanitizeHtml(featured.results) }} />}
               <Link to="/case-studies/$slug" params={{ slug: featured.slug }} className="case-link">
                 View case study <ArrowUpRight />
               </Link>
@@ -76,12 +73,12 @@ export function CaseStudiesPage() {
           </div>
 
           {list.isLoading ? (
-            <p className="case-empty">Loading case studies…</p>
-          ) : list.error ? (
+            <p className="case-empty" role="status">Loading case studies…</p>
+          ) : list.error && !list.data ? (
             <p className="case-empty" role="alert">Could not load case studies. Please try again.</p>
-          ) : grid.length === 0 ? (
+          ) : all.length === 0 ? (
             <p className="case-empty">No published case studies match this category.</p>
-          ) : (
+          ) : grid.length > 0 ? (
             <div className="case-grid">
               {grid.map((item) => (
                 <article className="case-card" key={item.id}>
@@ -97,7 +94,7 @@ export function CaseStudiesPage() {
                         {item.services.slice(0, 3).map((service) => <li key={service}>{service}</li>)}
                       </ul>
                     )}
-                    {item.results && <p className="case-result">{item.results}</p>}
+                    {item.results && <div className="case-result" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.results) }} />}
                     <Link to="/case-studies/$slug" params={{ slug: item.slug }} className="case-link">
                       View case study <ArrowUpRight />
                     </Link>
@@ -105,6 +102,19 @@ export function CaseStudiesPage() {
                 </article>
               ))}
             </div>
+          ) : null}
+          {list.isFetchNextPageError && (
+            <p role="alert">Could not load more case studies. Please try again.</p>
+          )}
+          {list.hasNextPage && (
+            <button
+              type="button"
+              className="case-load-more"
+              onClick={() => void list.fetchNextPage()}
+              disabled={list.isFetching}
+            >
+              {list.isFetchingNextPage ? "Loading…" : "Load more case studies"}
+            </button>
           )}
         </section>
 

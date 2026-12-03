@@ -61,32 +61,27 @@ export function validateCaseStudy(value: Partial<CaseStudy>) {
   }
 }
 
-async function signPaths(paths: string[], published: boolean) {
+async function signPaths(paths: string[]) {
   const unique = [...new Set(paths.filter(Boolean))];
   if (!unique.length) return new Map<string, string>();
   const supabase = getSupabase();
-  if (published) {
-    const { data, error } = await supabase.storage.from("case-studies").createSignedUrls(unique, 3600);
-    if (error) throw error;
-    return new Map((data ?? []).map((item) => [item.path, item.signedUrl]));
-  }
   const { data, error } = await supabase.storage.from("case-studies").createSignedUrls(unique, 3600);
   if (error) throw error;
   return new Map((data ?? []).map((item) => [item.path, item.signedUrl]));
 }
 
-async function withUrls(items: CaseStudy[]): Promise<CaseStudyCard[]> {
+async function withUrls(items: CaseStudy[], includeGallery = true): Promise<CaseStudyCard[]> {
   const allPaths = items.flatMap((item) => [
     item.cover_image,
     item.featured_image,
-    ...item.gallery,
+    ...(includeGallery ? item.gallery : []),
   ]);
-  const urls = await signPaths(allPaths, true).catch(() => new Map<string, string>());
+  const urls = await signPaths(allPaths).catch(() => new Map<string, string>());
   return items.map((item) => ({
     ...item,
     coverUrl: urls.get(item.cover_image) || "",
     featuredUrl: urls.get(item.featured_image) || "",
-    galleryUrls: item.gallery.map((path) => urls.get(path) || "").filter(Boolean),
+    galleryUrls: includeGallery ? item.gallery.map((path) => urls.get(path) || "").filter(Boolean) : [],
   }));
 }
 
@@ -126,7 +121,7 @@ export function useCaseStudies(admin = false, search = "", category = "") {
       if (category) query = query.eq("category", category);
       const { data, error } = await query;
       if (error) throw new Error("Could not load case studies. Check your connection and try again.");
-      return withUrls((data ?? []) as CaseStudy[]);
+      return withUrls((data ?? []) as CaseStudy[], admin);
     },
     getNextPageParam: (last, pages) =>
       last.length === PAGE_SIZE ? pages.length * PAGE_SIZE : undefined,

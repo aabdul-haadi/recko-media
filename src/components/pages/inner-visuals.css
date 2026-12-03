@@ -276,3 +276,54 @@
 .recko-contact-art {
   margin-top: 0;
 }
+
+@media (max-width: 767px) {
+  .recko-page-frame .recko-contact-page-hero > div:last-child {
+    padding-inline: 1rem;
+    padding-bottom: 2rem;
+  }
+  .recko-contact-page-hero .recko-page-label {
+    margin-bottom: 0.75rem;
+  }
+  .recko-contact-page-hero h1 + div p {
+    margin-top: 1rem;
+  }
+  .recko-contact-page-body .recko-contact-form {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  .recko-contact-page-body .recko-contact-form :is(input, select, button) {
+    min-height: 44px;
+  }
+  .recko-contact-page-body .recko-inquiry-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recko-contact-page-body .recko-inquiry-fields > label {
+    grid-column: auto;
+  }
+  .recko-contact-page-body .recko-inquiry-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .recko-contact-page-body .recko-contact-form button[type="submit"] {
+    width: 100%;
+  }
+  .recko-contact-page-body .recko-contact-aside {
+    display: flex;
+    flex-direction: column;
+  }
+  .recko-contact-page-body .recko-contact-art {
+    order: 1;
+    margin: 1.5rem 0 0;
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  .recko-contact-page-body .recko-contact-art h2 {
+    margin-block: 1rem;
+  }
+  .recko-contact-page-body :is(a.recko-contact-email, .recko-contact-method) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

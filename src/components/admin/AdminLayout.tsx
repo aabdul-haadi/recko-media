@@ -6,6 +6,7 @@ import { Toaster, toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/admin/auth";
 import { IconContext } from "@phosphor-icons/react";
@@ -284,15 +285,20 @@ function AdminFrame({ children }: { children: ReactNode }) {
               Enable desktop alerts
             </Button>
           )}
-          <Link
-            to="/admin/inquiries"
-            search={{ q: "", open: "" }}
-            className="relative ml-auto grid size-9 place-items-center rounded-full border border-border bg-white hover:bg-muted sm:ml-0"
-            aria-label={`Notifications: ${badge} new inquiries`}
-          >
-            <Bell className="size-4" aria-hidden="true" />
-            {badge > 0 && <span className="absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-full bg-pink-500 px-1 text-[10px] font-bold text-white">{badge}</span>}
-          </Link>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link
+                to="/admin/inquiries"
+                search={{ q: "", open: "" }}
+                className="relative ml-auto grid size-9 place-items-center rounded-full border border-border bg-white hover:bg-muted sm:ml-0"
+                aria-label={`Notifications: ${badge} new inquiries`}
+              >
+                <Bell className="size-4" aria-hidden="true" />
+                {badge > 0 && <span className="absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-full bg-pink-500 px-1 text-[10px] font-bold text-white">{badge}</span>}
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent>{`Notifications: ${badge} new inquiries`}</TooltipContent>
+          </Tooltip>
         </header>
 
         <main className="admin-rise mx-auto max-w-7xl px-3 pb-24 pt-4 sm:px-5 sm:pt-6 lg:px-8 lg:pb-10">{children}</main>

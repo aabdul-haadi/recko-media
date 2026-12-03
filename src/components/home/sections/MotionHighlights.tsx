@@ -5,6 +5,7 @@ import { useShowcaseProjects } from "./motion-showcase-data";
 import type { ShowcaseProject } from "./motion-showcase-data";
 import { fitPreviewStack, stackOffset } from "./animation-bounds";
 import { useAnimationFit } from "./use-animation-fit";
+import { safeUrl, useSection } from "@/lib/content/content";
 import "./motion-showcase.css";
 
 export function MotionHighlights() {
@@ -14,6 +15,7 @@ export function MotionHighlights() {
   ) : null;
 }
 function MotionHighlightsScene({ showcaseProjects }: { showcaseProjects: ShowcaseProject[] }) {
+  const { data: c } = useSection("motion_highlights");
   const stackProjects = useMemo(
     () =>
       showcaseProjects.length
@@ -164,14 +166,11 @@ function MotionHighlightsScene({ showcaseProjects }: { showcaseProjects: Showcas
           </div>
         </div>
         <div className="recko-motion-feature-copy">
-          <span className="recko-motion-tag">CREATIVE</span>
-          <h2 className="font-display">A new perspective on your brand.</h2>
-          <p className="text-sm leading-relaxed">
-            Considered design, expressive campaigns and digital experiences. Explore our work from
-            every angle.
-          </p>
-          <a href="#work">
-            EXPLORE OUR WORK <ArrowUpRight size={13} aria-hidden="true" />
+          <span className="recko-motion-tag">{String(c["tag_1"] ?? "")}</span>
+          <h2 className="font-display">{String(c["heading_1"] ?? "")}</h2>
+          <p className="text-sm leading-relaxed">{String(c["body_1"] ?? "")}</p>
+          <a href={safeUrl(c["cta_url_1"], "#work")}>
+            {String(c["cta_label_1"] ?? "")} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </article>
@@ -201,14 +200,11 @@ function MotionHighlightsScene({ showcaseProjects }: { showcaseProjects: Showcas
           ))}
         </div>
         <div className="recko-motion-feature-copy">
-          <span className="recko-motion-tag">POSSIBILITIES</span>
-          <h2 className="font-display">Ideas with room to move.</h2>
-          <p className="text-sm leading-relaxed">
-            From a sharper website to a more connected workflow, find the right direction for your
-            next project.
-          </p>
-          <a href="#contact">
-            LETÃ¢â‚¬â„¢S BUILD SOMETHING <ArrowUpRight size={13} aria-hidden="true" />
+          <span className="recko-motion-tag">{String(c["tag_2"] ?? "")}</span>
+          <h2 className="font-display">{String(c["heading_2"] ?? "")}</h2>
+          <p className="text-sm leading-relaxed">{String(c["body_2"] ?? "")}</p>
+          <a href={safeUrl(c["cta_url_2"], "#contact")}>
+            {String(c["cta_label_2"] ?? "")} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </article>

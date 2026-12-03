@@ -97,6 +97,7 @@
   font-size: var(--brand-label-size);
   letter-spacing: 0.08em;
   line-height: 1.4;
+  text-transform: uppercase;
 }
 .recko-motion-feature-copy h2 {
   margin: 18px 0 12px;
@@ -117,6 +118,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   margin-top: 24px;
+  text-transform: uppercase;
 }
 .recko-motion-feature-copy a svg {
   transition: transform 0.25s;

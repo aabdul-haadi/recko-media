@@ -4,6 +4,7 @@ import { PageFrame } from "@/components/pages/PageFrame";
 import { useCaseStudies, useCaseStudy } from "@/lib/case-studies";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import "./case-studies.css";
+import "@/components/ui/rich-content.css";
 
 export function CaseStudyDetailPage({ slug }: { slug: string }) {
   const detail = useCaseStudy(slug);
@@ -39,16 +40,16 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
 
         {(item.featuredUrl || item.coverUrl) && (
           <div className="case-detail-cover">
-            <img src={item.featuredUrl || item.coverUrl} alt={`${item.title} project`} width={1600} height={1000} loading="eager" fetchPriority="high" />
+            <img src={item.featuredUrl || item.coverUrl} alt={`${item.title} project`} width={1600} height={1000} loading="eager" fetchPriority="high" decoding="async" />
           </div>
         )}
 
-        {item.overview && <section className="case-detail-section"><p className="recko-page-label">Overview</p><div className="case-detail-lede" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.overview) }} /></section>}
+        {item.overview && <section className="case-detail-section"><p className="recko-page-label">Overview</p><div className="case-detail-lede recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.overview) }} /></section>}
 
         {sections.length > 0 && (
           <section className="case-story-grid">
             {sections.map(([title, text]) => (
-              <div key={title}><p className="recko-page-label">{title}</p><div dangerouslySetInnerHTML={{ __html: sanitizeHtml(text ?? "") }} /></div>
+              <div key={title}><p className="recko-page-label">{title}</p><div className="recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(text ?? "") }} /></div>
             ))}
           </section>
         )}
@@ -59,9 +60,9 @@ export function CaseStudyDetailPage({ slug }: { slug: string }) {
 
         {item.galleryUrls.length > 0 && <section className="case-gallery">{item.galleryUrls.map((url, index) => <img key={url} src={url} alt={`${item.title} gallery image ${index + 1}`} loading="lazy" decoding="async" />)}</section>}
 
-        {item.results && <section className="case-detail-results"><p className="recko-page-label">Results</p><h2 dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.results) }} /></section>}
+        {item.results && <section className="case-detail-results"><p className="recko-page-label">Results</p><div className="case-results-copy recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.results) }} /></section>}
         {item.metrics.length > 0 && <dl className="case-metrics">{item.metrics.map((metric, index) => <div key={`${metric.label}-${index}`}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>}
-        {item.testimonial && <blockquote className="case-testimonial">“<span dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.testimonial) }} />”{item.testimonial_attribution && <cite>{item.testimonial_attribution}</cite>}</blockquote>}
+        {item.testimonial && <blockquote className="case-testimonial"><div className="recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.testimonial) }} />{item.testimonial_attribution && <cite>{item.testimonial_attribution}</cite>}</blockquote>}
 
         {related.length > 0 && (
           <section className="case-related">

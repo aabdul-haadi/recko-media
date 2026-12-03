@@ -4,6 +4,7 @@ import { PageFrame } from "@/components/pages/PageFrame";
 import { useBlogPosts, useBlogPost } from "@/lib/blog-posts";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import "./case-studies.css";
+import "@/components/ui/rich-content.css";
 
 export function BlogDetailPage({ slug }: { slug: string }) {
   const detail = useBlogPost(slug);
@@ -32,7 +33,7 @@ export function BlogDetailPage({ slug }: { slug: string }) {
 
         {item.body_html && (
           <section className="case-detail-section">
-            <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.body_html) }} />
+            <div className="recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.body_html) }} />
           </section>
         )}
 

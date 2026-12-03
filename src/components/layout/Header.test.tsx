@@ -17,7 +17,7 @@ describe("Header side menu", () => {
     const drawer = screen.getByRole("dialog");
     expect(drawer).toHaveClass("recko-menu-drawer");
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(within(drawer).getAllByRole("button")).toHaveLength(7);
+    expect(within(drawer).queryByRole("button", { name: "Contact Us" })).not.toBeInTheDocument();
     expect(lockScroll).toHaveBeenCalledWith(true);
     fireEvent.keyDown(drawer, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());

@@ -230,12 +230,33 @@
   }
   .recko-site-header .recko-header-bar {
     min-height: 68px;
-    gap: 12px;
+    gap: 8px;
     padding: 10px 12px 10px 16px;
     border-radius: 22px;
   }
+  .recko-header-actions {
+    gap: 4px;
+  }
   .recko-site-header .recko-header-contact {
+    max-width: clamp(5.5rem, 28vw, 9rem);
+    min-height: 44px;
+    padding: 8px 11px;
+    border-radius: 14px;
+    font-size: 0.875rem;
+  }
+  .recko-header-contact span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .recko-header-contact svg,
+  .recko-header-menu-trigger span {
     display: none;
+  }
+  .recko-header-menu-trigger {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
   .recko-menu-drawer {
     padding: 20px;

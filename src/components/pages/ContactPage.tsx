@@ -32,11 +32,14 @@ export function ContactPage() {
 
   return (
     <PageFrame>
-      <PageHero eyebrow={str(hero["eyebrow"])} title={str(hero["title"])} description={str(hero["description"])} />
+      <PageHero className="recko-contact-page-hero" eyebrow={str(hero["eyebrow"])} title={str(hero["title"])} description={str(hero["description"])} />
 
-      <section className="py-16 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[0.75fr_1.25fr] md:gap-20 md:px-10">
-          <aside className="recko-contact-aside">
+      <section className="recko-contact-page-body py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-12 lg:px-10">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+            <InquiryForm source="contact-page" />
+          </div>
+          <aside className="recko-contact-aside min-w-0 lg:col-start-1 lg:row-start-1">
             <div className="recko-contact-art" aria-label="A starting point for your next project">
               <div className="recko-contact-art-top">
                 <span className="recko-page-label">{str(details["art_label"])}</span>
@@ -52,9 +55,9 @@ export function ContactPage() {
                 {str(details["art_line_3"]) && <span>{str(details["art_line_3"])}</span>}
               </h2>
               <div className="recko-contact-art-images" aria-hidden="true">
-                <img src="/thumbs/work-snack.jpg" alt="" width="320" height="240" />
-                <img src="/thumbs/work-fashion.jpg" alt="" width="320" height="240" />
-                <img src="/thumbs/work-dashboard.jpg" alt="" width="320" height="240" />
+                <img src="/thumbs/work-snack.jpg" alt="" width="320" height="240" loading="lazy" decoding="async" />
+                <img src="/thumbs/work-fashion.jpg" alt="" width="320" height="240" loading="lazy" decoding="async" />
+                <img src="/thumbs/work-dashboard.jpg" alt="" width="320" height="240" loading="lazy" decoding="async" />
               </div>
             </div>
             <Reveal>
@@ -69,12 +72,12 @@ export function ContactPage() {
                     href={emailLink}
                     className="recko-contact-email mt-4 inline-flex items-center gap-3 text-lg font-medium transition-colors hover:text-primary sm:text-xl"
                   >
-                    <Mail className="size-5 text-primary" />
+                    <Mail className="size-5 text-primary" aria-hidden="true" />
                     {email}
                   </a>
                 ) : (
                   <p className="recko-contact-email mt-4 inline-flex items-center gap-3 text-lg font-medium sm:text-xl">
-                    <Mail className="size-5 text-primary" />
+                    <Mail className="size-5 text-primary" aria-hidden="true" />
                     {email}
                   </p>
                 ))}
@@ -83,7 +86,7 @@ export function ContactPage() {
               {phones.map((phone) => {
                 const href = telHref(phone);
                 return href ? (
-                  <a key={phone} href={href} className="hover:text-acid">
+                  <a key={phone} href={href} className="recko-contact-method hover:text-acid">
                     {phone}
                   </a>
                 ) : (
@@ -92,7 +95,7 @@ export function ContactPage() {
               })}
               {address && <p>{address}</p>}
               {str(details["whatsapp_label"]) && (
-                <SiteLink href={details["whatsapp_url"]} fallback="#" className="hover:text-acid">
+                <SiteLink href={details["whatsapp_url"]} fallback="#" className="recko-contact-method hover:text-acid">
                   {str(details["whatsapp_label"])}
                 </SiteLink>
               )}
@@ -105,7 +108,7 @@ export function ContactPage() {
                     <Reveal key={`${index}-${block.title}`} delay={80 * (index + 1)}>
                       <div className="flex gap-4">
                         <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border text-primary">
-                          <Icon className="size-4" />
+                          <Icon className="size-4" aria-hidden="true" />
                         </span>
                         <div>
                           <h2 className="font-semibold">{str(block.title)}</h2>
@@ -118,10 +121,6 @@ export function ContactPage() {
               </div>
             )}
           </aside>
-
-          <Reveal>
-            <InquiryForm source="contact-page" />
-          </Reveal>
         </div>
       </section>
     </PageFrame>

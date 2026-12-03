@@ -10,7 +10,11 @@ import "./header-menu.css";
 
 export function Header() {
   const router = useRouter({ warn: false });
-  const { items: menuLinks, ctaLabel, ctaUrl } = useNavigation();
+  const { items, ctaLabel, ctaUrl } = useNavigation();
+  const hasContactCta = Boolean(ctaLabel) && ctaUrl.replace(/\/$/, "") === "/contact";
+  const menuLinks = items
+    .filter((item) => !hasContactCta || item.target.replace(/\/$/, "") !== "/contact")
+    .map((item, index) => ({ ...item, index: String(index + 1).padStart(2, "0") }));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigationTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -124,11 +128,11 @@ export function Header() {
                 }
               }}
             >
-              {ctaLabel} <ArrowUpRight size={16} aria-hidden="true" />
+              <span>{ctaLabel}</span> <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             )}
             <Dialog.Trigger asChild>
-              <button type="button" className="recko-header-menu-trigger">
+              <button type="button" className="recko-header-menu-trigger" aria-label="Menu">
                 <span>Menu</span>
                 <Menu size={20} aria-hidden="true" />
               </button>

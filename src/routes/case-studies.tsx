@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useChildMatches } from "@tanstack/react-router";
 import { CaseStudiesPage } from "@/components/pages/CaseStudiesPage";
 
 export const Route = createFileRoute("/case-studies")({
@@ -11,5 +11,8 @@ export const Route = createFileRoute("/case-studies")({
       { property: "og:type", content: "website" },
     ],
   }),
-  component: CaseStudiesPage,
+  component: () => {
+    const hasDetail = useChildMatches({ select: (matches) => matches.length > 0 });
+    return hasDetail ? <Outlet /> : <CaseStudiesPage />;
+  },
 });

@@ -262,7 +262,7 @@ export function BlogAdminPage() {
             <div className="space-y-5">
               <p className="text-sm text-muted-foreground">{preview.author} · {preview.category}</p>
               <p className="text-lg">{preview.excerpt}</p>
-              {preview.body_html && <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.body_html) }} />}
+              {preview.body_html && <div className="recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.body_html) }} />}
               {preview.status !== "published" && <p className="rounded border p-3 text-sm">Draft preview — not public</p>}
             </div>
           )}

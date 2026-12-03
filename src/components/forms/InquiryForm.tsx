@@ -150,7 +150,7 @@ export function InquiryForm({ source = "contact-page" }: { source?: string }) {
               {str(words["heading"], "What would you like to make happen?")}
             </h2>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="recko-inquiry-fields grid gap-5 sm:grid-cols-2">
             <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
               <label>
                 Leave this field empty
@@ -253,7 +253,7 @@ export function InquiryForm({ source = "contact-page" }: { source?: string }) {
               </span>
             </label>
           </div>
-          <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="recko-inquiry-actions mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="submit"
               disabled={!ready || status === "sending"}

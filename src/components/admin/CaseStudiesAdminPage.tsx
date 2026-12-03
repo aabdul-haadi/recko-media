@@ -292,7 +292,7 @@ export function CaseStudiesAdminPage() {
       <Dialog open={Boolean(preview)} onOpenChange={(open) => { if (!open) setPreview(null); }}>
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
           <DialogHeader><DialogTitle>{preview?.title}</DialogTitle><DialogDescription>Case study preview</DialogDescription></DialogHeader>
-          {preview && <div className="space-y-5"><p className="text-sm text-muted-foreground">{preview.industry} · {preview.category}</p><p className="text-lg">{preview.short_description}</p>{preview.overview && <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.overview) }} />}{preview.results && <div><strong>Results:</strong> <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.results) }} /></div>}{preview.status !== "published" && <p className="rounded border p-3 text-sm">Draft preview — not public</p>}</div>}
+          {preview && <div className="space-y-5"><p className="text-sm text-muted-foreground">{preview.industry} · {preview.category}</p><p className="text-lg">{preview.short_description}</p>{preview.overview && <div className="recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.overview) }} />}{preview.results && <div><strong>Results:</strong> <span className="recko-rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(preview.results) }} /></div>}{preview.status !== "published" && <p className="rounded border p-3 text-sm">Draft preview — not public</p>}</div>}
         </DialogContent>
       </Dialog>
     </>

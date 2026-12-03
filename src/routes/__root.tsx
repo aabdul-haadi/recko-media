@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportRuntimeError } from "../lib/runtime-error-reporting";
 import { ContentProvider, fetchPublishedContent } from "../lib/content/content";
 import { HeadFragments } from "../lib/head-scripts";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 function NotFoundComponent() {
   return (
@@ -143,10 +144,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ContentProvider value={content}>
-        <Outlet />
-      </ContentProvider>
+      <TooltipProvider delayDuration={200} skipDelayDuration={150}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <ContentProvider value={content}>
+          <Outlet />
+        </ContentProvider>
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }
