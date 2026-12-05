@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/home/HomePage";
 import type { SiteContent } from "@/lib/content/content";
 import { stripLinks } from "@/lib/content/rich-text";
-import { safeJsonLd } from "@/lib/content/seo";
+import { canonicalLink, safeJsonLd } from "@/lib/content/seo";
 
 export const Route = createFileRoute("/")({
   head: ({ matches }) => {
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
     return {
       meta,
       scripts,
-      links: seo["canonical"] ? [{ rel: "canonical", href: seo["canonical"] }] : [],
+      links: [seo["canonical"] ? { rel: "canonical", href: seo["canonical"] } : canonicalLink("/")],
     };
   },
   component: HomePage,

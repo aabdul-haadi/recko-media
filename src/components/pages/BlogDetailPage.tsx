@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageFrame } from "@/components/pages/PageFrame";
-import { useBlogPosts, useBlogPost } from "@/lib/blog-posts";
+import { useBlogPosts, useBlogPost, type BlogPostCard } from "@/lib/blog-posts";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import "./case-studies.css";
 import "@/components/ui/rich-content.css";
 
-export function BlogDetailPage({ slug }: { slug: string }) {
-  const detail = useBlogPost(slug);
+export function BlogDetailPage({ slug, initialData }: { slug: string; initialData?: BlogPostCard | null }) {
+  const detail = useBlogPost(slug, initialData);
   const list = useBlogPosts();
   const item = detail.data;
   const related = (list.data?.pages.flat() ?? []).filter((post) => post.slug !== slug).slice(0, 3);

@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { SITE_URL } from "@/lib/content/seo";
 
 const STATIC_PATHS = [
   "/",
@@ -31,16 +32,22 @@ function urlEntry(origin: string, path: string, lastmod?: string | null) {
     : `  <url>\n    <loc>${loc}</loc>\n  </url>`;
 }
 
-export async function buildSitemapXml(origin: string): Promise<string> {
+/**
+ * Always uses SITE_URL (not the request's own origin) so the sitemap stays on one canonical
+ * host/protocol regardless of how the server is actually reached — confirmed live that the
+ * request-derived origin resolves to plain http:// here, presumably because TLS is terminated
+ * in front of the Node process (a reverse proxy) and the app only sees the internal request.
+ */
+export async function buildSitemapXml(): Promise<string> {
   const [caseStudies, blogPosts] = await Promise.all([
     publishedSlugs("case_studies"),
     publishedSlugs("blog_posts"),
   ]);
 
   const entries = [
-    ...STATIC_PATHS.map((path) => urlEntry(origin, path)),
-    ...caseStudies.map((row) => urlEntry(origin, `/case-studies/${row.slug}`, row.updated_at)),
-    ...blogPosts.map((row) => urlEntry(origin, `/blog/${row.slug}`, row.updated_at)),
+    ...STATIC_PATHS.map((path) => urlEntry(SITE_URL, path)),
+    ...caseStudies.map((row) => urlEntry(SITE_URL, `/case-studies/${row.slug}`, row.updated_at)),
+    ...blogPosts.map((row) => urlEntry(SITE_URL, `/blog/${row.slug}`, row.updated_at)),
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`;

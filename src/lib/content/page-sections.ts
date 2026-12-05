@@ -407,7 +407,8 @@ export const EXTRA_DEFAULTS: Record<string, SectionData> = {
         title: "Need advice to grow your business?",
         text: "Digital marketing helps businesses reach and connect with their audience online, paving the way for success in a competitive market.",
       },
-      { title: "Working together", text: "Find us in Gulshan-e-Iqbal, Karachi, Pakistan." },
+      { title: "Working together", text: "Based in Gulshan-e-Iqbal, Karachi, Pakistan — working with clients locally and internationally." },
+      { title: "Business hours", text: "Monday–Saturday, 11am–7pm (PKT)." },
     ],
   },
   inquiry_form: {

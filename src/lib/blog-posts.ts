@@ -63,7 +63,37 @@ async function withUrls(items: BlogPost[]): Promise<BlogPostCard[]> {
   return items.map((item) => ({ ...item, coverUrl: urls.get(item.cover_image) || "" }));
 }
 
-export function useBlogPosts(admin = false, search = "", category = "") {
+/** Plain (non-hook) fetch for the public list's first page — used by the route loader for SSR. */
+export async function fetchBlogPostsFirstPage(category = ""): Promise<BlogPostCard[]> {
+  if (!isSupabaseConfigured()) return [];
+  let query = getSupabase()
+    .from("blog_posts")
+    .select("*")
+    .eq("status", "published")
+    .order("display_order")
+    .order("id")
+    .range(0, PAGE_SIZE - 1);
+  if (category) query = query.eq("category", category);
+  const { data, error } = await query;
+  if (error) return [];
+  return withUrls((data ?? []) as BlogPost[]);
+}
+
+/** Plain (non-hook) fetch for one published post by slug — used by the route loader for SSR. */
+export async function fetchBlogPostBySlug(slug: string): Promise<BlogPostCard | null> {
+  if (!isSupabaseConfigured() || !slug) return null;
+  const { data, error } = await getSupabase()
+    .from("blog_posts")
+    .select("*")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (error || !data) return null;
+  const [item] = await withUrls([data as BlogPost]);
+  return item ?? null;
+}
+
+export function useBlogPosts(admin = false, search = "", category = "", initialFirstPage?: BlogPostCard[]) {
   const client = useQueryClient();
   useEffect(() => {
     if (admin || !isSupabaseConfigured()) return;
@@ -86,6 +116,9 @@ export function useBlogPosts(admin = false, search = "", category = "") {
     queryKey: ["blog-posts", admin ? "admin" : "public", search, category],
     initialPageParam: 0,
     staleTime: 60_000,
+    ...(initialFirstPage && !admin && !search
+      ? { initialData: { pages: [initialFirstPage], pageParams: [0] } }
+      : {}),
     queryFn: async ({ pageParam }) => {
       if (!isSupabaseConfigured()) return [];
       let query = getSupabase()
@@ -106,10 +139,11 @@ export function useBlogPosts(admin = false, search = "", category = "") {
   });
 }
 
-export function useBlogPost(slug: string) {
+export function useBlogPost(slug: string, initialData?: BlogPostCard | null) {
   return useQuery({
     queryKey: ["blog-posts", "detail", slug],
     enabled: Boolean(slug) && isSupabaseConfigured(),
+    ...(initialData !== undefined ? { initialData } : {}),
     queryFn: async () => {
       const { data, error } = await getSupabase()
         .from("blog_posts")

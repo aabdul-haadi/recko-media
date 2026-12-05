@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageFrame } from "@/components/pages/PageFrame";
-import { useCaseStudies, useCaseStudy } from "@/lib/case-studies";
+import { useCaseStudies, useCaseStudy, type CaseStudyCard } from "@/lib/case-studies";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import "./case-studies.css";
 import "@/components/ui/rich-content.css";
 
-export function CaseStudyDetailPage({ slug }: { slug: string }) {
-  const detail = useCaseStudy(slug);
+export function CaseStudyDetailPage({ slug, initialData }: { slug: string; initialData?: CaseStudyCard | null }) {
+  const detail = useCaseStudy(slug, initialData);
   const list = useCaseStudies();
   const item = detail.data;
   const related = (list.data?.pages.flat() ?? []).filter((project) => project.slug !== slug).slice(0, 3);

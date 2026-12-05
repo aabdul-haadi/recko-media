@@ -49,7 +49,7 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
     if (url.pathname === "/sitemap.xml") {
-      const xml = await buildSitemapXml(url.origin);
+      const xml = await buildSitemapXml();
       return new Response(xml, {
         headers: {
           "content-type": "application/xml; charset=utf-8",

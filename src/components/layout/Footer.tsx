@@ -12,6 +12,15 @@ const legal = [
   { label: "Terms & Conditions", href: "/terms-conditions" },
 ];
 
+/** Routes each footer service name to its real section on /services instead of a bare, generic link. */
+function serviceHref(name: string) {
+  const lower = name.toLowerCase();
+  if (/facebook|instagram|social|creative|content/.test(lower)) return "/services#creative";
+  if (/google|search engine marketing|\bsem\b|seo|search engine optimization|e-?commerce|analytics|tracking/.test(lower)) return "/services#growth";
+  if (/website|web design|development|crm|automation/.test(lower)) return "/services#technology";
+  return "/services";
+}
+
 const heading =
   "mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground";
 const linkClass =
@@ -90,9 +99,9 @@ export function Footer() {
           <ul className="space-y-3">
             {footerServices.map((name, i) => (
               <li key={`${name}-${i}`}>
-                <Link to="/services" className={linkClass}>
+                <a href={serviceHref(name)} className={linkClass}>
                   {name}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

@@ -25,9 +25,9 @@ function Cover({ item, featured = false }: { item: CaseStudyCard; featured?: boo
   );
 }
 
-export function CaseStudiesPage() {
+export function CaseStudiesPage({ initialFirstPage }: { initialFirstPage?: CaseStudyCard[] } = {}) {
   const [category, setCategory] = useState("");
-  const list = useCaseStudies(false, "", category);
+  const list = useCaseStudies(false, "", category, initialFirstPage);
   const categories = useCaseStudyCategories();
   const all = list.data?.pages.flat() ?? [];
   const featured = category ? null : all.find((item) => item.is_featured);

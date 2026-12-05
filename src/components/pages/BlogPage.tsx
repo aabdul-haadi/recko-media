@@ -15,8 +15,8 @@ function Cover({ item }: { item: BlogPostCard }) {
   );
 }
 
-export function BlogPage() {
-  const list = useBlogPosts();
+export function BlogPage({ initialFirstPage }: { initialFirstPage?: BlogPostCard[] } = {}) {
+  const list = useBlogPosts(false, "", "", initialFirstPage);
   const categories = useBlogCategories();
   const [category, setCategory] = useState("");
   const all = list.data?.pages.flat() ?? [];

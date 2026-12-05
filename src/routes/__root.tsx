@@ -15,6 +15,7 @@ import { reportRuntimeError } from "../lib/runtime-error-reporting";
 import { ContentProvider, fetchPublishedContent } from "../lib/content/content";
 import { HeadFragments } from "../lib/head-scripts";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { safeJsonLd, SITE_URL } from "../lib/content/seo";
 
 function NotFoundComponent() {
   return (
@@ -76,9 +77,42 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+/**
+ * Sitewide Organization/LocalBusiness JSON-LD, built from the same editable "footer" section
+ * (Admin > Pages & content > Menu & footer) that renders the visible NAP in the footer — one
+ * source of truth, so the structured data can never drift out of sync with what visitors see.
+ */
+function organizationJsonLd(footer: Record<string, unknown> | undefined) {
+  const email = typeof footer?.["email"] === "string" ? footer["email"] : undefined;
+  const phone = typeof footer?.["phone"] === "string" ? footer["phone"] : undefined;
+  const address = typeof footer?.["address"] === "string" ? footer["address"] : undefined;
+  const socials = Array.isArray(footer?.["socials"])
+    ? (footer["socials"] as { href?: string }[]).map((s) => s.href).filter((href): href is string => Boolean(href))
+    : [];
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Recko Media",
+    url: SITE_URL,
+    foundingDate: "2023",
+    ...(email ? { email } : {}),
+    ...(phone ? { telephone: phone } : {}),
+    ...(address ? { address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK", streetAddress: address } } : {}),
+    // Serves Pakistan-based clients locally and takes on international clients too.
+    areaServed: ["PK", "Worldwide"],
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "11:00",
+      closes: "19:00",
+    },
+    ...(socials.length ? { sameAs: socials } : {}),
+  };
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: () => fetchPublishedContent(),
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -108,6 +142,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
       { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: safeJsonLd(organizationJsonLd(loaderData?.sections["footer"]?.data)),
+      },
     ],
   }),
   shellComponent: RootShell,

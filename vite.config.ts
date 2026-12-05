@@ -7,6 +7,8 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Bundle dependencies for the cPanel build so its ZIP is portable across platforms.
+  nitro: process.env.NITRO_PRESET === "node-server" ? { noExternals: true } : undefined,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

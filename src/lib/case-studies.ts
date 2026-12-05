@@ -85,7 +85,37 @@ async function withUrls(items: CaseStudy[], includeGallery = true): Promise<Case
   }));
 }
 
-export function useCaseStudies(admin = false, search = "", category = "") {
+/** Plain (non-hook) fetch for the public list's first page — used by the route loader for SSR. */
+export async function fetchCaseStudiesFirstPage(category = ""): Promise<CaseStudyCard[]> {
+  if (!isSupabaseConfigured()) return [];
+  let query = getSupabase()
+    .from("case_studies")
+    .select("*")
+    .eq("status", "published")
+    .order("display_order")
+    .order("id")
+    .range(0, PAGE_SIZE - 1);
+  if (category) query = query.eq("category", category);
+  const { data, error } = await query;
+  if (error) return [];
+  return withUrls((data ?? []) as CaseStudy[], false);
+}
+
+/** Plain (non-hook) fetch for one published case study by slug — used by the route loader for SSR. */
+export async function fetchCaseStudyBySlug(slug: string): Promise<CaseStudyCard | null> {
+  if (!isSupabaseConfigured() || !slug) return null;
+  const { data, error } = await getSupabase()
+    .from("case_studies")
+    .select("*")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (error || !data) return null;
+  const [item] = await withUrls([data as CaseStudy]);
+  return item ?? null;
+}
+
+export function useCaseStudies(admin = false, search = "", category = "", initialFirstPage?: CaseStudyCard[]) {
   const client = useQueryClient();
   useEffect(() => {
     if (admin || !isSupabaseConfigured()) return;
@@ -108,6 +138,9 @@ export function useCaseStudies(admin = false, search = "", category = "") {
     queryKey: ["case-studies", admin ? "admin" : "public", search, category],
     initialPageParam: 0,
     staleTime: 60_000,
+    ...(initialFirstPage && !admin && !search
+      ? { initialData: { pages: [initialFirstPage], pageParams: [0] } }
+      : {}),
     queryFn: async ({ pageParam }) => {
       if (!isSupabaseConfigured()) return [];
       let query = getSupabase()
@@ -128,10 +161,11 @@ export function useCaseStudies(admin = false, search = "", category = "") {
   });
 }
 
-export function useCaseStudy(slug: string) {
+export function useCaseStudy(slug: string, initialData?: CaseStudyCard | null) {
   return useQuery({
     queryKey: ["case-studies", "detail", slug],
     enabled: Boolean(slug) && isSupabaseConfigured(),
+    ...(initialData !== undefined ? { initialData } : {}),
     queryFn: async () => {
       const { data, error } = await getSupabase()
         .from("case_studies")
