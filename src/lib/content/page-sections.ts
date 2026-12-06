@@ -15,6 +15,8 @@ import type { Field, SectionData, SectionDef } from "./schema";
 export type EditorPage = { id: string; label: string; path: string; description: string };
 
 export const EDITOR_PAGES: EditorPage[] = [
+  { id: "services", label: "Services page", path: "/services", description: "Services call to action." },
+  { id: "portfolio", label: "Portfolio page", path: "/portfolio", description: "Portfolio call to action." },
   { id: "home", label: "Home page", path: "/", description: "Every section of the home page." },
   { id: "about", label: "About page", path: "/about", description: "Story, values, FAQ and the call to action on /about." },
   { id: "contact", label: "Contact page", path: "/contact", description: "Contact details and the inquiry form on /contact." },
@@ -65,7 +67,21 @@ function seoFields(): Field[] {
   ];
 }
 
+const ctaFields: Field[] = [
+  text("eyebrow", "Eyebrow", 80),
+  text("heading", "Heading", 160),
+  area("description", "Description", 400),
+  text("button_label", "Button text", 80),
+  link("button_url", "Button destination", LINK_HELP),
+];
+
 export const EXTRA_SECTIONS: SectionDef[] = [
+  { key: "services_cta", page: "services", label: "Call to action", description: "The final call to action.", toggleable: true, fields: ctaFields },
+  { key: "portfolio_cta", page: "portfolio", label: "Call to action", description: "The final call to action.", toggleable: true, fields: ctaFields },
+  { key: "site_whatsapp", page: "site", label: "Floating WhatsApp", description: "Use an international phone number, including the country code.", toggleable: true, fields: [
+    text("phone", "WhatsApp phone", 35),
+    area("message", "Prefilled message", 300),
+  ] },
   // ------------------------------------------------------------------ site-wide
   {
     key: "site_nav",
@@ -311,6 +327,21 @@ export const EXTRA_SECTIONS: SectionDef[] = [
 
 /** Built-in wording. These reproduce the pages exactly as they were before they became editable. */
 export const EXTRA_DEFAULTS: Record<string, SectionData> = {
+  services_cta: {
+    eyebrow: "Start the conversation",
+    heading: "Ready to grow with Recko Media?",
+    description: "Tell us about your business, and we'll show you where your next customers are coming from.",
+    button_label: "Book Your Free Strategy Call",
+    button_url: "/contact",
+  },
+  portfolio_cta: {
+    eyebrow: "Your next chapter",
+    heading: "Let's make something worth exploring.",
+    description: "",
+    button_label: "Start a conversation",
+    button_url: "/contact",
+  },
+  site_whatsapp: { phone: "", message: "" },
   site_nav: {
     items: menuLinks.map((m) => ({ name: m.name, detail: m.detail, url: m.target })),
     cta_label: "Let's talk",

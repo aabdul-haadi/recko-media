@@ -27,10 +27,10 @@ test.describe("accessibility (WCAG 2.1 A/AA, serious+critical)", () => {
     });
   }
   test("admin login", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/admin-pannel/login");
     expect(await seriousViolations(page)).toEqual([]);
   });
-  for (const path of ["/admin", "/admin/inquiries", "/admin/services", "/admin/contacts", "/admin/content"]) {
+  for (const path of ["/admin-pannel", "/admin-pannel/inquiries", "/admin-pannel/services", "/admin-pannel/contacts", "/admin-pannel/content"]) {
     test(`admin ${path}`, async ({ page }) => {
       await loginAsAdmin(page);
       await page.goto(path);
@@ -60,7 +60,7 @@ test.describe("keyboard use", () => {
 
   test("admin confirmation dialog traps focus and closes with Escape", async ({ page }) => {
     await loginAsAdmin(page);
-    await page.goto("/admin/services");
+    await page.goto("/admin-pannel/services");
     await page.getByRole("button", { name: "Move Instagram Ads up" }).click();
     const dialog = page.getByRole("alertdialog");
     await expect(dialog).toBeVisible();
@@ -86,7 +86,7 @@ test.describe("mobile layout @mobile", () => {
 
   test("admin pages do not scroll sideways on a phone", async ({ page }) => {
     await loginAsAdmin(page);
-    for (const path of ["/admin", "/admin/inquiries", "/admin/services", "/admin/contacts", "/admin/tasks", "/admin/content"]) {
+    for (const path of ["/admin-pannel", "/admin-pannel/inquiries", "/admin-pannel/services", "/admin-pannel/contacts", "/admin-pannel/tasks", "/admin-pannel/content"]) {
       await page.goto(path);
       await page.waitForLoadState("networkidle");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -1,3 +1,4 @@
+import { WhatsAppContact } from "@/components/layout/WhatsAppContact";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -51,6 +52,7 @@ export function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppContact />
     </div>
   );
 }

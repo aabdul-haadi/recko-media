@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Briefcase, CaretDown as CaretDownIcon, CheckSquare, ArrowSquareOut as ExternalLink, PencilSimpleLine as FileEdit, Tray as Inbox, SquaresFour as LayoutDashboard, SignOut as LogOut, DotsThree as MoreHorizontal, MagnifyingGlass as Search, Receipt, UsersThree as Users } from "@phosphor-icons/react";
+import { Bell, Briefcase, CaretDown as CaretDownIcon, CheckSquare, ArrowSquareOut as ExternalLink, PencilSimpleLine as FileEdit, GearSix, Tray as Inbox, SquaresFour as LayoutDashboard, SignOut as LogOut, DotsThree as MoreHorizontal, MagnifyingGlass as Search, Receipt, UsersThree as Users } from "@phosphor-icons/react";
 import { Toaster, toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,16 +18,17 @@ type NavItem = { to: string; label: string; short: string; icon: typeof LayoutDa
 
 /** Flat list used for the mobile bottom tab bar and the "every page" badge/notification lookups. */
 const nav = [
-  { to: "/admin", label: "Dashboard", short: "Home", icon: LayoutDashboard, tile: "#4f46e5", exact: true },
-  { to: "/admin/inquiries", label: "Inquiries", short: "Inquiries", icon: Inbox, tile: "#ec4899" },
-  { to: "/admin/content", label: "Pages & content", short: "Pages", icon: FileEdit, tile: "#8b5cf6" },
-  { to: "/admin/services", label: "Services", short: "Services", icon: Briefcase, tile: "#0ea5e9" },
-  { to: "/admin/portfolio", label: "Portfolio", short: "Portfolio", icon: Briefcase, tile: "#f97316" },
-  { to: "/admin/case-studies", label: "Case studies", short: "Cases", icon: Briefcase, tile: "#84cc16" },
-  { to: "/admin/blog", label: "Blog posts", short: "Blog", icon: FileEdit, tile: "#06b6d4" },
-  { to: "/admin/contacts", label: "Contacts", short: "Contacts", icon: Users, tile: "#10b981" },
-  { to: "/admin/tasks", label: "Tasks & Follow-ups", short: "Tasks", icon: CheckSquare, tile: "#f59e0b" },
-  { to: "/admin/invoices", label: "Invoices", short: "Invoices", icon: Receipt, tile: "#0d9488" },
+  { to: "/admin-pannel", label: "Dashboard", short: "Home", icon: LayoutDashboard, tile: "#4f46e5", exact: true },
+  { to: "/admin-pannel/inquiries", label: "Inquiries", short: "Inquiries", icon: Inbox, tile: "#ec4899" },
+  { to: "/admin-pannel/content", label: "Pages & content", short: "Pages", icon: FileEdit, tile: "#8b5cf6" },
+  { to: "/admin-pannel/services", label: "Services", short: "Services", icon: Briefcase, tile: "#0ea5e9" },
+  { to: "/admin-pannel/portfolio", label: "Portfolio", short: "Portfolio", icon: Briefcase, tile: "#f97316" },
+  { to: "/admin-pannel/case-studies", label: "Case studies", short: "Cases", icon: Briefcase, tile: "#84cc16" },
+  { to: "/admin-pannel/blog", label: "Blog posts", short: "Blog", icon: FileEdit, tile: "#06b6d4" },
+  { to: "/admin-pannel/contacts", label: "Contacts", short: "Contacts", icon: Users, tile: "#10b981" },
+  { to: "/admin-pannel/tasks", label: "Tasks & Follow-ups", short: "Tasks", icon: CheckSquare, tile: "#f59e0b" },
+  { to: "/admin-pannel/invoices", label: "Invoices", short: "Invoices", icon: Receipt, tile: "#0d9488" },
+  { to: "/admin-pannel/settings/business-profile", label: "Business profile", short: "Profile", icon: GearSix, tile: "#64748b" },
 ] as const satisfies readonly NavItem[];
 
 /** Grouped structure for the sidebar and the mobile "more" sheet — same items as `nav`, organized under collapsible sections. */
@@ -35,11 +36,12 @@ const navGroups: { id: string; label: string; items: NavItem[] }[] = [
   { id: "overview", label: "Overview", items: [nav[0]] },
   { id: "content", label: "Website content", items: [nav[2], nav[3], nav[4], nav[5], nav[6]] },
   { id: "crm", label: "Inquiries & CRM", items: [nav[1], nav[7], nav[8], nav[9]] },
+  { id: "settings", label: "Settings", items: [nav[10]] },
 ];
 
 function Brand() {
   return (
-    <Link to="/admin" className="admin-logo block" aria-label="ReckoMEDIA admin home">
+    <Link to="/admin-pannel" className="admin-logo block" aria-label="ReckoMEDIA admin home">
       <BrandLogo />
     </Link>
   );
@@ -59,7 +61,7 @@ function loadOpenGroups(activeGroupId: string): Set<string> {
 function NavLinks({ badge, onNavigate }: { badge: number; onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const activeGroupId =
-    navGroups.find((group) => group.items.some((item) => item.to !== "/admin" && pathname.startsWith(item.to)))?.id ??
+    navGroups.find((group) => group.items.some((item) => item.to !== "/admin-pannel" && pathname.startsWith(item.to)))?.id ??
     "overview";
   const [openGroups, setOpenGroups] = useState<Set<string>>(() => loadOpenGroups(activeGroupId));
 
@@ -100,7 +102,7 @@ function NavLinks({ badge, onNavigate }: { badge: number; onNavigate?: () => voi
                   >
                     <span className="admin-tile" style={{ ["--tile" as string]: tile }}><Icon className="size-4" aria-hidden="true" /></span>
                     <span className="flex-1">{label}</span>
-                    {to === "/admin/inquiries" && badge > 0 && (
+                    {to === "/admin-pannel/inquiries" && badge > 0 && (
                       <span className="grid min-w-5 place-items-center rounded-full bg-pink-500 px-1.5 text-[10px] font-bold text-white">{badge}</span>
                     )}
                   </Link>
@@ -135,6 +137,7 @@ const liveTables: Record<string, string[]> = {
   case_studies: ["case-studies"],
   blog_posts: ["blog-posts"],
   invoices: ["invoices"],
+  business_profile: ["business-profile"],
   content_drafts: ["content"],
   content_published: ["content"],
   activity_logs: ["dashboard", "inquiries"],
@@ -204,7 +207,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
           notifyDesktop(row.id, `New inquiry from ${row.name}`, row.service ?? "Open the admin to reply");
           toast.success(`New inquiry from ${row.name}`, {
             description: row.service ?? undefined,
-            action: { label: "Open", onClick: () => navigate({ to: "/admin/inquiries", search: { q: "", open: row.id } }) },
+            action: { label: "Open", onClick: () => navigate({ to: "/admin-pannel/inquiries", search: { q: "", open: row.id } }) },
           });
         }
       });
@@ -222,14 +225,14 @@ function AdminFrame({ children }: { children: ReactNode }) {
 
   function onSearch(event: FormEvent) {
     event.preventDefault();
-    navigate({ to: "/admin/inquiries", search: { q: search.trim(), open: "" } });
+    navigate({ to: "/admin-pannel/inquiries", search: { q: search.trim(), open: "" } });
   }
 
   async function logout() {
     if (!(await confirm({ title: "Sign out?", description: "You will need to sign in again to manage the website.", confirmLabel: "Yes, sign out" }))) return;
     await signOut();
     queryClient.clear();
-    navigate({ to: "/admin/login" });
+    navigate({ to: "/admin-pannel/login" });
   }
 
   const tabs = nav.slice(0, 4);
@@ -290,7 +293,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Link
-                to="/admin/inquiries"
+                to="/admin-pannel/inquiries"
                 search={{ q: "", open: "" }}
                 className="relative ml-auto grid size-9 place-items-center rounded-full border border-border bg-white hover:bg-muted sm:ml-0"
                 aria-label={`Notifications: ${badge} new inquiries`}
@@ -312,7 +315,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
           <Link key={to} to={to} activeOptions={{ exact: "exact" in rest }} className="admin-tab" style={{ ["--tile" as string]: tile }}>
             <span className="admin-tab-icon relative">
               <Icon className="size-5" aria-hidden="true" />
-              {to === "/admin/inquiries" && badge > 0 && <span className="absolute -right-2 -top-1 size-2 rounded-full bg-pink-500" />}
+              {to === "/admin-pannel/inquiries" && badge > 0 && <span className="absolute -right-2 -top-1 size-2 rounded-full bg-pink-500" />}
             </span>
             {short}
           </Link>

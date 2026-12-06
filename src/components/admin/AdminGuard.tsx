@@ -10,7 +10,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
   const allowed = Boolean(session && isAdmin);
 
   useEffect(() => {
-    if (!loading && !allowed) navigate({ to: "/admin/login" });
+    if (!loading && !allowed) navigate({ to: "/admin-pannel/login" });
   }, [loading, allowed, navigate]);
 
   if (!configured) {

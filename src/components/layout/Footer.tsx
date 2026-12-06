@@ -2,7 +2,7 @@ import { BrandLogo } from "./BrandLogo";
 import { Link } from "@tanstack/react-router";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { useNavigation } from "@/lib/content/nav";
-import { telHref } from "@/lib/content/links";
+import { mailtoHref, telHref } from "@/lib/content/links";
 import { getLenis } from "@/lib/scroll";
 import { safeUrl, useSection } from "@/lib/content/content";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
@@ -54,16 +54,19 @@ export function Footer() {
       {/* Call to action band */}
       <div className="border-b border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10">
-          <p className="font-display text-2xl leading-tight md:text-4xl">
+          <div><p className="font-display text-2xl leading-tight md:text-4xl">
             {c["cta_heading"]} <span className="text-acid">{c["cta_highlight"]}</span>
           </p>
-          <a
-            href={`mailto:${email}`}
+          {c["cta_description"] && <p className="mt-2 text-muted-foreground">{c["cta_description"]}</p>}
+          </div>
+          {c["cta_label"] && <SiteLink
+            href={c["cta_url"]}
+            fallback={mailtoHref(email) ?? "/contact"}
             className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors duration-300 hover:border-acid hover:text-acid"
           >
-            Make Appointment
+            {c["cta_label"]}
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+          </SiteLink>}
         </div>
       </div>
 

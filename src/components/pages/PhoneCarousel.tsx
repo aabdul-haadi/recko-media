@@ -96,7 +96,11 @@ export function PhoneCarousel({ label, className, children }: { label: string; c
       <div
         ref={track}
         className={cn("recko-carousel-track", className)}
-        {...(carousel ? { role: "region", "aria-roledescription": "carousel", "aria-label": `${label}. Swipe sideways to see more.`, tabIndex: 0, onKeyDown } : {})}
+        role="region"
+        tabIndex={0}
+        aria-label={carousel ? `${label}. Swipe sideways to see more.` : label}
+        aria-roledescription={carousel ? "carousel" : undefined}
+        onKeyDown={carousel ? onKeyDown : undefined}
       >
         {children}
       </div>

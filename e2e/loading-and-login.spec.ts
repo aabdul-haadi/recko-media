@@ -45,7 +45,7 @@ test.describe("admin loading states are skeletons, not blank space or misleading
 
   test("inquiries: shapes while loading, no false 'No results', then the real rows", async ({ page }) => {
     await slow("GET inquiries");
-    await page.goto("/admin/inquiries");
+    await page.goto("/admin-pannel/inquiries");
     await expect(loadingNote(page, "Loading inquiries")).toBeVisible();
     await expect(page.getByText("No results")).toHaveCount(0);
     await expect(page.getByText("No inquiries found")).toHaveCount(0);
@@ -55,7 +55,7 @@ test.describe("admin loading states are skeletons, not blank space or misleading
 
   test("services: no 'No creative services' flash while loading", async ({ page }) => {
     await slow("GET services");
-    await page.goto("/admin/services");
+    await page.goto("/admin-pannel/services");
     await expect(loadingNote(page, "Loading services")).toBeVisible();
     await expect(page.getByText(/No (creative|growth|technology) services/i)).toHaveCount(0);
     await expect(page.getByRole("button", { name: /^Facebook Ads/ })).toBeVisible({ timeout: 15_000 });
@@ -64,7 +64,7 @@ test.describe("admin loading states are skeletons, not blank space or misleading
 
   test("page editor: form skeleton until the saved content has loaded, then the real fields", async ({ page }) => {
     await slow("GET content_drafts");
-    await page.goto("/admin/content");
+    await page.goto("/admin-pannel/content");
     await expect(loadingNote(page, "Loading content")).toBeVisible();
     await expect(page.getByLabel("SEO title")).toHaveCount(0); // no empty form that could be typed into and overwritten
     await expect(page.getByLabel("SEO title")).toBeVisible({ timeout: 15_000 });
@@ -73,14 +73,14 @@ test.describe("admin loading states are skeletons, not blank space or misleading
 
   test("dashboard: chart and lists show shapes while loading", async ({ page }) => {
     await slow("GET inquiries");
-    await page.goto("/admin");
+    await page.goto("/admin-pannel");
     await expect(loadingNote(page, "Loading chart")).toBeVisible();
     await expect(loadingNote(page, "Loading chart")).toHaveCount(0, { timeout: 15_000 });
     await expect(page.getByRole("heading", { name: "Inquiries over time" })).toBeVisible();
   });
 
   test("while the sign-in is being checked the whole admin is a skeleton", async ({ page }) => {
-    await page.goto("/admin");
+    await page.goto("/admin-pannel");
     await slow("POST rpc:is_admin", 2500, 2);
     await page.reload();
     await expect(loadingNote(page, "Loading the admin")).toBeVisible();
@@ -90,7 +90,7 @@ test.describe("admin loading states are skeletons, not blank space or misleading
 
   test("the pulse animation stops for people who prefer reduced motion", async ({ page }) => {
     await slow("GET inquiries", 4000, 4);
-    await page.goto("/admin/inquiries");
+    await page.goto("/admin-pannel/inquiries");
     const shape = page.locator('[role="status"] .animate-pulse').first();
     await expect(shape).toBeVisible();
     expect(await shape.evaluate((el) => getComputedStyle(el).animationName)).toBe("pulse");
@@ -100,7 +100,7 @@ test.describe("admin loading states are skeletons, not blank space or misleading
 
   test("a loading skeleton is announced once and its shapes are hidden from screen readers @mobile", async ({ page }) => {
     await slow("GET inquiries", 4000, 4);
-    await page.goto("/admin/inquiries");
+    await page.goto("/admin-pannel/inquiries");
     const note = loadingNote(page, "Loading inquiries");
     await expect(note).toBeVisible();
     await expect(note).toHaveAttribute("aria-busy", "true");
@@ -117,7 +117,7 @@ test.describe("sign-in and password recovery", () => {
       return { border: s.borderTopWidth, shadow: s.boxShadow, image: s.backgroundImage, bg: s.backgroundColor, radius: s.borderTopLeftRadius };
     });
 
-  for (const path of ["/admin/forgot-password"]) {
+  for (const path of ["/admin-pannel/forgot-password"]) {
     test(`${path}: fields and form have no borders and there is no boxed card @mobile`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -142,20 +142,20 @@ test.describe("sign-in and password recovery", () => {
   }
 
   test("the branded sign-in page only offers two credential fields @mobile", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/admin-pannel/login");
     await expect(page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
     await expect(page.getByRole("img", { name: "ReckoMEDIA" })).toBeVisible();
     await expect(page.locator(".recko-login input")).toHaveCount(2);
     await expect(page.getByLabel("Username or email")).toBeVisible();
     await expect(page.getByLabel("Password")).toBeVisible();
     await expect(page.getByRole("link")).toHaveCount(0);
-    await page.goto("/admin/forgot-password");
+    await page.goto("/admin-pannel/forgot-password");
     await expect(page.getByRole("heading", { level: 1, name: "Reset password" })).toBeVisible();
     await expect(page.getByText(/send you a link to choose a new password/i)).toBeVisible();
   });
 
   test("keyboard focus is visible on the credential fields and submit button", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/admin-pannel/login");
     await page.waitForLoadState("networkidle");
     for (let i = 0; i < 5; i++) {
       await page.keyboard.press("Tab");
@@ -183,7 +183,7 @@ test.describe("sign-in and password recovery", () => {
       await expect(page.getByLabel("Password")).toHaveCount(0);
       await route.continue();
     });
-    await page.goto("/admin/login");
+    await page.goto("/admin-pannel/login");
     await page.getByLabel("Username or email").fill("admin");
     await page.getByLabel("Password").fill("incorrect");
     await page.getByRole("button", { name: "Sign in" }).click();
@@ -192,7 +192,7 @@ test.describe("sign-in and password recovery", () => {
   });
 
   test("a wrong password is still explained clearly, in the same clean style", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto("/admin-pannel/login");
     await page.getByLabel("Username or email").fill("admin@reckomedia.com");
     await page.getByLabel("Password").fill("not-the-password");
     await page.getByRole("button", { name: "Sign in" }).click();
@@ -202,7 +202,7 @@ test.describe("sign-in and password recovery", () => {
     expect(border).toBe("0px");
   });
 
-  for (const path of ["/admin/login", "/admin/forgot-password"]) {
+  for (const path of ["/admin-pannel/login", "/admin-pannel/forgot-password"]) {
     test(`${path} passes the accessibility scan`, async ({ page }) => {
       await page.goto(path);
       await page.waitForLoadState("networkidle");

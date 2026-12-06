@@ -27,7 +27,7 @@ test.describe("contact form before JavaScript is ready", () => {
 test.describe("admin sign-in pages without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const path of ["/admin/login", "/admin/forgot-password", "/admin/reset-password"]) {
+  for (const path of ["/admin-pannel/login", "/admin-pannel/forgot-password", "/admin-pannel/reset-password"]) {
     test(`${path} serves no submittable form from the server`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("form")).toHaveCount(0);

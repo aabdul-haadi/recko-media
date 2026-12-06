@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Copy, Pencil, Trash, WarningCircle } from "@phosphor-icons/react";
 import { toast } from "sonner";
@@ -15,9 +15,11 @@ import {
   type Invoice,
   type InvoiceStatus,
 } from "@/lib/invoices";
+import { useBusinessProfile } from "@/lib/business-profile";
 import { useConfirm } from "../confirm";
 import { ErrorState, PageHeader } from "../shared";
 import { InvoiceDownloadButton } from "./InvoiceDownloadButton";
+import { SendInvoiceEmailDialog } from "./SendInvoiceEmailDialog";
 
 const STATUS_TABS: { label: string; value: InvoiceStatus | "" }[] = [
   { label: "All", value: "" },
@@ -42,7 +44,16 @@ export function InvoicesAdminPage() {
   const [status, setStatus] = useState<InvoiceStatus | "">("");
   const list = useInvoices(search, status);
   const items = list.data?.pages.flat() ?? [];
+  const actionPending = useRef(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const businessProfile = useBusinessProfile();
+  const termsAndConditions = businessProfile.data?.terms_and_conditions
+    ? {
+        text: businessProfile.data.terms_and_conditions,
+        logoUrl: businessProfile.data.logoUrl,
+        businessName: businessProfile.data.business_name,
+      }
+    : undefined;
 
   async function refresh() {
     await queryClient.invalidateQueries({ queryKey: ["invoices"] });
@@ -50,6 +61,8 @@ export function InvoicesAdminPage() {
 
   async function remove(item: Invoice) {
     if (!(await confirm({ title: "Delete this invoice?", description: `${item.invoice_number} — ${item.client_name}`, confirmLabel: "Delete" }))) return;
+    if (actionPending.current) return;
+    actionPending.current = true;
     setBusyId(item.id);
     try {
       await deleteInvoice(item);
@@ -58,25 +71,31 @@ export function InvoicesAdminPage() {
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not delete this invoice.");
     } finally {
+      actionPending.current = false;
       setBusyId(null);
     }
   }
 
   async function duplicate(item: Invoice) {
+    if (actionPending.current) return;
+    actionPending.current = true;
     setBusyId(item.id);
     try {
       const created = await duplicateInvoice(item);
       toast.success("Invoice duplicated as a new draft.");
       await refresh();
-      await navigate({ to: "/admin/invoices/$id", params: { id: created.id } });
+      await navigate({ to: "/admin-pannel/invoices/$id", params: { id: created.id } });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not duplicate this invoice.");
     } finally {
+      actionPending.current = false;
       setBusyId(null);
     }
   }
 
   async function markAsOverdue(item: Invoice) {
+    if (actionPending.current) return;
+    actionPending.current = true;
     setBusyId(item.id);
     try {
       await markOverdue(item);
@@ -85,6 +104,7 @@ export function InvoicesAdminPage() {
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not update this invoice.");
     } finally {
+      actionPending.current = false;
       setBusyId(null);
     }
   }
@@ -95,7 +115,7 @@ export function InvoicesAdminPage() {
         title="Invoices"
         description="Create, send and track invoices."
         actions={
-          <Button onClick={() => void navigate({ to: "/admin/invoices/$id", params: { id: "new" } })}>
+          <Button onClick={() => void navigate({ to: "/admin-pannel/invoices/$id", params: { id: "new" } })}>
             New invoice
           </Button>
         }
@@ -105,7 +125,7 @@ export function InvoicesAdminPage() {
         <Input aria-label="Search invoices" placeholder="Search by invoice # or client…" value={search} onChange={(event) => setSearch(event.target.value)} className="max-w-sm" />
         <div className="flex flex-wrap gap-1">
           {STATUS_TABS.map((tab) => (
-            <Button key={tab.label} type="button" size="sm" variant={status === tab.value ? "default" : "outline"} onClick={() => setStatus(tab.value)}>
+            <Button key={tab.label} type="button" size="sm" aria-pressed={status === tab.value} className="min-h-11" variant={status === tab.value ? "default" : "outline"} onClick={() => setStatus(tab.value)}>
               {tab.label}
             </Button>
           ))}
@@ -118,8 +138,8 @@ export function InvoicesAdminPage() {
         <ErrorState error={list.error} />
       ) : (
         <div className="admin-card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+          <div className="overflow-x-auto" role="region" aria-label="Invoices table" tabIndex={0}>
+            <table className="w-full min-w-[40rem] text-left text-sm">
               <thead>
                 <tr className="border-b">
                   <th className="p-4">Invoice</th>
@@ -136,7 +156,7 @@ export function InvoicesAdminPage() {
                   return (
                     <tr key={item.id} className="border-b last:border-0">
                       <td className="p-4">
-                        <Link to="/admin/invoices/$id" params={{ id: item.id }} className="font-medium hover:underline">
+                        <Link to="/admin-pannel/invoices/$id" params={{ id: item.id }} className="font-medium hover:underline">
                           {item.invoice_number}
                         </Link>
                       </td>
@@ -147,7 +167,7 @@ export function InvoicesAdminPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span className={`rounded-full px-2 py-1 text-xs font-medium ${STATUS_BADGE[item.status]}`}>{item.status}</span>
                           {overdueSuggested && (
-                            <Button type="button" size="sm" variant="outline" className="h-6 gap-1 px-2 text-xs text-destructive" disabled={busyId === item.id} onClick={() => void markAsOverdue(item)}>
+                            <Button type="button" size="sm" variant="outline" className="h-6 gap-1 px-2 text-xs text-destructive" disabled={Boolean(busyId)} onClick={() => void markAsOverdue(item)}>
                               <WarningCircle className="size-3.5" />
                               Mark overdue
                             </Button>
@@ -156,16 +176,17 @@ export function InvoicesAdminPage() {
                       </td>
                       <td className="p-4">
                         <div className="flex justify-end gap-1">
-                          <InvoiceDownloadButton invoice={item} variant="ghost" iconOnly />
-                          <Button size="icon" variant="ghost" aria-label="Duplicate" disabled={busyId === item.id} onClick={() => void duplicate(item)}>
+                          <SendInvoiceEmailDialog invoice={item} iconOnly />
+                          <InvoiceDownloadButton invoice={item} termsAndConditions={termsAndConditions} variant="ghost" iconOnly />
+                          <Button size="icon" variant="ghost" aria-label="Duplicate" disabled={Boolean(busyId)} onClick={() => void duplicate(item)}>
                             <Copy className="size-4" />
                           </Button>
                           <Button size="icon" variant="ghost" aria-label="Edit" asChild>
-                            <Link to="/admin/invoices/$id" params={{ id: item.id }}>
+                            <Link to="/admin-pannel/invoices/$id" params={{ id: item.id }}>
                               <Pencil className="size-4" />
                             </Link>
                           </Button>
-                          <Button size="icon" variant="ghost" aria-label="Delete" disabled={busyId === item.id} onClick={() => void remove(item)}>
+                          <Button size="icon" variant="ghost" aria-label="Delete" disabled={Boolean(busyId)} onClick={() => void remove(item)}>
                             <Trash className="size-4" />
                           </Button>
                         </div>
@@ -176,6 +197,7 @@ export function InvoicesAdminPage() {
               </tbody>
             </table>
           </div>
+          {list.hasNextPage && <Button className="m-4" variant="outline" disabled={list.isFetchingNextPage} onClick={() => void list.fetchNextPage()}>Load more invoices</Button>}
           {items.length === 0 && <p className="p-8 text-center text-muted-foreground">No invoices found.</p>}
         </div>
       )}

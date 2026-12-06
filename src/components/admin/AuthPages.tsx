@@ -25,7 +25,7 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!loading && session && isAdmin) navigate({ to: "/admin" });
+    if (!loading && session && isAdmin) navigate({ to: "/admin-pannel" });
   }, [loading, session, isAdmin, navigate]);
 
   async function submit(event: FormEvent) {
@@ -48,7 +48,7 @@ export function LoginPage() {
         setBusy(false);
         return;
       }
-      await navigate({ to: "/admin" });
+      await navigate({ to: "/admin-pannel" });
     } catch {
       setError("Unable to sign in. Please try again.");
       setBusy(false);
@@ -105,7 +105,7 @@ export function ForgotPasswordPage() {
     setBusy(true);
     setError("");
     const { error: resetError } = await getSupabase().auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/admin/reset-password`,
+      redirectTo: `${window.location.origin}/admin-pannel/reset-password`,
     });
     setBusy(false);
     if (resetError) setError("We could not send the reset email. Please try again shortly.");
@@ -127,7 +127,7 @@ export function ForgotPasswordPage() {
         </form>
       )}
       <p className="mt-4 text-center text-sm">
-        <Link to="/admin/login" className="text-muted-foreground underline-offset-4 hover:underline">Back to sign in</Link>
+        <Link to="/admin-pannel/login" className="text-muted-foreground underline-offset-4 hover:underline">Back to sign in</Link>
       </p>
     </AuthFrame>
   );
@@ -150,7 +150,7 @@ export function ResetPasswordPage() {
     const { error: updateError } = await getSupabase().auth.updateUser({ password });
     setBusy(false);
     if (updateError) return setError(updateError.message);
-    navigate({ to: "/admin" });
+    navigate({ to: "/admin-pannel" });
   }
 
   return (
@@ -159,7 +159,7 @@ export function ResetPasswordPage() {
         <AuthFormSkeleton />
       ) : !session ? (
         <p role="alert" className="text-sm">
-          This reset link is invalid or has expired. <Link to="/admin/forgot-password" className="underline">Request a new one</Link>.
+          This reset link is invalid or has expired. <Link to="/admin-pannel/forgot-password" className="underline">Request a new one</Link>.
         </p>
       ) : (
         <form onSubmit={submit} className="space-y-4">

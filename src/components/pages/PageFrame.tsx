@@ -1,3 +1,4 @@
+import { WhatsAppContact } from "@/components/layout/WhatsAppContact";
 import "./page-theme.css";
 import type { ReactNode } from "react";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -12,6 +13,7 @@ export function PageFrame({ children }: { children: ReactNode }) {
       <Header />
       <main>{children}</main>
       <Footer />
+      <WhatsAppContact />
     </div>
   );
 }

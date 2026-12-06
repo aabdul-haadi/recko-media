@@ -1,7 +1,11 @@
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, useId, type ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
 import { cn } from "@/lib/utils";
 import type { InquiryPriority, InquiryStatus } from "@/lib/admin/types";
 import { statusLabel } from "@/lib/admin/types";
@@ -136,4 +140,30 @@ export function downloadCsv(filename: string, rows: unknown[][]) {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+export function Field({ label, className = "", children }: { label?: string | undefined; className?: string; children: ReactNode }) {
+  const id = useId();
+  if (label && isValidElement<{ id?: string }>(children) &&
+      (children.type === Input || children.type === Textarea || children.type === "input" || children.type === "select" || children.type === "textarea")) {
+    const controlId = children.props.id ?? id;
+    return <div className={className}><Label htmlFor={controlId} className="mb-1.5 block">{label}</Label>{cloneElement(children, { id: controlId })}</div>;
+  }
+  return (
+    <div className={className} role={label ? "group" : undefined} aria-labelledby={label ? id : undefined}>
+      {label && <span id={id} className="mb-1.5 block text-sm font-medium">{label}</span>}
+      {children}
+    </div>
+  );
+}
+
+export function ImageField({ label, path, onUpload }: { label: string; path?: string | undefined; onUpload: (file: File) => void }) {
+  return (
+    <Field label={label}>
+      <div className="flex min-h-24 min-w-0 flex-wrap items-center gap-3 rounded border p-3">
+        {path ? <div className="truncate text-xs"><span className="block text-muted-foreground">Uploaded</span>{path}</div> : <span className="text-sm text-muted-foreground">No logo uploaded</span>}
+        <input aria-label={`Upload ${label}`} className="min-h-11 w-full min-w-0 max-w-full text-sm sm:w-auto" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => { const file = event.target.files?.[0]; if (file) onUpload(file); event.target.value = ""; }} />
+      </div>
+    </Field>
+  );
 }

@@ -1,3 +1,4 @@
+import { SiteLink } from "@/components/ui/SiteLink";
 import "./services-page.css";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
@@ -67,6 +68,7 @@ export function ServicesPage() {
   const { data: intro } = useSection("services_intro");
   const services = useServices();
   // Always three categories so the visual artwork stays aligned; items come from the database.
+  const { data: cta, enabled: ctaEnabled } = useSection("services_cta");
   const serviceTabs = SERVICE_CATEGORIES.map((id, i) => ({
     id,
     index: String(i + 1).padStart(2, "0"),
@@ -97,7 +99,7 @@ export function ServicesPage() {
         <PhoneCarousel label="The three service areas" className="recko-services-intro-grid">
           {serviceVisuals.map((visual, index) => (
             <a
-              className="recko-services-teaser"
+              className="recko-services-teaser recko-services-green-anchor"
               href={`#${serviceTabs[index]!.id}`}
               key={visual.src}
             >
@@ -117,7 +119,7 @@ export function ServicesPage() {
             <a
               key={service.id}
               href={`#${service.id}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-acid/60 bg-acid/10 px-4 py-2.5 text-sm text-acid transition-colors hover:bg-acid hover:text-black"
             >
               {service.label}
               <ArrowDown className="size-3.5" />
@@ -223,9 +225,6 @@ export function ServicesPage() {
                   </div>
                   <div className="recko-service-card-copy">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {service.index}.{itemIndex + 1}
-                      </span>
                       <ArrowUpRight className="size-4 text-primary transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                     </div>
                     <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -331,28 +330,16 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 md:px-10">
-          <div className="rounded-[2rem] border border-border bg-primary px-6 py-12 text-primary-foreground sm:px-10 md:px-14 md:py-16">
-            <p className="recko-page-label mb-5 text-xs font-semibold uppercase tracking-[0.3em]">
-              Start the conversation
-            </p>
-            <h2 className="max-w-4xl font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
-              Ready to grow with Recko Media?
-            </h2>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed md:text-lg">
-              Tell us about your business, and we'll show you where your next customers are coming from.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary-foreground px-6 py-3 text-sm font-semibold text-background"
-            >
-              Book Your Free Strategy Call
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
+      {ctaEnabled && <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-24">
+        <div className="recko-services-cta relative isolate overflow-hidden rounded-[2rem] border border-acid/40 bg-[#10180e] px-6 py-10 sm:px-10 md:px-14 md:py-16">
+          {cta["eyebrow"] && <p className="recko-page-label mb-4 text-acid">{cta["eyebrow"]}</p>}
+          <h2 className="max-w-3xl">{cta["heading"]}</h2>
+          {cta["description"] && <p className="mt-4 max-w-xl text-muted-foreground">{cta["description"]}</p>}
+          {cta["button_label"] && <SiteLink href={cta["button_url"]} fallback="/contact" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-acid px-5 py-3 font-semibold text-black">
+            {cta["button_label"]} <ArrowUpRight size={18} aria-hidden="true" />
+          </SiteLink>}
         </div>
-      </section>
+      </section>}
     </PageFrame>
   );
 }

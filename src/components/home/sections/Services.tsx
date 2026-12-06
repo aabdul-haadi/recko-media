@@ -97,7 +97,7 @@ export function Services() {
             </div>
 
             <div className="mt-10 flex justify-end">
-              <ArrowLink variant="ghost" href="#contact">
+              <ArrowLink variant="ghost" href={safeUrl(c["cta_url"], "/services")}>
                 {c["cta_label"]}
               </ArrowLink>
             </div>

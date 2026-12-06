@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminPannelRouteImport } from './routes/admin-pannel'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -19,23 +19,24 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsConditionsRouteImport } from './routes/terms-conditions'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminBlogRouteImport } from './routes/admin.blog'
-import { Route as AdminCaseStudiesRouteImport } from './routes/admin.case-studies'
-import { Route as AdminContactsRouteImport } from './routes/admin.contacts'
-import { Route as AdminContentRouteImport } from './routes/admin.content'
-import { Route as AdminHomepageRouteImport } from './routes/admin.homepage'
-import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
-import { Route as AdminInvoicesRouteImport } from './routes/admin.invoices'
-import { Route as AdminPortfolioRouteImport } from './routes/admin.portfolio'
-import { Route as AdminServicesRouteImport } from './routes/admin.services'
-import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
-import { Route as AdminForgotPasswordRouteImport } from './routes/admin_.forgot-password'
-import { Route as AdminLoginRouteImport } from './routes/admin_.login'
-import { Route as AdminResetPasswordRouteImport } from './routes/admin_.reset-password'
+import { Route as AdminPannelIndexRouteImport } from './routes/admin-pannel.index'
+import { Route as AdminPannelBlogRouteImport } from './routes/admin-pannel.blog'
+import { Route as AdminPannelCaseStudiesRouteImport } from './routes/admin-pannel.case-studies'
+import { Route as AdminPannelContactsRouteImport } from './routes/admin-pannel.contacts'
+import { Route as AdminPannelContentRouteImport } from './routes/admin-pannel.content'
+import { Route as AdminPannelHomepageRouteImport } from './routes/admin-pannel.homepage'
+import { Route as AdminPannelInquiriesRouteImport } from './routes/admin-pannel.inquiries'
+import { Route as AdminPannelInvoicesRouteImport } from './routes/admin-pannel.invoices'
+import { Route as AdminPannelPortfolioRouteImport } from './routes/admin-pannel.portfolio'
+import { Route as AdminPannelServicesRouteImport } from './routes/admin-pannel.services'
+import { Route as AdminPannelTasksRouteImport } from './routes/admin-pannel.tasks'
+import { Route as AdminPannelForgotPasswordRouteImport } from './routes/admin-pannel_.forgot-password'
+import { Route as AdminPannelLoginRouteImport } from './routes/admin-pannel_.login'
+import { Route as AdminPannelResetPasswordRouteImport } from './routes/admin-pannel_.reset-password'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
-import { Route as AdminInvoicesIdRouteImport } from './routes/admin.invoices.$id'
+import { Route as AdminPannelInvoicesIdRouteImport } from './routes/admin-pannel.invoices.$id'
+import { Route as AdminPannelSettingsBusinessProfileRouteImport } from './routes/admin-pannel.settings.business-profile'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,9 +48,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AdminPannelRoute = AdminPannelRouteImport.update({
+  id: '/admin-pannel',
+  path: '/admin-pannel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -87,76 +88,78 @@ const TermsConditionsRoute = TermsConditionsRouteImport.update({
   path: '/terms-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
+const AdminPannelIndexRoute = AdminPannelIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminBlogRoute = AdminBlogRouteImport.update({
+const AdminPannelBlogRoute = AdminPannelBlogRouteImport.update({
   id: '/blog',
   path: '/blog',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminCaseStudiesRoute = AdminCaseStudiesRouteImport.update({
+const AdminPannelCaseStudiesRoute = AdminPannelCaseStudiesRouteImport.update({
   id: '/case-studies',
   path: '/case-studies',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminContactsRoute = AdminContactsRouteImport.update({
+const AdminPannelContactsRoute = AdminPannelContactsRouteImport.update({
   id: '/contacts',
   path: '/contacts',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminContentRoute = AdminContentRouteImport.update({
+const AdminPannelContentRoute = AdminPannelContentRouteImport.update({
   id: '/content',
   path: '/content',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminHomepageRoute = AdminHomepageRouteImport.update({
+const AdminPannelHomepageRoute = AdminPannelHomepageRouteImport.update({
   id: '/homepage',
   path: '/homepage',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
+const AdminPannelInquiriesRoute = AdminPannelInquiriesRouteImport.update({
   id: '/inquiries',
   path: '/inquiries',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminInvoicesRoute = AdminInvoicesRouteImport.update({
+const AdminPannelInvoicesRoute = AdminPannelInvoicesRouteImport.update({
   id: '/invoices',
   path: '/invoices',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminPortfolioRoute = AdminPortfolioRouteImport.update({
+const AdminPannelPortfolioRoute = AdminPannelPortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminServicesRoute = AdminServicesRouteImport.update({
+const AdminPannelServicesRoute = AdminPannelServicesRouteImport.update({
   id: '/services',
   path: '/services',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminTasksRoute = AdminTasksRouteImport.update({
+const AdminPannelTasksRoute = AdminPannelTasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminPannelRoute,
 } as any)
-const AdminForgotPasswordRoute = AdminForgotPasswordRouteImport.update({
-  id: '/admin_/forgot-password',
-  path: '/admin/forgot-password',
+const AdminPannelForgotPasswordRoute =
+  AdminPannelForgotPasswordRouteImport.update({
+    id: '/admin-pannel_/forgot-password',
+    path: '/admin-pannel/forgot-password',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminPannelLoginRoute = AdminPannelLoginRouteImport.update({
+  id: '/admin-pannel_/login',
+  path: '/admin-pannel/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin_/login',
-  path: '/admin/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
-  id: '/admin_/reset-password',
-  path: '/admin/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const AdminPannelResetPasswordRoute =
+  AdminPannelResetPasswordRouteImport.update({
+    id: '/admin-pannel_/reset-password',
+    path: '/admin-pannel/reset-password',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -167,16 +170,22 @@ const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => CaseStudiesRoute,
 } as any)
-const AdminInvoicesIdRoute = AdminInvoicesIdRouteImport.update({
+const AdminPannelInvoicesIdRoute = AdminPannelInvoicesIdRouteImport.update({
   id: '/$id',
   path: '/$id',
-  getParentRoute: () => AdminInvoicesRoute,
+  getParentRoute: () => AdminPannelInvoicesRoute,
 } as any)
+const AdminPannelSettingsBusinessProfileRoute =
+  AdminPannelSettingsBusinessProfileRouteImport.update({
+    id: '/settings/business-profile',
+    path: '/settings/business-profile',
+    getParentRoute: () => AdminPannelRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRouteWithChildren
+  '/admin-pannel': typeof AdminPannelRouteWithChildren
   '/blog': typeof BlogRouteWithChildren
   '/case-studies': typeof CaseStudiesRouteWithChildren
   '/contact': typeof ContactRoute
@@ -184,23 +193,24 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
   '/terms-conditions': typeof TermsConditionsRoute
-  '/admin/blog': typeof AdminBlogRoute
-  '/admin/case-studies': typeof AdminCaseStudiesRoute
-  '/admin/contacts': typeof AdminContactsRoute
-  '/admin/content': typeof AdminContentRoute
-  '/admin/homepage': typeof AdminHomepageRoute
-  '/admin/inquiries': typeof AdminInquiriesRoute
-  '/admin/invoices': typeof AdminInvoicesRouteWithChildren
-  '/admin/portfolio': typeof AdminPortfolioRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/tasks': typeof AdminTasksRoute
-  '/admin/forgot-password': typeof AdminForgotPasswordRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin-pannel/blog': typeof AdminPannelBlogRoute
+  '/admin-pannel/case-studies': typeof AdminPannelCaseStudiesRoute
+  '/admin-pannel/contacts': typeof AdminPannelContactsRoute
+  '/admin-pannel/content': typeof AdminPannelContentRoute
+  '/admin-pannel/homepage': typeof AdminPannelHomepageRoute
+  '/admin-pannel/inquiries': typeof AdminPannelInquiriesRoute
+  '/admin-pannel/invoices': typeof AdminPannelInvoicesRouteWithChildren
+  '/admin-pannel/portfolio': typeof AdminPannelPortfolioRoute
+  '/admin-pannel/services': typeof AdminPannelServicesRoute
+  '/admin-pannel/tasks': typeof AdminPannelTasksRoute
+  '/admin-pannel/forgot-password': typeof AdminPannelForgotPasswordRoute
+  '/admin-pannel/login': typeof AdminPannelLoginRoute
+  '/admin-pannel/reset-password': typeof AdminPannelResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/invoices/$id': typeof AdminInvoicesIdRoute
+  '/admin-pannel/': typeof AdminPannelIndexRoute
+  '/admin-pannel/invoices/$id': typeof AdminPannelInvoicesIdRoute
+  '/admin-pannel/settings/business-profile': typeof AdminPannelSettingsBusinessProfileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -212,29 +222,30 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
   '/terms-conditions': typeof TermsConditionsRoute
-  '/admin/blog': typeof AdminBlogRoute
-  '/admin/case-studies': typeof AdminCaseStudiesRoute
-  '/admin/contacts': typeof AdminContactsRoute
-  '/admin/content': typeof AdminContentRoute
-  '/admin/homepage': typeof AdminHomepageRoute
-  '/admin/inquiries': typeof AdminInquiriesRoute
-  '/admin/invoices': typeof AdminInvoicesRouteWithChildren
-  '/admin/portfolio': typeof AdminPortfolioRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/tasks': typeof AdminTasksRoute
-  '/admin/forgot-password': typeof AdminForgotPasswordRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/admin-pannel/blog': typeof AdminPannelBlogRoute
+  '/admin-pannel/case-studies': typeof AdminPannelCaseStudiesRoute
+  '/admin-pannel/contacts': typeof AdminPannelContactsRoute
+  '/admin-pannel/content': typeof AdminPannelContentRoute
+  '/admin-pannel/homepage': typeof AdminPannelHomepageRoute
+  '/admin-pannel/inquiries': typeof AdminPannelInquiriesRoute
+  '/admin-pannel/invoices': typeof AdminPannelInvoicesRouteWithChildren
+  '/admin-pannel/portfolio': typeof AdminPannelPortfolioRoute
+  '/admin-pannel/services': typeof AdminPannelServicesRoute
+  '/admin-pannel/tasks': typeof AdminPannelTasksRoute
+  '/admin-pannel/forgot-password': typeof AdminPannelForgotPasswordRoute
+  '/admin-pannel/login': typeof AdminPannelLoginRoute
+  '/admin-pannel/reset-password': typeof AdminPannelResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
-  '/admin': typeof AdminIndexRoute
-  '/admin/invoices/$id': typeof AdminInvoicesIdRoute
+  '/admin-pannel': typeof AdminPannelIndexRoute
+  '/admin-pannel/invoices/$id': typeof AdminPannelInvoicesIdRoute
+  '/admin-pannel/settings/business-profile': typeof AdminPannelSettingsBusinessProfileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRouteWithChildren
+  '/admin-pannel': typeof AdminPannelRouteWithChildren
   '/blog': typeof BlogRouteWithChildren
   '/case-studies': typeof CaseStudiesRouteWithChildren
   '/contact': typeof ContactRoute
@@ -242,30 +253,31 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
   '/terms-conditions': typeof TermsConditionsRoute
-  '/admin/blog': typeof AdminBlogRoute
-  '/admin/case-studies': typeof AdminCaseStudiesRoute
-  '/admin/contacts': typeof AdminContactsRoute
-  '/admin/content': typeof AdminContentRoute
-  '/admin/homepage': typeof AdminHomepageRoute
-  '/admin/inquiries': typeof AdminInquiriesRoute
-  '/admin/invoices': typeof AdminInvoicesRouteWithChildren
-  '/admin/portfolio': typeof AdminPortfolioRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/tasks': typeof AdminTasksRoute
-  '/admin_/forgot-password': typeof AdminForgotPasswordRoute
-  '/admin_/login': typeof AdminLoginRoute
-  '/admin_/reset-password': typeof AdminResetPasswordRoute
+  '/admin-pannel/blog': typeof AdminPannelBlogRoute
+  '/admin-pannel/case-studies': typeof AdminPannelCaseStudiesRoute
+  '/admin-pannel/contacts': typeof AdminPannelContactsRoute
+  '/admin-pannel/content': typeof AdminPannelContentRoute
+  '/admin-pannel/homepage': typeof AdminPannelHomepageRoute
+  '/admin-pannel/inquiries': typeof AdminPannelInquiriesRoute
+  '/admin-pannel/invoices': typeof AdminPannelInvoicesRouteWithChildren
+  '/admin-pannel/portfolio': typeof AdminPannelPortfolioRoute
+  '/admin-pannel/services': typeof AdminPannelServicesRoute
+  '/admin-pannel/tasks': typeof AdminPannelTasksRoute
+  '/admin-pannel_/forgot-password': typeof AdminPannelForgotPasswordRoute
+  '/admin-pannel_/login': typeof AdminPannelLoginRoute
+  '/admin-pannel_/reset-password': typeof AdminPannelResetPasswordRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
-  '/admin/': typeof AdminIndexRoute
-  '/admin/invoices/$id': typeof AdminInvoicesIdRoute
+  '/admin-pannel/': typeof AdminPannelIndexRoute
+  '/admin-pannel/invoices/$id': typeof AdminPannelInvoicesIdRoute
+  '/admin-pannel/settings/business-profile': typeof AdminPannelSettingsBusinessProfileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/admin'
+    | '/admin-pannel'
     | '/blog'
     | '/case-studies'
     | '/contact'
@@ -273,23 +285,24 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/services'
     | '/terms-conditions'
-    | '/admin/blog'
-    | '/admin/case-studies'
-    | '/admin/contacts'
-    | '/admin/content'
-    | '/admin/homepage'
-    | '/admin/inquiries'
-    | '/admin/invoices'
-    | '/admin/portfolio'
-    | '/admin/services'
-    | '/admin/tasks'
-    | '/admin/forgot-password'
-    | '/admin/login'
-    | '/admin/reset-password'
+    | '/admin-pannel/blog'
+    | '/admin-pannel/case-studies'
+    | '/admin-pannel/contacts'
+    | '/admin-pannel/content'
+    | '/admin-pannel/homepage'
+    | '/admin-pannel/inquiries'
+    | '/admin-pannel/invoices'
+    | '/admin-pannel/portfolio'
+    | '/admin-pannel/services'
+    | '/admin-pannel/tasks'
+    | '/admin-pannel/forgot-password'
+    | '/admin-pannel/login'
+    | '/admin-pannel/reset-password'
     | '/blog/$slug'
     | '/case-studies/$slug'
-    | '/admin/'
-    | '/admin/invoices/$id'
+    | '/admin-pannel/'
+    | '/admin-pannel/invoices/$id'
+    | '/admin-pannel/settings/business-profile'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -301,28 +314,29 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/services'
     | '/terms-conditions'
-    | '/admin/blog'
-    | '/admin/case-studies'
-    | '/admin/contacts'
-    | '/admin/content'
-    | '/admin/homepage'
-    | '/admin/inquiries'
-    | '/admin/invoices'
-    | '/admin/portfolio'
-    | '/admin/services'
-    | '/admin/tasks'
-    | '/admin/forgot-password'
-    | '/admin/login'
-    | '/admin/reset-password'
+    | '/admin-pannel/blog'
+    | '/admin-pannel/case-studies'
+    | '/admin-pannel/contacts'
+    | '/admin-pannel/content'
+    | '/admin-pannel/homepage'
+    | '/admin-pannel/inquiries'
+    | '/admin-pannel/invoices'
+    | '/admin-pannel/portfolio'
+    | '/admin-pannel/services'
+    | '/admin-pannel/tasks'
+    | '/admin-pannel/forgot-password'
+    | '/admin-pannel/login'
+    | '/admin-pannel/reset-password'
     | '/blog/$slug'
     | '/case-studies/$slug'
-    | '/admin'
-    | '/admin/invoices/$id'
+    | '/admin-pannel'
+    | '/admin-pannel/invoices/$id'
+    | '/admin-pannel/settings/business-profile'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/admin'
+    | '/admin-pannel'
     | '/blog'
     | '/case-studies'
     | '/contact'
@@ -330,29 +344,30 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/services'
     | '/terms-conditions'
-    | '/admin/blog'
-    | '/admin/case-studies'
-    | '/admin/contacts'
-    | '/admin/content'
-    | '/admin/homepage'
-    | '/admin/inquiries'
-    | '/admin/invoices'
-    | '/admin/portfolio'
-    | '/admin/services'
-    | '/admin/tasks'
-    | '/admin_/forgot-password'
-    | '/admin_/login'
-    | '/admin_/reset-password'
+    | '/admin-pannel/blog'
+    | '/admin-pannel/case-studies'
+    | '/admin-pannel/contacts'
+    | '/admin-pannel/content'
+    | '/admin-pannel/homepage'
+    | '/admin-pannel/inquiries'
+    | '/admin-pannel/invoices'
+    | '/admin-pannel/portfolio'
+    | '/admin-pannel/services'
+    | '/admin-pannel/tasks'
+    | '/admin-pannel_/forgot-password'
+    | '/admin-pannel_/login'
+    | '/admin-pannel_/reset-password'
     | '/blog/$slug'
     | '/case-studies/$slug'
-    | '/admin/'
-    | '/admin/invoices/$id'
+    | '/admin-pannel/'
+    | '/admin-pannel/invoices/$id'
+    | '/admin-pannel/settings/business-profile'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AdminRoute: typeof AdminRouteWithChildren
+  AdminPannelRoute: typeof AdminPannelRouteWithChildren
   BlogRoute: typeof BlogRouteWithChildren
   CaseStudiesRoute: typeof CaseStudiesRouteWithChildren
   ContactRoute: typeof ContactRoute
@@ -360,9 +375,9 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ServicesRoute: typeof ServicesRoute
   TermsConditionsRoute: typeof TermsConditionsRoute
-  AdminForgotPasswordRoute: typeof AdminForgotPasswordRoute
-  AdminLoginRoute: typeof AdminLoginRoute
-  AdminResetPasswordRoute: typeof AdminResetPasswordRoute
+  AdminPannelForgotPasswordRoute: typeof AdminPannelForgotPasswordRoute
+  AdminPannelLoginRoute: typeof AdminPannelLoginRoute
+  AdminPannelResetPasswordRoute: typeof AdminPannelResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -381,11 +396,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/admin-pannel': {
+      id: '/admin-pannel'
+      path: '/admin-pannel'
+      fullPath: '/admin-pannel'
+      preLoaderRoute: typeof AdminPannelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -437,102 +452,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
+    '/admin-pannel/': {
+      id: '/admin-pannel/'
       path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/'
+      preLoaderRoute: typeof AdminPannelIndexRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/blog': {
-      id: '/admin/blog'
+    '/admin-pannel/blog': {
+      id: '/admin-pannel/blog'
       path: '/blog'
-      fullPath: '/admin/blog'
-      preLoaderRoute: typeof AdminBlogRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/blog'
+      preLoaderRoute: typeof AdminPannelBlogRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/case-studies': {
-      id: '/admin/case-studies'
+    '/admin-pannel/case-studies': {
+      id: '/admin-pannel/case-studies'
       path: '/case-studies'
-      fullPath: '/admin/case-studies'
-      preLoaderRoute: typeof AdminCaseStudiesRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/case-studies'
+      preLoaderRoute: typeof AdminPannelCaseStudiesRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/contacts': {
-      id: '/admin/contacts'
+    '/admin-pannel/contacts': {
+      id: '/admin-pannel/contacts'
       path: '/contacts'
-      fullPath: '/admin/contacts'
-      preLoaderRoute: typeof AdminContactsRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/contacts'
+      preLoaderRoute: typeof AdminPannelContactsRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/content': {
-      id: '/admin/content'
+    '/admin-pannel/content': {
+      id: '/admin-pannel/content'
       path: '/content'
-      fullPath: '/admin/content'
-      preLoaderRoute: typeof AdminContentRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/content'
+      preLoaderRoute: typeof AdminPannelContentRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/homepage': {
-      id: '/admin/homepage'
+    '/admin-pannel/homepage': {
+      id: '/admin-pannel/homepage'
       path: '/homepage'
-      fullPath: '/admin/homepage'
-      preLoaderRoute: typeof AdminHomepageRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/homepage'
+      preLoaderRoute: typeof AdminPannelHomepageRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/inquiries': {
-      id: '/admin/inquiries'
+    '/admin-pannel/inquiries': {
+      id: '/admin-pannel/inquiries'
       path: '/inquiries'
-      fullPath: '/admin/inquiries'
-      preLoaderRoute: typeof AdminInquiriesRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/inquiries'
+      preLoaderRoute: typeof AdminPannelInquiriesRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/invoices': {
-      id: '/admin/invoices'
+    '/admin-pannel/invoices': {
+      id: '/admin-pannel/invoices'
       path: '/invoices'
-      fullPath: '/admin/invoices'
-      preLoaderRoute: typeof AdminInvoicesRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/invoices'
+      preLoaderRoute: typeof AdminPannelInvoicesRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/portfolio': {
-      id: '/admin/portfolio'
+    '/admin-pannel/portfolio': {
+      id: '/admin-pannel/portfolio'
       path: '/portfolio'
-      fullPath: '/admin/portfolio'
-      preLoaderRoute: typeof AdminPortfolioRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/portfolio'
+      preLoaderRoute: typeof AdminPannelPortfolioRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/services': {
-      id: '/admin/services'
+    '/admin-pannel/services': {
+      id: '/admin-pannel/services'
       path: '/services'
-      fullPath: '/admin/services'
-      preLoaderRoute: typeof AdminServicesRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/services'
+      preLoaderRoute: typeof AdminPannelServicesRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin/tasks': {
-      id: '/admin/tasks'
+    '/admin-pannel/tasks': {
+      id: '/admin-pannel/tasks'
       path: '/tasks'
-      fullPath: '/admin/tasks'
-      preLoaderRoute: typeof AdminTasksRouteImport
-      parentRoute: typeof AdminRoute
+      fullPath: '/admin-pannel/tasks'
+      preLoaderRoute: typeof AdminPannelTasksRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
-    '/admin_/forgot-password': {
-      id: '/admin_/forgot-password'
-      path: '/admin/forgot-password'
-      fullPath: '/admin/forgot-password'
-      preLoaderRoute: typeof AdminForgotPasswordRouteImport
+    '/admin-pannel_/forgot-password': {
+      id: '/admin-pannel_/forgot-password'
+      path: '/admin-pannel/forgot-password'
+      fullPath: '/admin-pannel/forgot-password'
+      preLoaderRoute: typeof AdminPannelForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin_/login': {
-      id: '/admin_/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
+    '/admin-pannel_/login': {
+      id: '/admin-pannel_/login'
+      path: '/admin-pannel/login'
+      fullPath: '/admin-pannel/login'
+      preLoaderRoute: typeof AdminPannelLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin_/reset-password': {
-      id: '/admin_/reset-password'
-      path: '/admin/reset-password'
-      fullPath: '/admin/reset-password'
-      preLoaderRoute: typeof AdminResetPasswordRouteImport
+    '/admin-pannel_/reset-password': {
+      id: '/admin-pannel_/reset-password'
+      path: '/admin-pannel/reset-password'
+      fullPath: '/admin-pannel/reset-password'
+      preLoaderRoute: typeof AdminPannelResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
@@ -549,57 +564,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudiesSlugRouteImport
       parentRoute: typeof CaseStudiesRoute
     }
-    '/admin/invoices/$id': {
-      id: '/admin/invoices/$id'
+    '/admin-pannel/invoices/$id': {
+      id: '/admin-pannel/invoices/$id'
       path: '/$id'
-      fullPath: '/admin/invoices/$id'
-      preLoaderRoute: typeof AdminInvoicesIdRouteImport
-      parentRoute: typeof AdminInvoicesRoute
+      fullPath: '/admin-pannel/invoices/$id'
+      preLoaderRoute: typeof AdminPannelInvoicesIdRouteImport
+      parentRoute: typeof AdminPannelInvoicesRoute
+    }
+    '/admin-pannel/settings/business-profile': {
+      id: '/admin-pannel/settings/business-profile'
+      path: '/settings/business-profile'
+      fullPath: '/admin-pannel/settings/business-profile'
+      preLoaderRoute: typeof AdminPannelSettingsBusinessProfileRouteImport
+      parentRoute: typeof AdminPannelRoute
     }
   }
 }
 
-interface AdminInvoicesRouteChildren {
-  AdminInvoicesIdRoute: typeof AdminInvoicesIdRoute
+interface AdminPannelInvoicesRouteChildren {
+  AdminPannelInvoicesIdRoute: typeof AdminPannelInvoicesIdRoute
 }
 
-const AdminInvoicesRouteChildren: AdminInvoicesRouteChildren = {
-  AdminInvoicesIdRoute: AdminInvoicesIdRoute,
+const AdminPannelInvoicesRouteChildren: AdminPannelInvoicesRouteChildren = {
+  AdminPannelInvoicesIdRoute: AdminPannelInvoicesIdRoute,
 }
 
-const AdminInvoicesRouteWithChildren = AdminInvoicesRoute._addFileChildren(
-  AdminInvoicesRouteChildren,
+const AdminPannelInvoicesRouteWithChildren =
+  AdminPannelInvoicesRoute._addFileChildren(AdminPannelInvoicesRouteChildren)
+
+interface AdminPannelRouteChildren {
+  AdminPannelBlogRoute: typeof AdminPannelBlogRoute
+  AdminPannelCaseStudiesRoute: typeof AdminPannelCaseStudiesRoute
+  AdminPannelContactsRoute: typeof AdminPannelContactsRoute
+  AdminPannelContentRoute: typeof AdminPannelContentRoute
+  AdminPannelHomepageRoute: typeof AdminPannelHomepageRoute
+  AdminPannelInquiriesRoute: typeof AdminPannelInquiriesRoute
+  AdminPannelInvoicesRoute: typeof AdminPannelInvoicesRouteWithChildren
+  AdminPannelPortfolioRoute: typeof AdminPannelPortfolioRoute
+  AdminPannelServicesRoute: typeof AdminPannelServicesRoute
+  AdminPannelTasksRoute: typeof AdminPannelTasksRoute
+  AdminPannelIndexRoute: typeof AdminPannelIndexRoute
+  AdminPannelSettingsBusinessProfileRoute: typeof AdminPannelSettingsBusinessProfileRoute
+}
+
+const AdminPannelRouteChildren: AdminPannelRouteChildren = {
+  AdminPannelBlogRoute: AdminPannelBlogRoute,
+  AdminPannelCaseStudiesRoute: AdminPannelCaseStudiesRoute,
+  AdminPannelContactsRoute: AdminPannelContactsRoute,
+  AdminPannelContentRoute: AdminPannelContentRoute,
+  AdminPannelHomepageRoute: AdminPannelHomepageRoute,
+  AdminPannelInquiriesRoute: AdminPannelInquiriesRoute,
+  AdminPannelInvoicesRoute: AdminPannelInvoicesRouteWithChildren,
+  AdminPannelPortfolioRoute: AdminPannelPortfolioRoute,
+  AdminPannelServicesRoute: AdminPannelServicesRoute,
+  AdminPannelTasksRoute: AdminPannelTasksRoute,
+  AdminPannelIndexRoute: AdminPannelIndexRoute,
+  AdminPannelSettingsBusinessProfileRoute:
+    AdminPannelSettingsBusinessProfileRoute,
+}
+
+const AdminPannelRouteWithChildren = AdminPannelRoute._addFileChildren(
+  AdminPannelRouteChildren,
 )
-
-interface AdminRouteChildren {
-  AdminBlogRoute: typeof AdminBlogRoute
-  AdminCaseStudiesRoute: typeof AdminCaseStudiesRoute
-  AdminContactsRoute: typeof AdminContactsRoute
-  AdminContentRoute: typeof AdminContentRoute
-  AdminHomepageRoute: typeof AdminHomepageRoute
-  AdminInquiriesRoute: typeof AdminInquiriesRoute
-  AdminInvoicesRoute: typeof AdminInvoicesRouteWithChildren
-  AdminPortfolioRoute: typeof AdminPortfolioRoute
-  AdminServicesRoute: typeof AdminServicesRoute
-  AdminTasksRoute: typeof AdminTasksRoute
-  AdminIndexRoute: typeof AdminIndexRoute
-}
-
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminBlogRoute: AdminBlogRoute,
-  AdminCaseStudiesRoute: AdminCaseStudiesRoute,
-  AdminContactsRoute: AdminContactsRoute,
-  AdminContentRoute: AdminContentRoute,
-  AdminHomepageRoute: AdminHomepageRoute,
-  AdminInquiriesRoute: AdminInquiriesRoute,
-  AdminInvoicesRoute: AdminInvoicesRouteWithChildren,
-  AdminPortfolioRoute: AdminPortfolioRoute,
-  AdminServicesRoute: AdminServicesRoute,
-  AdminTasksRoute: AdminTasksRoute,
-  AdminIndexRoute: AdminIndexRoute,
-}
-
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
@@ -626,7 +652,7 @@ const CaseStudiesRouteWithChildren = CaseStudiesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AdminRoute: AdminRouteWithChildren,
+  AdminPannelRoute: AdminPannelRouteWithChildren,
   BlogRoute: BlogRouteWithChildren,
   CaseStudiesRoute: CaseStudiesRouteWithChildren,
   ContactRoute: ContactRoute,
@@ -634,9 +660,9 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ServicesRoute: ServicesRoute,
   TermsConditionsRoute: TermsConditionsRoute,
-  AdminForgotPasswordRoute: AdminForgotPasswordRoute,
-  AdminLoginRoute: AdminLoginRoute,
-  AdminResetPasswordRoute: AdminResetPasswordRoute,
+  AdminPannelForgotPasswordRoute: AdminPannelForgotPasswordRoute,
+  AdminPannelLoginRoute: AdminPannelLoginRoute,
+  AdminPannelResetPasswordRoute: AdminPannelResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

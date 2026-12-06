@@ -6,7 +6,7 @@ import { useSection } from "@/lib/content/content";
 export function Reviews() {
   const { data: c } = useSection("reviews");
   const reviews = (c["items"] ?? []) as { quote: string; name: string; role: string }[];
-  const trackRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLUListElement>(null);
 
   function scrollReviews(direction: -1 | 1) {
     const track = trackRef.current;
@@ -81,17 +81,16 @@ export function Reviews() {
           </div>
         </div>
 
-        <div
+        <ul
           ref={trackRef}
           className="recko-reviews-track flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          role="list"
+          tabIndex={0}
           aria-label="Client reviews"
         >
           {reviews.map((review, i) => (
-            <article
+            <li
               key={`${review.name}-${i}`}
               data-review-card
-              role="listitem"
               className={`flex min-h-[19rem] w-full sm:w-[calc((100%_-_20px)/2)] lg:w-[calc((100%_-_40px)/3)] shrink-0 snap-start flex-col justify-between border border-border p-6 sm:p-8 md:min-h-[21rem] bg-surface/60`}
             >
               <div>
@@ -104,9 +103,9 @@ export function Reviews() {
                 <p className="font-semibold">{review.name}</p>
                 {review.role && <p className="mt-1 text-sm text-muted-foreground">{review.role}</p>}
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
         {reviews.length > 1 && <p className="mt-3 text-xs text-muted-foreground sm:hidden">Swipe to read more</p>}
       </div>
     </section>

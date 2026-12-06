@@ -1,34 +1,18 @@
-import { Document, Page, View, Text, Image, StyleSheet, Font } from "@react-pdf/renderer";
+import { Document, Page, View, Text, Image, StyleSheet } from "@react-pdf/renderer";
 import type { Invoice, InvoiceLineItem } from "@/lib/invoices";
 import { formatMoney, lineTotal } from "@/lib/invoices";
 
-// Registers the site's own brand font so invoices don't default to generic Helvetica.
-// Wrapped in try/catch: if the font fails to load (offline, blocked request), react-pdf
-// falls back to its always-available built-in Helvetica rather than crashing or rendering blank.
-let fontsRegistered = false;
-function registerInvoiceFonts() {
-  if (fontsRegistered) return;
-  fontsRegistered = true;
-  try {
-    Font.register({
-      family: "Inter",
-      fonts: [
-        { src: "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7.ttf", fontWeight: 400 },
-        { src: "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMa2JL7.ttf", fontWeight: 600 },
-        { src: "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMa45L7.ttf", fontWeight: 700 },
-      ],
-    });
-  } catch {
-    fontsRegistered = false;
-  }
-}
+import defaultLogo from "@/assets/invoice-logo.png?inline";
+import { resolveInvoiceTerms } from "@/lib/invoice-terms";
 
-const FONT_FAMILY = "Inter";
+const FONT_FAMILY = "Helvetica";
 
 const styles = StyleSheet.create({
   page: { padding: 40, fontFamily: FONT_FAMILY, fontSize: 10, color: "#1a1a2e" },
   headerRow: { flexDirection: "row", justifyContent: "space-between", marginBottom: 28 },
   logo: { width: 120, height: 60, objectFit: "contain", marginBottom: 8 },
+  avatar: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", marginBottom: 8 },
+  avatarLetter: { color: "#ffffff", fontSize: 20, fontWeight: 700 },
   businessName: { fontSize: 14, fontWeight: 700, marginBottom: 2 },
   muted: { color: "#6b7280" },
   invoiceTitle: { fontSize: 22, fontWeight: 700, textAlign: "right", marginBottom: 6, letterSpacing: 1 },
@@ -41,8 +25,9 @@ const styles = StyleSheet.create({
   table: { marginBottom: 16, borderTop: "1 solid #e5e7eb" },
   tableHeaderRow: { flexDirection: "row", borderBottom: "1 solid #1a1a2e", paddingVertical: 6 },
   tableRow: { flexDirection: "row", borderBottom: "1 solid #e5e7eb", paddingVertical: 6 },
-  colDescription: { flex: 3 },
-  colQty: { flex: 1, textAlign: "right" },
+  colDescription: { flex: 2.6 },
+  colQty: { flex: 0.6, textAlign: "right" },
+  colUnit: { flex: 0.8, textAlign: "right" },
   colPrice: { flex: 1, textAlign: "right" },
   colTotal: { flex: 1, textAlign: "right" },
   tableHeaderText: { fontSize: 8, fontWeight: 700, color: "#6b7280", letterSpacing: 0.5, textTransform: "uppercase" },
@@ -53,7 +38,31 @@ const styles = StyleSheet.create({
   grandTotalValue: { fontWeight: 700, fontSize: 12 },
   textBlock: { marginBottom: 16, maxWidth: 420 },
   footer: { position: "absolute", bottom: 30, left: 40, right: 40, textAlign: "center", color: "#9ca3af", fontSize: 8 },
+  termsBody: { fontSize: 10, lineHeight: 1.5 },
 });
+
+function initialOf(name: string): string {
+  const trimmed = name.trim();
+  return trimmed ? trimmed[0]!.toUpperCase() : "?";
+}
+
+function avatarColor(name: string): string {
+  const palette = ["#4f46e5", "#0ea5e9", "#0d9488", "#f97316", "#84cc16", "#ec4899"];
+  let hash = 0;
+  for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return palette[hash % palette.length]!;
+}
+
+/** Renders the signed logo image when present, otherwise a colored initial-letter avatar. */
+function LogoOrAvatar({ url, name }: { url?: string | undefined; name: string }) {
+  if (url) return <Image style={styles.logo} src={url} />;
+  const label = name || "?";
+  return (
+    <View style={[styles.avatar, { backgroundColor: avatarColor(label) }]}>
+      <Text style={styles.avatarLetter}>{initialOf(label)}</Text>
+    </View>
+  );
+}
 
 const STATUS_COLORS: Record<string, { bg: string; fg: string }> = {
   draft: { bg: "#e5e7eb", fg: "#374151" },
@@ -71,8 +80,15 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function InvoiceDocument({ invoice }: { invoice: Partial<Invoice> & { logoUrl?: string } }) {
-  registerInvoiceFonts();
+export type InvoiceTerms = { text: string; logoUrl?: string | undefined; businessName?: string | undefined };
+
+export function InvoiceDocument({
+  invoice,
+  termsAndConditions,
+}: {
+  invoice: Partial<Invoice> & { logoUrl?: string | undefined; clientLogoUrl?: string | undefined };
+  termsAndConditions?: InvoiceTerms | undefined;
+}) {
   const currency = invoice.currency || "USD";
   const items: InvoiceLineItem[] = invoice.line_items ?? [];
   const status = invoice.status ?? "draft";
@@ -83,8 +99,8 @@ export function InvoiceDocument({ invoice }: { invoice: Partial<Invoice> & { log
       <Page size="A4" style={styles.page}>
         <View style={styles.headerRow}>
           <View>
-            {invoice.logoUrl ? <Image style={styles.logo} src={invoice.logoUrl} /> : null}
-            <Text style={styles.businessName}>{invoice.business_name || "Your Business"}</Text>
+            <LogoOrAvatar url={invoice.logoUrl || defaultLogo} name={invoice.business_name || "Recko Media"} />
+            <Text style={styles.businessName}>{invoice.business_name || "Recko Media"}</Text>
             {invoice.business_address ? <Text style={styles.muted}>{invoice.business_address}</Text> : null}
             {invoice.business_email ? <Text style={styles.muted}>{invoice.business_email}</Text> : null}
             {invoice.business_phone ? <Text style={styles.muted}>{invoice.business_phone}</Text> : null}
@@ -102,7 +118,8 @@ export function InvoiceDocument({ invoice }: { invoice: Partial<Invoice> & { log
         </View>
 
         <View style={styles.billTo}>
-          <Text style={styles.sectionLabel}>Billed to</Text>
+          <LogoOrAvatar url={invoice.clientLogoUrl} name={invoice.client_name || "Client"} />
+          <Text style={styles.sectionLabel}>Prepared for</Text>
           <Text style={{ fontWeight: 600 }}>{invoice.client_name || "—"}</Text>
           {invoice.client_address ? <Text style={styles.muted}>{invoice.client_address}</Text> : null}
           {invoice.client_email ? <Text style={styles.muted}>{invoice.client_email}</Text> : null}
@@ -113,6 +130,7 @@ export function InvoiceDocument({ invoice }: { invoice: Partial<Invoice> & { log
           <View style={styles.tableHeaderRow}>
             <Text style={[styles.colDescription, styles.tableHeaderText]}>Description</Text>
             <Text style={[styles.colQty, styles.tableHeaderText]}>Qty</Text>
+            <Text style={[styles.colUnit, styles.tableHeaderText]}>Unit</Text>
             <Text style={[styles.colPrice, styles.tableHeaderText]}>Unit price</Text>
             <Text style={[styles.colTotal, styles.tableHeaderText]}>Total</Text>
           </View>
@@ -120,6 +138,7 @@ export function InvoiceDocument({ invoice }: { invoice: Partial<Invoice> & { log
             <View key={index} style={styles.tableRow} wrap={false}>
               <Text style={styles.colDescription}>{item.description || "—"}</Text>
               <Text style={styles.colQty}>{item.quantity}</Text>
+              <Text style={styles.colUnit}>{item.unit || ""}</Text>
               <Text style={styles.colPrice}>{formatMoney(item.unit_price, currency)}</Text>
               <Text style={styles.colTotal}>{formatMoney(lineTotal(item), currency)}</Text>
             </View>
@@ -166,6 +185,20 @@ export function InvoiceDocument({ invoice }: { invoice: Partial<Invoice> & { log
         ) : null}
 
         {invoice.footer_text ? <Text style={styles.footer}>{invoice.footer_text}</Text> : null}
+      </Page>
+
+      <Page size="A4" style={styles.page}>
+          <View style={styles.headerRow}>
+            <View>
+              <LogoOrAvatar
+                url={termsAndConditions?.logoUrl || invoice.logoUrl || defaultLogo}
+                name={termsAndConditions?.businessName || invoice.business_name || "Recko Media"}
+              />
+              <Text style={styles.businessName}>{termsAndConditions?.businessName || invoice.business_name || "Recko Media"}</Text>
+            </View>
+            <Text style={styles.invoiceTitle}>TERMS & CONDITIONS</Text>
+          </View>
+          <Text style={styles.termsBody}>{resolveInvoiceTerms(termsAndConditions?.text)}</Text>
       </Page>
     </Document>
   );

@@ -1,3 +1,4 @@
+import { isSiteDestination } from "./links";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import {
@@ -161,5 +162,5 @@ export function useServices(): PublicService[] {
 /** Only allow safe link targets coming from the database. */
 export function safeUrl(value: unknown, fallback = "#") {
   const url = typeof value === "string" ? value.trim() : "";
-  return /^(\/(?![/\\])|#|https?:\/\/|mailto:|tel:)/i.test(url) ? url : fallback;
+  return isSiteDestination(url) ? url : fallback;
 }

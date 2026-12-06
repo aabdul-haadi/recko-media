@@ -17,11 +17,11 @@ export async function stubState(): Promise<{ db: Record<string, any[]>; log: str
 }
 
 export async function loginAsAdmin(page: Page) {
-  await page.goto("/admin/login");
+  await page.goto("/admin-pannel/login");
   await page.getByLabel("Username or email").fill(ADMIN.email);
   await page.getByLabel("Password").fill(ADMIN.password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/admin\/?$/);
+  await expect(page).toHaveURL(/\/admin-pannel\/?$/);
 }
 
 /** Collects uncaught page errors so a test can assert the page never threw. */

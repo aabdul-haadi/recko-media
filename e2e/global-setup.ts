@@ -8,7 +8,7 @@ export default async function warmUp() {
   const base = "http://127.0.0.1:5199";
   const browser = await chromium.launch({ channel: "chrome" });
   const page = await browser.newPage();
-  for (const path of ["/", "/about", "/services", "/portfolio", "/contact", "/admin/login", "/admin/forgot-password", "/admin/reset-password"]) {
+  for (const path of ["/", "/about", "/services", "/portfolio", "/contact", "/admin-pannel/login", "/admin-pannel/forgot-password", "/admin-pannel/reset-password"]) {
     try {
       await page.goto(base + path, { waitUntil: "load", timeout: 120_000 });
       await page.waitForLoadState("networkidle", { timeout: 60_000 }).catch(() => {});

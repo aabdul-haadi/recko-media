@@ -5,7 +5,7 @@ import { loginAsAdmin, resetStub, stubState } from "./helpers";
 test.beforeEach(async () => resetStub());
 
 async function openEditor(page: Page, pageLabel: string, sectionLabel: string) {
-  await page.goto("/admin/content");
+  await page.goto("/admin-pannel/content");
   await page.getByRole("button", { name: new RegExp(`^${pageLabel}`) }).click();
   await page.getByRole("navigation", { name: `${pageLabel} sections` }).getByRole("button", { name: new RegExp(`^${sectionLabel}`) }).click();
   await expect(page.getByRole("heading", { level: 2, name: sectionLabel })).toBeVisible();

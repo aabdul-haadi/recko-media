@@ -190,7 +190,7 @@ test("admin uploads multiple images as drafts, edits, replaces, previews, reorde
   page,
 }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   await expect(page.locator(".portfolio-admin-card")).toHaveCount(4);
   await page
     .getByLabel("Upload portfolio images", { exact: true })
@@ -241,7 +241,7 @@ test("admin uploads multiple images as drafts, edits, replaces, previews, reorde
 });
 test("invalid, corrupted, oversized and failed uploads never report success", async ({ page }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   for (const file of [
     { name: "bad.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg/>") },
     { name: "broken.png", mimeType: "image/png", buffer: Buffer.from("broken") },
@@ -261,7 +261,7 @@ test("invalid, corrupted, oversized and failed uploads never report success", as
 });
 test("failed database save retains old image and metadata", async ({ page }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   const card = page.locator(".portfolio-admin-card").first();
   await card.getByRole("button", { name: "Edit", exact: true }).click();
   await page.getByLabel("Title", { exact: true }).fill("Do not save");
@@ -275,7 +275,7 @@ test("unauthorized visitor cannot open portfolio admin or write API records", as
   page,
   request,
 }) => {
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   await expect(page).toHaveURL(/admin\/login/);
   const response = await request.post(`${STUB}/rest/v1/portfolio_items`, {
     data: { title: "hacked" },
@@ -357,7 +357,7 @@ test("admin portfolio fits phones and tablets and has accessible controls", asyn
   page,
 }, testInfo) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   await expect(page.locator(".portfolio-admin-card")).toHaveCount(4);
   for (const width of [320, 375, 430, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
@@ -377,7 +377,7 @@ test("cleanup failure is recoverable and deletion never leaves a broken publishe
   page,
 }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   await expect(page.locator(".portfolio-admin-card")).toHaveCount(4);
   await injectFailure("DELETE /storage/v1/object/portfolio", { times: 1 });
   await page.getByRole("button", { name: "Delete Project 1", exact: true }).click();
@@ -395,7 +395,7 @@ test("cleanup failure is recoverable and deletion never leaves a broken publishe
 });
 test("duplicate save clicks commit one metadata update", async ({ page }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   await page
     .locator(".portfolio-admin-card")
     .first()
@@ -414,7 +414,7 @@ test("interrupted storage upload retains the existing collection and exposes a r
   page,
 }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   // Abort every upload attempt: Chrome may transparently recover a finite number
   // of dropped sockets, which is a successful upload rather than a failure case.
   await page.route("**/storage/v1/object/portfolio/**", (route) =>
@@ -450,7 +450,7 @@ test("homepage showcases use the same published portfolio without static project
 });
 test("cancelling a batch leaves no half-saved project", async ({ page }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   await fetch(`${STUB}/__slow`, {
     method: "POST",
     body: JSON.stringify({ match: "POST /storage/v1/object/portfolio/", delayMs: 3000, times: 1 }),
@@ -510,7 +510,7 @@ test("admin draft image signatures are never persisted in the public image cache
   page,
 }) => {
   await loginAsAdmin(page);
-  await page.goto("/admin/portfolio");
+  await page.goto("/admin-pannel/portfolio");
   await expect(page.locator(".portfolio-admin-card")).toHaveCount(4);
   const cached = await page.evaluate(() =>
     Object.keys(sessionStorage)

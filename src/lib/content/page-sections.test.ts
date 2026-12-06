@@ -81,7 +81,7 @@ describe("editable sections", () => {
       };
       scan(def.fields, EXTRA_DEFAULTS[def.key]!);
     }
-    expect(urlFields).toBe(10); // menu link, header button, story link, banner button, FAQ link, WhatsApp, four share images (about + contact + two new legal pages)
+    expect(urlFields).toBe(12);
   });
 
   it("every About FAQ question has an answer, and the fourth keeps the answer the old page had", () => {

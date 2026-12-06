@@ -21,6 +21,17 @@ export function getSupabase(): SupabaseClient {
     );
   }
   client = createClient(url, key, {
+    global: {
+      fetch: (input, init) => {
+        const url = new URL(input instanceof Request ? input.url : String(input));
+        const invoiceRequest = /^\/rest\/v1\/(?:invoices|business_profile|rpc\/next_invoice_number)$/.test(url.pathname)
+          || /^\/storage\/v1\/object\/(?:sign\/)?invoices(?:\/|$)/.test(url.pathname);
+        if (!invoiceRequest) return fetch(input, init);
+        const deadline = AbortSignal.timeout(30_000);
+        const signal = init?.signal ?? (input instanceof Request ? input.signal : undefined);
+        return fetch(input, { ...init, signal: signal ? AbortSignal.any([signal, deadline]) : deadline });
+      },
+    },
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   });
   return client;

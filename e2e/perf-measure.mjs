@@ -3,7 +3,7 @@
 import { chromium, devices } from "@playwright/test";
 
 const base = process.env.BASE ?? "http://127.0.0.1:4199";
-const pages = ["/", "/about", "/services", "/portfolio", "/contact", "/admin/login"];
+const pages = ["/", "/about", "/services", "/portfolio", "/contact", "/admin-pannel/login"];
 const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
 const browser = await chromium.launch({ channel: "chrome" });
 const rows = [];

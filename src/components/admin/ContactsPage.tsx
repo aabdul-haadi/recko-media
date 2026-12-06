@@ -28,7 +28,7 @@ type Draft = { id?: string; full_name: string; email: string; phone: string; com
 const blank: Draft = { full_name: "", email: "", phone: "", company: "", status: "lead", notes: "" };
 
 export function ContactsPage() {
-  const search = useSearch({ from: "/admin/contacts" });
+  const search = useSearch({ from: "/admin-pannel/contacts" });
   const navigate = useNavigate();
   const [q, setQ] = useState(search.q);
   const [page, setPage] = useState(0);
@@ -61,7 +61,7 @@ export function ContactsPage() {
       />
       <Input
         className="mb-4 h-9 max-w-md" value={q} aria-label="Search contacts" placeholder="Search name, email, phone, company…"
-        onChange={(e) => { setQ(e.target.value); setPage(0); navigate({ to: "/admin/contacts", search: { q: e.target.value }, replace: true }); }}
+        onChange={(e) => { setQ(e.target.value); setPage(0); navigate({ to: "/admin-pannel/contacts", search: { q: e.target.value }, replace: true }); }}
       />
       {list.error ? <ErrorState error={list.error} /> : list.isLoading ? (
         <ListSkeleton label="Loading contacts" />
@@ -230,7 +230,7 @@ function ContactSheet({ draft, tags, onClose }: { draft: Draft | null; tags: Tag
               <ul className="space-y-2">
                 {inquiries.data?.map((i) => (
                   <li key={i.id}>
-                    <Link to="/admin/inquiries" search={{ q: "", open: i.id }} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3 hover:bg-muted/50">
+                    <Link to="/admin-pannel/inquiries" search={{ q: "", open: i.id }} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3 hover:bg-muted/50">
                       <span className="min-w-0"><span className="block truncate">{i.subject ?? i.message}</span><span className="text-xs text-muted-foreground">{formatDateTime(i.created_at)}</span></span>
                       <StatusBadge status={i.status} />
                     </Link>

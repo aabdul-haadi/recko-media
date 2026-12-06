@@ -48,6 +48,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
+    if ((request.method === "GET" || request.method === "HEAD") && (url.pathname === "/admin" || url.pathname.startsWith("/admin/"))) {
+      return new Response(null, {
+        status: 307,
+        headers: { Location: `/admin-pannel${url.pathname.slice("/admin".length)}${url.search}` },
+      });
+    }
     if (url.pathname === "/sitemap.xml") {
       const xml = await buildSitemapXml();
       return new Response(xml, {
@@ -56,6 +62,11 @@ export default {
           "cache-control": "public, max-age=300",
         },
       });
+    }
+    if (url.pathname === "/api/send-invoice-email" && request.method === "POST") {
+      // Dynamically imported so nodemailer/@react-pdf/renderer/React only load on first actual send.
+      const { handleSendInvoiceEmail } = await import("./lib/invoice-email-server");
+      return handleSendInvoiceEmail(request);
     }
     try {
       const handler = await getServerEntry();

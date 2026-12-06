@@ -75,8 +75,9 @@ describe("migration sequence", () => {
     const db = await freshDb();
     const tables = await db.query<{ tablename: string }>(`select tablename from pg_tables where schemaname='public' order by 1`);
     expect(tables.rows.map((r) => r.tablename)).toEqual([
-      "activity_logs", "blog_posts", "case_studies", "contact_tags", "contacts", "content_drafts", "content_published",
-      "inquiries", "inquiry_notes", "portfolio_cleanup", "portfolio_items", "profiles", "services", "tags", "tasks",
+      "activity_logs", "blog_posts", "business_profile", "case_studies", "contact_tags", "contacts", "content_drafts",
+      "content_published", "inquiries", "inquiry_notes", "invoices", "portfolio_cleanup", "portfolio_items", "profiles",
+      "services", "tags", "tasks",
     ]);
     const rls = await db.query<{ tablename: string; rowsecurity: boolean }>(`select tablename, rowsecurity from pg_tables where schemaname='public'`);
     expect(rls.rows.filter((r) => !r.rowsecurity)).toEqual([]); // row level security on every table
@@ -545,5 +546,29 @@ describe("portfolio database and storage authorization", () => {
     await db.query("delete from portfolio_items where id=$1",[id]);
     expect((await db.query("select * from portfolio_cleanup")).rows).toHaveLength(8);
     expect((await db.query("delete from storage.objects where name like $1 returning name",[`${next}/%`])).rows).toHaveLength(4);
+  });
+});
+
+describe("invoice v2 privacy and numbering", () => {
+  it("allocates sequential invoice numbers for admins and keeps invoices, logos, and profile private", async () => {
+    const db = await freshDb();
+    try {
+      await asRole(db, "authenticated", ADMIN_ID);
+      await db.exec("update public.business_profile set invoice_prefix = 'INV-', invoice_next_number = 40");
+      expect((await db.query("select public.next_invoice_number() as number")).rows).toEqual([{ number: "INV-40" }]);
+      expect((await db.query("select public.next_invoice_number() as number")).rows).toEqual([{ number: "INV-41" }]);
+      await db.exec("insert into public.invoices(invoice_number, client_name, due_date) values ('INV-40', 'Test client', current_date)");
+      await db.exec("insert into storage.objects(bucket_id,name) values ('invoices','logo.png')");
+      await asRole(db, "authenticated", OTHER_ID);
+      expect((await db.query("select * from public.invoices")).rows).toEqual([]);
+      expect((await db.query("select * from public.business_profile")).rows).toEqual([]);
+      expect((await db.query("select * from storage.objects where bucket_id = 'invoices'")).rows).toEqual([]);
+      await rejects(db.query("select public.next_invoice_number()"), /forbidden/i);
+      await asRole(db, "anon");
+      await rejects(db.query("select * from public.invoices"), /permission denied/i);
+      expect((await db.query("select * from storage.objects where bucket_id = 'invoices'")).rows).toEqual([]);
+    } finally {
+      await db.close();
+    }
   });
 });

@@ -89,6 +89,12 @@ export function ContentEditorPage() {
 
   // One writer for the draft, shared by "Save draft" and "Publish", so a failure is reported once.
   async function writeDraft() {
+    if (selected === "site_whatsapp") {
+      const phone = String(form["phone"] ?? "").trim();
+      if (phone && !/^[1-9]\d{6,14}$/.test(phone.replace(/[+\s().-]/g, ""))) {
+        throw new Error("Enter a WhatsApp phone number with its international country code.");
+      }
+    }
     const bad = findInvalidUrl(def.fields, form);
     if (bad) throw new Error(`"${bad}" is not a valid link.`);
     const { error } = await getSupabase().from("content_drafts").upsert({ key: selected, data: form, enabled: def.toggleable ? enabled : true });

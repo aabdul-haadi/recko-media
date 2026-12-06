@@ -38,6 +38,11 @@ describe("computeTotals", () => {
     const totals = computeTotals([{ description: "Free sample", quantity: 0, unit_price: 50 }], "percent", 0, "percent", 0);
     expect(totals.subtotal).toBe(0);
   });
+
+  it("totals are unaffected by the optional unit label", () => {
+    const withUnit: InvoiceLineItem[] = [{ description: "Design", quantity: 2, unit: "hrs", unit_price: 100 }];
+    expect(computeTotals(withUnit, "percent", 0, "percent", 0).subtotal).toBe(200);
+  });
 });
 
 describe("validateInvoice", () => {
@@ -79,5 +84,11 @@ describe("validateInvoice", () => {
 
   it("rejects an unrecognized currency", () => {
     expect(validateInvoice({ ...valid, currency: "XXX" })).toMatch(/currency/i);
+  });
+
+  it("rejects an overly long unit label", () => {
+    expect(
+      validateInvoice({ ...valid, line_items: [{ description: "x", quantity: 1, unit_price: 1, unit: "x".repeat(21) }] }),
+    ).toMatch(/unit/i);
   });
 });

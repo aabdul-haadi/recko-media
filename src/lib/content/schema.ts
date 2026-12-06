@@ -131,6 +131,7 @@ const coreSectionDefs: SectionDef[] = [
       { name: "growth_intro", label: "Growth intro", type: "text", max: 200 },
       { name: "technology_intro", label: "Technology intro", type: "text", max: 200 },
       { name: "cta_label", label: "Link text", type: "text", max: 50 },
+      { name: "cta_url", label: "Link destination", type: "url" },
     ],
   },
   {
@@ -316,6 +317,9 @@ const coreSectionDefs: SectionDef[] = [
       { name: "tagline", label: "Description", type: "textarea", max: 300 },
       { name: "cta_heading", label: "Top banner text", type: "text", max: 80 },
       { name: "cta_highlight", label: "Top banner highlight", type: "text", max: 40 },
+      { name: "cta_description", label: "Top banner description", type: "textarea", max: 300 },
+      { name: "cta_label", label: "Appointment button text", type: "text", max: 80 },
+      { name: "cta_url", label: "Appointment button URL", type: "url" },
       { name: "services", label: "Services list", type: "strings" },
       { name: "email", label: "Email", type: "text", max: 200 },
       { name: "phone", label: "Phone", type: "text", max: 50 },
@@ -374,6 +378,7 @@ const baseContentDefaults: Record<string, SectionData> = {
     growth_intro: serviceTabs[1]!.intro,
     technology_intro: serviceTabs[2]!.intro,
     cta_label: "Explore all services",
+    cta_url: "/services",
   },
   process: {
     eyebrow: "Our process",
@@ -495,6 +500,9 @@ const baseContentDefaults: Record<string, SectionData> = {
     tagline: "Social media advertising, SEO, PPC and web design to drive engagement and growth for your business.",
     cta_heading: "Ready to grow?",
     cta_highlight: "Let’s talk.",
+    cta_description: "",
+    cta_label: "Make Appointment",
+    cta_url: "",
     services: [
       "Social Media Advertising",
       "Search Engine Optimization",

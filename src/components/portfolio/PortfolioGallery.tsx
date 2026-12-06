@@ -52,7 +52,7 @@ export function PortfolioGallery({ compact = false }: { compact?: boolean }) {
     let dragging = false;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visible = entry.intersectionRatio >= 0.25;
+        visible = (entry?.intersectionRatio ?? 0) >= 0.25;
       },
       { threshold: 0.25 },
     );

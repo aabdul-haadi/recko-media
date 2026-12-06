@@ -1,3 +1,4 @@
+import { isSiteDestination } from "@/lib/content/links";
 import { useRef } from "react";
 import { ArrowDown, ArrowUp, Plus, Trash as Trash2 } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
@@ -124,7 +125,7 @@ export function FieldEditor({ field, value, onChange, idPrefix }: Props) {
 export function findInvalidUrl(fields: Field[], data: Record<string, unknown>): string | null {
   for (const field of fields) {
     const value = data[field.name];
-    if (field.type === "url" && typeof value === "string" && value !== "" && !URL_PATTERN.test(value.trim())) return field.label;
+    if (field.type === "url" && typeof value === "string" && value !== "" && !isSiteDestination(value)) return field.label;
     if (field.type === "textarea" && field.links && unsafeLinkAddresses(value).length > 0) return field.label;
     if (field.type === "list" && Array.isArray(value)) {
       for (const item of value) {

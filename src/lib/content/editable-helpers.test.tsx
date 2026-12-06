@@ -30,7 +30,7 @@ describe("phone and email links", () => {
 describe("editable menu", () => {
   it("shows the built-in menu until something is published", () => {
     const { result } = renderHook(() => useNavigation(), { wrapper: withRows([]) });
-    expect(result.current.items.map((i) => i.name)).toEqual(["Home", "Our Services", "Portfolio", "About Us", "Contact Us"]);
+    expect(result.current.items.map((i) => i.name)).toEqual(["Home", "Our Services", "Portfolio", "About Us", "Case Studies", "Contact Us"]);
     expect(result.current.items[0]!.index).toBe("01");
     expect(result.current.ctaLabel).toBe("Let's talk");
   });
@@ -58,7 +58,8 @@ describe("editable menu", () => {
       ["01", "Start", "/"],
       ["02", "Evil", "/"],
       ["03", "Elsewhere", "/"],
-      ["04", "Mail us", "mailto:a@b.co"],
+      ["04", "Case Studies", "/case-studies"],
+      ["05", "Mail us", "mailto:a@b.co"],
     ]);
     expect(result.current.ctaLabel).toBe("Book a call");
     expect(result.current.ctaUrl).toBe("https://cal.example/me");

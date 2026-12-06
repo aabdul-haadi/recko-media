@@ -232,3 +232,19 @@
 :root .recko-brand-logo-paper .recko-brand-logo-type > span:last-child {
   color: var(--brand-lime);
 }
+
+.recko-whatsapp {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: max(1rem, env(safe-area-inset-right));
+}
+.recko-services-cta::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: radial-gradient(ellipse at 100% 0%, rgb(174 255 56 / 18%), transparent 65%),
+    repeating-linear-gradient(125deg, transparent 0 38px, rgb(174 255 56 / 6%) 39px 40px);
+}
+.recko-services-green-anchor > span {
+  color: var(--brand-lime);
+}

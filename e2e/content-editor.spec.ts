@@ -5,7 +5,7 @@ test.beforeEach(async () => resetStub());
 
 /** Opens the Pages & content editor on one page and one section. */
 async function openEditor(page: Page, pageLabel: string, sectionLabel: string) {
-  await page.goto("/admin/content");
+  await page.goto("/admin-pannel/content");
   await page.getByRole("button", { name: new RegExp(`^${pageLabel}`) }).click();
   await page.getByRole("navigation", { name: `${pageLabel} sections` }).getByRole("button", { name: new RegExp(`^${sectionLabel}`) }).click();
   await expect(page.getByRole("heading", { level: 2, name: sectionLabel })).toBeVisible();
@@ -54,8 +54,8 @@ test.describe("Pages & content editor", () => {
   test.beforeEach(async ({ page }) => loginAsAdmin(page));
 
   test("lists every editable page and its sections; the old address still works", async ({ page }) => {
-    await page.goto("/admin/homepage");
-    await expect(page).toHaveURL(/\/admin\/content/);
+    await page.goto("/admin-pannel/homepage");
+    await expect(page).toHaveURL(/\/admin-pannel\/content/);
     await expect(page.getByRole("heading", { level: 1, name: "Pages & content" })).toBeVisible();
     for (const label of ["Home page", "About page", "Contact page", "Menu & footer"]) {
       await expect(page.getByRole("button", { name: new RegExp(`^${label}`) })).toBeVisible();
@@ -244,4 +244,26 @@ test.describe("Pages & content editor", () => {
     await live.goto("/about");
     await expect(live.getByRole("heading", { level: 1 })).toContainText("Your trusted partner");
   });
+});
+
+test("Services CTA draft previews and publishes independent content and destination", async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await loginAsAdmin(page);
+  await openEditor(page, "Services page", "Call to action");
+  await page.getByLabel("Eyebrow", { exact: true }).fill("Start planning");
+  await page.getByLabel("Heading", { exact: true }).fill("Plan your next campaign");
+  await page.getByLabel("Description", { exact: true }).fill("Tell us about your goals.");
+  await page.getByLabel("Button text", { exact: true }).fill("Email the team");
+  await page.getByLabel("Button destination", { exact: true }).fill("mailto:team@example.com?subject=Strategy");
+  await saveDraft(page);
+
+  const visitor = await context.newPage();
+  await visitor.goto("/services");
+  await expect(visitor.getByRole("link", { name: "Email the team" })).toHaveCount(0);
+  await visitor.goto("/services?preview=draft");
+  await expect(visitor.getByRole("link", { name: "Email the team" })).toHaveAttribute("href", "mailto:team@example.com?subject=Strategy");
+  await publish(page);
+  await visitor.goto("/services");
+  await expect(visitor.getByRole("heading", { name: "Plan your next campaign" })).toBeVisible();
+  await expect(visitor.getByRole("link", { name: "Email the team" })).toHaveAttribute("href", "mailto:team@example.com?subject=Strategy");
 });

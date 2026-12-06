@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
+import { signStoragePaths } from "@/lib/storage-signing";
 
-export type InvoiceLineItem = { description: string; quantity: number; unit_price: number };
+export type InvoiceLineItem = { description: string; quantity: number; unit?: string; unit_price: number };
 export type AmountType = "percent" | "fixed";
 export type InvoiceStatus = "draft" | "sent" | "paid" | "overdue";
 
@@ -23,6 +24,7 @@ export type Invoice = {
   client_address: string;
   client_email: string;
   client_phone: string;
+  client_logo: string;
   line_items: InvoiceLineItem[];
   discount_type: AmountType;
   discount_value: number;
@@ -38,7 +40,7 @@ export type Invoice = {
   created_at: string;
   updated_at: string;
 };
-export type InvoiceCard = Invoice & { logoUrl?: string };
+export type InvoiceCard = Invoice & { logoUrl?: string; clientLogoUrl?: string };
 
 export const invoicesKey = ["invoices"];
 export const PAGE_SIZE = 24;
@@ -108,6 +110,7 @@ export function validateInvoice(value: Partial<Invoice>): string | null {
     if (!item.description?.trim()) return "Every line item needs a description.";
     if (!(Number(item.quantity) > 0)) return "Line item quantity must be greater than zero.";
     if (!(Number(item.unit_price) >= 0)) return "Line item unit price can't be negative.";
+    if ((item.unit ?? "").length > 20) return "Unit label is too long.";
   }
   if (!(Number(value.discount_value ?? 0) >= 0)) return "Discount can't be negative.";
   if (!(Number(value.tax_value ?? 0) >= 0)) return "Tax can't be negative.";
@@ -116,17 +119,14 @@ export function validateInvoice(value: Partial<Invoice>): string | null {
   return null;
 }
 
-async function signPaths(paths: string[]) {
-  const unique = [...new Set(paths.filter(Boolean))];
-  if (!unique.length) return new Map<string, string>();
-  const { data, error } = await getSupabase().storage.from("invoices").createSignedUrls(unique, 3600);
-  if (error) throw error;
-  return new Map((data ?? []).map((item) => [item.path, item.signedUrl]));
-}
-
 async function withUrls(items: Invoice[]): Promise<InvoiceCard[]> {
-  const urls = await signPaths(items.map((item) => item.business_logo)).catch(() => new Map<string, string>());
-  return items.map((item) => ({ ...item, logoUrl: urls.get(item.business_logo) || "" }));
+  const paths = items.flatMap((item) => [item.business_logo, item.client_logo]);
+  const urls = await signStoragePaths(getSupabase(), "invoices", paths).catch(() => new Map<string, string>());
+  return items.map((item) => ({
+    ...item,
+    logoUrl: urls.get(item.business_logo) || "",
+    clientLogoUrl: urls.get(item.client_logo) || "",
+  }));
 }
 
 export async function fetchInvoicesFirstPage(status = ""): Promise<InvoiceCard[]> {
@@ -228,7 +228,8 @@ export function emptyInvoice(): Partial<Invoice> {
     client_address: "",
     client_email: "",
     client_phone: "",
-    line_items: [{ description: "", quantity: 1, unit_price: 0 }],
+    client_logo: "",
+    line_items: [{ description: "", quantity: 1, unit: "", unit_price: 0 }],
     discount_type: "percent",
     discount_value: 0,
     tax_type: "percent",
@@ -243,18 +244,40 @@ export function emptyInvoice(): Partial<Invoice> {
   };
 }
 
-export async function uploadInvoiceLogo(file: File): Promise<string> {
+export async function uploadInvoiceLogo(file: File, folder?: string): Promise<string> {
   if (!["image/png", "image/jpeg", "image/webp", "image/svg+xml"].includes(file.type)) {
     throw new Error("Choose a PNG, JPEG, WebP or SVG image.");
   }
   if (!file.size || file.size > 5 * 1024 * 1024) {
     throw new Error("Logos must be smaller than 5 MB.");
   }
-  const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
-  const path = `${crypto.randomUUID()}/${crypto.randomUUID()}.${extension}`;
+  // The PDF renderer embeds JPEG and PNG. Rasterize other accepted formats before storing them.
+  let image: Blob = file;
+  if (file.type !== "image/png" && file.type !== "image/jpeg") {
+    const source = URL.createObjectURL(file);
+    try {
+      const element = new Image();
+      element.src = source;
+      await element.decode();
+      const scale = Math.min(1, 1200 / Math.max(element.naturalWidth, element.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(element.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(element.naturalHeight * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Could not prepare the logo.");
+      context.drawImage(element, 0, 0, canvas.width, canvas.height);
+      image = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Could not prepare the logo.")), "image/png");
+      });
+    } finally {
+      URL.revokeObjectURL(source);
+    }
+  }
+  const extension = image.type === "image/jpeg" ? "jpg" : "png";
+  const path = `${folder ?? crypto.randomUUID()}/${crypto.randomUUID()}.${extension}`;
   const { error } = await getSupabase()
     .storage.from("invoices")
-    .upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
+    .upload(path, image, { cacheControl: "3600", upsert: false, contentType: image.type });
   if (error) throw error;
   return path;
 }
@@ -270,7 +293,8 @@ export async function saveInvoice(value: Partial<Invoice>): Promise<Invoice> {
     value.tax_value ?? 0,
   );
   const supabase = getSupabase();
-  const payload = { ...value, ...totals };
+  const { logoUrl: _logo, clientLogoUrl: _clientLogo, created_at: _created, updated_at: _updated, id: _id, ...fields } = value as Partial<InvoiceCard>;
+  const payload = { ...fields, ...totals };
   if (value.id) {
     const { data, error: saveError } = await supabase
       .from("invoices")
@@ -303,9 +327,8 @@ export async function duplicateInvoice(item: Invoice): Promise<Invoice> {
 }
 
 export async function deleteInvoice(item: Invoice): Promise<void> {
-  const { error } = await getSupabase().from("invoices").delete().eq("id", item.id).eq("updated_at", item.updated_at);
+  const { error } = await getSupabase().from("invoices").delete().eq("id", item.id).eq("updated_at", item.updated_at).select("id").single();
   if (error) throw error;
-  if (item.business_logo) await getSupabase().storage.from("invoices").remove([item.business_logo]);
 }
 
 export async function markOverdue(item: Invoice): Promise<void> {
@@ -313,11 +336,35 @@ export async function markOverdue(item: Invoice): Promise<void> {
     .from("invoices")
     .update({ status: "overdue" })
     .eq("id", item.id)
-    .eq("updated_at", item.updated_at);
+    .eq("updated_at", item.updated_at).select("id").single();
   if (error) throw error;
 }
 
 export function isPastDue(item: Pick<Invoice, "status" | "due_date">): boolean {
   if (item.status !== "sent") return false;
   return new Date(item.due_date) < new Date(new Date().toDateString());
+}
+
+/**
+ * Emails the given invoice as a PDF via the server (/api/send-invoice-email). The server never
+ * trusts anything but the message/recipient here — it re-fetches the authoritative invoice row
+ * itself, scoped by the forwarded access token, before rendering or sending anything.
+ */
+export async function sendInvoiceEmail(payload: {
+  invoiceId: string;
+  recipientEmail: string;
+  subject: string;
+  message: string;
+}): Promise<void> {
+  const { data } = await getSupabase().auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error("You're signed out. Sign in again to send email.");
+  const response = await fetch("/api/send-invoice-email", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(60_000),
+  });
+  const body = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  if (!response.ok || !body?.ok) throw new Error(body?.error || "Could not send this invoice email.");
 }

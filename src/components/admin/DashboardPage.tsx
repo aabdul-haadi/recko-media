@@ -129,9 +129,9 @@ export function DashboardPage() {
           {!stats.data ? "Welcome back" : newCount > 0 ? `You have ${newCount} new ${newCount === 1 ? "inquiry" : "inquiries"}` : "You are all caught up"}
         </h1>
         <div className="relative mt-4 flex flex-wrap gap-2">
-          <Button asChild size="sm" className="bg-white text-indigo-700 hover:bg-white/90"><Link to="/admin/inquiries" search={{ q: "", open: "" }}><Inbox className="mr-2 size-4" />Inquiries</Link></Button>
-          <Button asChild size="sm" variant="secondary" className="border-0 bg-white/20 text-white hover:bg-white/30"><Link to="/admin/content"><Sparkles className="mr-2 size-4" />Edit pages</Link></Button>
-          <Button asChild size="sm" variant="secondary" className="border-0 bg-white/20 text-white hover:bg-white/30"><Link to="/admin/tasks"><CheckSquare className="mr-2 size-4" />Add follow-up</Link></Button>
+          <Button asChild size="sm" className="bg-white text-indigo-700 hover:bg-white/90"><Link to="/admin-pannel/inquiries" search={{ q: "", open: "" }}><Inbox className="mr-2 size-4" />Inquiries</Link></Button>
+          <Button asChild size="sm" variant="secondary" className="border-0 bg-white/20 text-white hover:bg-white/30"><Link to="/admin-pannel/content"><Sparkles className="mr-2 size-4" />Edit pages</Link></Button>
+          <Button asChild size="sm" variant="secondary" className="border-0 bg-white/20 text-white hover:bg-white/30"><Link to="/admin-pannel/tasks"><CheckSquare className="mr-2 size-4" />Add follow-up</Link></Button>
         </div>
       </section>
 
@@ -202,7 +202,7 @@ export function DashboardPage() {
         <section className="admin-card p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold">Recent inquiries</h2>
-            <Link to="/admin/inquiries" search={{ q: "", open: "" }} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">View all <ArrowUpRight className="size-3.5" /></Link>
+            <Link to="/admin-pannel/inquiries" search={{ q: "", open: "" }} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">View all <ArrowUpRight className="size-3.5" /></Link>
           </div>
           {recent.error ? <ErrorState error={recent.error} /> : recent.isLoading ? <ListSkeleton label="Loading recent inquiries" rows={4} card={false} /> : recent.data?.length === 0 ? (
             <EmptyState title="No inquiries yet" hint="Submissions from the website contact form appear here." />
@@ -210,7 +210,7 @@ export function DashboardPage() {
             <ul className="divide-y divide-border">
               {recent.data?.map((inq) => (
                 <li key={inq.id}>
-                  <Link to="/admin/inquiries" search={{ q: "", open: inq.id }} className="flex items-center justify-between gap-3 py-3 hover:bg-muted/50">
+                  <Link to="/admin-pannel/inquiries" search={{ q: "", open: inq.id }} className="flex items-center justify-between gap-3 py-3 hover:bg-muted/50">
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium">{inq.name}</span>
                       <span className="block truncate text-xs text-muted-foreground">{inq.service ?? inq.email} · {formatDateTime(inq.created_at)}</span>

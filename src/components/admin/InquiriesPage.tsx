@@ -44,7 +44,7 @@ function applyFilters(query: any, q: string, f: Filters) {
 }
 
 export function InquiriesPage() {
-  const search = useSearch({ from: "/admin/inquiries" });
+  const search = useSearch({ from: "/admin-pannel/inquiries" });
   const navigate = useNavigate();
   const [q, setQ] = useState(search.q);
   const [page, setPage] = useState(0);
@@ -133,7 +133,7 @@ export function InquiriesPage() {
         <ul className="space-y-2 md:hidden">
           {list.data?.rows.map((inq) => (
             <li key={inq.id}>
-              <button type="button" className="admin-card admin-card-hover block w-full p-3 text-left" onClick={() => navigate({ to: "/admin/inquiries", search: { q: search["q"], open: inq.id } })}>
+              <button type="button" className="admin-card admin-card-hover block w-full p-3 text-left" onClick={() => navigate({ to: "/admin-pannel/inquiries", search: { q: search["q"], open: inq.id } })}>
                 <span className="flex items-start justify-between gap-2">
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{inq.name}</span>
@@ -160,7 +160,7 @@ export function InquiriesPage() {
             </TableHeader>
             <TableBody>
               {list.data?.rows.map((inq) => (
-                <TableRow key={inq.id} className="cursor-pointer" onClick={() => navigate({ to: "/admin/inquiries", search: { q: search.q, open: inq.id } })}>
+                <TableRow key={inq.id} className="cursor-pointer" onClick={() => navigate({ to: "/admin-pannel/inquiries", search: { q: search.q, open: inq.id } })}>
                   <TableCell className="whitespace-nowrap text-muted-foreground">{formatDateTime(inq.created_at)}</TableCell>
                   <TableCell>
                     <button type="button" className="text-left font-medium hover:underline">{inq.name}</button>
@@ -179,7 +179,7 @@ export function InquiriesPage() {
       )}
       <Pager page={page} total={list.data?.total ?? 0} onPage={setPage} loading={list.isLoading} />
 
-      <InquiryDetail id={search.open} onClose={() => navigate({ to: "/admin/inquiries", search: { q: search.q, open: "" } })} />
+      <InquiryDetail id={search.open} onClose={() => navigate({ to: "/admin-pannel/inquiries", search: { q: search.q, open: "" } })} />
     </>
   );
 }
@@ -308,7 +308,7 @@ function InquiryDetail({ id, onClose }: { id: string; onClose: () => void }) {
               <dt className="text-muted-foreground">Source</dt><dd>{inq.source}</dd>
               <dt className="text-muted-foreground">Submitted from</dt>
               <dd className="break-all">{safeHttpUrl(inq.page_url) ? <a className="inline-flex items-center gap-1 underline" href={safeHttpUrl(inq.page_url)!} target="_blank" rel="noreferrer noopener">{inq.page_url}<ExternalLink className="size-3" /></a> : (inq.page_url ?? "—")}</dd>
-              {inq.contact_id && (<><dt className="text-muted-foreground">Contact</dt><dd><Link className="underline" to="/admin/contacts" search={{ q: inq.email }}>View contact record</Link></dd></>)}
+              {inq.contact_id && (<><dt className="text-muted-foreground">Contact</dt><dd><Link className="underline" to="/admin-pannel/contacts" search={{ q: inq.email }}>View contact record</Link></dd></>)}
             </dl>
 
             {inq.spam && (

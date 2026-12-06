@@ -1,8 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import { SiteLink } from "@/components/ui/SiteLink";
+import { useSection } from "@/lib/content/content";
 import { ArrowUpRight } from "lucide-react";
 import { PageFrame, PageHero } from "@/components/pages/PageFrame";
 import { PortfolioGallery } from "@/components/portfolio/PortfolioGallery";
 export function PortfolioPage() {
+  const { data: cta, enabled } = useSection("portfolio_cta");
   return (
     <PageFrame>
       <div className="portfolio-page">
@@ -18,17 +20,14 @@ export function PortfolioPage() {
           </div>
           <PortfolioGallery />
         </section>
-        <section className="portfolio-outro">
-          <p className="recko-page-label">YOUR NEXT CHAPTER</p>
-          <h2>
-            Let's make something
-            <br />
-            <span>worth exploring.</span>
-          </h2>
-          <Link to="/contact">
-            Start a conversation <ArrowUpRight />
-          </Link>
-        </section>
+        {enabled && <section className="portfolio-outro">
+          {cta["eyebrow"] && <p className="recko-page-label">{cta["eyebrow"]}</p>}
+          <h2>{cta["heading"]}</h2>
+          {cta["description"] && <p className="mx-auto max-w-xl text-muted-foreground">{cta["description"]}</p>}
+          {cta["button_label"] && <SiteLink href={cta["button_url"]} fallback="/contact">
+            {cta["button_label"]} <ArrowUpRight aria-hidden="true" />
+          </SiteLink>}
+        </section>}
       </div>
     </PageFrame>
   );
