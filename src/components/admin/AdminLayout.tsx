@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Briefcase, CaretDown as CaretDownIcon, CheckSquare, ArrowSquareOut as ExternalLink, PencilSimpleLine as FileEdit, Tray as Inbox, SquaresFour as LayoutDashboard, SignOut as LogOut, DotsThree as MoreHorizontal, MagnifyingGlass as Search, UsersThree as Users } from "@phosphor-icons/react";
+import { Bell, Briefcase, CaretDown as CaretDownIcon, CheckSquare, ArrowSquareOut as ExternalLink, PencilSimpleLine as FileEdit, Tray as Inbox, SquaresFour as LayoutDashboard, SignOut as LogOut, DotsThree as MoreHorizontal, MagnifyingGlass as Search, Receipt, UsersThree as Users } from "@phosphor-icons/react";
 import { Toaster, toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,13 +27,14 @@ const nav = [
   { to: "/admin/blog", label: "Blog posts", short: "Blog", icon: FileEdit, tile: "#06b6d4" },
   { to: "/admin/contacts", label: "Contacts", short: "Contacts", icon: Users, tile: "#10b981" },
   { to: "/admin/tasks", label: "Tasks & Follow-ups", short: "Tasks", icon: CheckSquare, tile: "#f59e0b" },
+  { to: "/admin/invoices", label: "Invoices", short: "Invoices", icon: Receipt, tile: "#0d9488" },
 ] as const satisfies readonly NavItem[];
 
 /** Grouped structure for the sidebar and the mobile "more" sheet — same items as `nav`, organized under collapsible sections. */
 const navGroups: { id: string; label: string; items: NavItem[] }[] = [
   { id: "overview", label: "Overview", items: [nav[0]] },
   { id: "content", label: "Website content", items: [nav[2], nav[3], nav[4], nav[5], nav[6]] },
-  { id: "crm", label: "Inquiries & CRM", items: [nav[1], nav[7], nav[8]] },
+  { id: "crm", label: "Inquiries & CRM", items: [nav[1], nav[7], nav[8], nav[9]] },
 ];
 
 function Brand() {
@@ -133,6 +134,7 @@ const liveTables: Record<string, string[]> = {
   portfolio_items: ["portfolio"],
   case_studies: ["case-studies"],
   blog_posts: ["blog-posts"],
+  invoices: ["invoices"],
   content_drafts: ["content"],
   content_published: ["content"],
   activity_logs: ["dashboard", "inquiries"],
