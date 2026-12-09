@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportRuntimeError } from "../lib/runtime-error-reporting";
 import { ContentProvider, fetchPublishedContent } from "../lib/content/content";
 import { HeadFragments } from "../lib/head-scripts";
+import { GtmRouteTracker } from "../lib/gtm-route-tracking";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { safeJsonLd, SITE_URL } from "../lib/content/seo";
 
@@ -186,6 +187,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider delayDuration={200} skipDelayDuration={150}>
+        <GtmRouteTracker />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <ContentProvider value={content}>
           <Outlet />
