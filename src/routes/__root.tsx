@@ -116,6 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "msvalidate.01", content: "E0472B5A2B13C10A30E4B7518D472880" },
       { title: "ReckoMEDIA" },
       { name: "description", content: "Growth systems that move revenue." },
       { property: "og:title", content: "ReckoMEDIA" },
